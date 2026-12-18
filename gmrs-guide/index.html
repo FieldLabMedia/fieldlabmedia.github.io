@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a Complete GMRS System | Field Lab Media</title>
+<style>
+:root{color-scheme:dark;--bg:#09111d;--panel:#111e2d;--text:#edf5fc;--muted:#a9bacb;--cyan:#45d5e8;--line:#26394d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}
+header{padding:42px 20px;background:linear-gradient(135deg,#10283a,#09111d);border-bottom:1px solid var(--line)}
+main{max-width:850px;margin:auto;padding:25px 20px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15}
+h2{color:var(--cyan);margin-top:34px}
+p,li{color:var(--muted)}
+a{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.tag{color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">Field Lab Media · Practical Communications</div>
+<h1>Building a Complete GMRS Communications System</h1>
+<p>From handheld radios to home base stations, mobile installations and off-grid repeaters.</p>
+<nav>
+<a href="/">Home</a>
+<a href="/gear/">Gear & Recommendations</a>
+<a href="/checklist/">Field Checklist</a>
+</nav>
+</header>
+<main>
+
+<p>A useful GMRS setup does not have to begin with an expensive radio system. You can start with handheld radios, build toward a home base station, add a mobile installation, and eventually consider a repeater if your coverage needs justify it.</p>
+
+<p>The right configuration depends on your terrain, distance, antenna placement, power availability and the people you need to communicate with.</p>
+
+<h2>1. Start with handheld radios</h2>
+<p>Handheld GMRS radios are a practical starting point. They are portable and useful for family communications, outdoor activities, coordinating vehicles and staying in touch around a property.</p>
+<p>Stock handheld antennas are convenient, but performance depends on antenna height, terrain, obstructions, radio design and installation. Advertised range is not a guarantee. A signal that travels several miles in open terrain may have much less range in a wooded or built-up area.</p>
+<div class="card">
+<strong>Field Lab Media equipment:</strong>
+<p>We have two Baofeng UV-5G GMRS handhelds for practical demonstrations and future coverage.</p>
+</div>
+
+<h2>2. Build a home GMRS base station</h2>
+<p>A home station gives you a fixed communications point and can support an external antenna mounted higher than a handheld antenna.</p>
+<p>One example is a BTECH 50X2 GMRS radio paired with an appropriate power supply, antenna and feed line.</p>
+<ul>
+<li>GMRS mobile/base radio.</li>
+<li>Suitable power supply and correctly installed wiring.</li>
+<li>GMRS-compatible antenna, such as an appropriately designed J-pole.</li>
+<li>Quality coaxial cable and connectors.</li>
+<li>Secure mounting, weather protection and appropriate grounding and lightning protection.</li>
+</ul>
+
+<h2>3. Antenna height and feed line matter</h2>
+<p>Getting an antenna above nearby obstructions can improve the path between stations. More transmitter power alone cannot overcome every hill, building or obstruction.</p>
+<p>Coaxial cable also matters. Cable loss increases with cable length and depends on cable type, frequency, connectors and installation quality. Excessive feed-line loss wastes some of the power your radio produces and reduces received signal strength.</p>
+<p>A tree-supported antenna may be possible, but the installation must be safe and secure. Keep antennas, ropes, wires and equipment well away from overhead power lines. Use a sound support point, plan for wind and ice loading, protect connections from water and address grounding and lightning safety.</p>
+
+<h2>4. Add a mobile GMRS station</h2>
+<p>A vehicle installation allows you to use a mobile radio while traveling. A typical system includes a GMRS mobile radio, a properly installed vehicle power connection, a compatible antenna and suitable coax.</p>
+<p>A roof-mounted antenna can provide a useful installation height and ground plane. The antenna must be suitable for GMRS frequencies and securely mounted so it does not create a road hazard.</p>
+<div class="card">
+<strong>Field Lab Media equipment:</strong>
+<p>Our BTECH 50X2 provides a real example for discussing a mobile radio that can also be used as part of a fixed station when installed appropriately.</p>
+</div>
+
+<h2>5. Use a directional antenna for portable communications</h2>
+<p>A GMRS-tuned Yagi is directional. It concentrates its useful response in a particular direction rather than serving stations equally in every direction.</p>
+<p>This can be useful when trying to reach a known station, testing a distant signal or communicating across an open area. The antenna must be aimed toward the station. It is not a substitute for an omnidirectional antenna when you need coverage in multiple directions.</p>
+<p>Any antenna and radio configuration must be appropriate for GMRS and comply with the applicable rules.</p>
+
+<h2>6. Expand coverage with a GMRS repeater</h2>
+<p>A repeater receives a transmission and retransmits it on the appropriate paired frequency. This can allow stations to communicate when they cannot reliably reach each other directly.</p>
+<p>A remote or off-grid repeater site may include:</p>
+<ul>
+<li>A GMRS repeater suitable for the intended operation.</li>
+<li>An elevated, compatible antenna.</li>
+<li>Solar panel and charge controller.</li>
+<li>Battery sized for the actual operating load.</li>
+<li>Weather-resistant enclosure and suitable ventilation.</li>
+<li>Appropriate coax, connectors, grounding and lightning protection.</li>
+</ul>
+<p>Solar sizing is important. The system must generate enough energy to run the repeater and recover the battery during periods of limited sunlight. Repeater duty cycle, power consumption, battery capacity, weather and seasonal sunlight all affect reliability.</p>
+<p>An elevated omnidirectional antenna can help serve stations in different directions, but it does not guarantee coverage in every direction. Terrain, buildings, foliage and line of sight still matter.</p>
+
+<h2>7. Understand the rules before transmitting</h2>
+<p>GMRS operation requires an appropriate FCC license. Repeater use, frequencies, station identification, equipment authorization, antenna systems and operating practices must comply with current FCC requirements.</p>
+<p>Do not assume that equipment intended for amateur radio, business radio or another service is automatically legal to transmit with on GMRS. Check the radio's authorization and the applicable rules before operating.</p>
+
+<h2>What should you build first?</h2>
+<div class="card">
+<ol>
+<li>Start with a pair of handheld radios.</li>
+<li>Establish a home base station if you need a fixed communications point.</li>
+<li>Add a mobile installation for vehicle use.</li>
+<li>Experiment with suitable directional antennas when you have a specific station to reach.</li>
+<li>Consider a repeater when you have a real coverage need and a suitable site.</li>
+</ol>
+</div>
+
+<h2>Field Lab Media perspective</h2>
+<p>We focus on practical communications equipment, real-world configurations and honest demonstrations. Our goal is to explain what equipment does, where it can help, what its limitations are and what people should understand before spending their money.</p>
+<p>We distinguish equipment we own and have personally used from products we are researching or recommending. Manufacturer specifications are not the same as independent test results.</p>
+
+<p><a href="/gear/">See our equipment and recommendations →</a></p>
+
+<footer>Field Lab Media · Independent communications education.</footer>
+</main>
+</body>
+</html>
