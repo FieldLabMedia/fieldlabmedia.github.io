@@ -4,180 +4,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Field Lab Media | Gear & Recommendations</title>
+<title>Field Lab Media | Equipment Bench</title>
 <style>
 :root{color-scheme:dark;--bg:#09111d;--panel:#111e2d;--text:#edf5fc;--muted:#a9bacb;--cyan:#45d5e8;--line:#26394d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}
-header{padding:42px 20px;background:linear-gradient(135deg,#10283a,#09111d);border-bottom:1px solid var(--line)}
+header{padding:38px 20px;background:linear-gradient(135deg,#10283a,#09111d);border-bottom:1px solid var(--line)}
 main{max-width:900px;margin:auto;padding:25px 20px}
 h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15}
-h2{color:var(--cyan);margin-top:34px}
+h2{color:var(--cyan);margin-top:28px}
 p{color:var(--muted)}
 a{color:var(--cyan)}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
-.card h3{margin:0 0 7px}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+section,.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+.item h3{margin-top:0}
+.tag{font-size:.8rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
 small{color:var(--muted)}
-.tag{color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
-footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
 <header>
-<div class="tag">Field Lab Media</div>
-<h1>Gear & Equipment</h1>
-<p>Real equipment. Practical communications. Honest recommendations.</p>
+<p>FIELD LAB MEDIA</p>
+<h1>Equipment Bench</h1>
+<p>Radio, mesh networking, antennas and field communications equipment.</p>
 <nav>
 <a href="/">Home</a>
+<a href="/gmrs-guide/">GMRS Guide</a>
+<a href="/meshtastic-guide/">Meshtastic Guide</a>
 <a href="/checklist/">Field Checklist</a>
-<a href="/gmrs-guide/">GMRS Setup Guide</a>
-<a href="/#contact">Contact</a>
 </nav>
 </header>
 <main>
+<p>This page collects equipment and resources relevant to the communications topics covered by Field Lab Media. Product links may be affiliate links. Product specifications are not a substitute for independent hands-on testing.</p>
 
-<h2>Our Equipment Bench</h2>
-<p>Equipment owned by Field Lab Media and used for planned demonstrations, practical education and future reviews. We distinguish equipment we own from products linked below that we have not personally tested.</p>
-
-<div class="card">
-<h3>BTECH 50X2 GMRS Radio</h3>
-<p>Our 50-watt GMRS mobile/base radio. Planned coverage includes station setup, antenna considerations and practical operation.</p>
-<small>Owned by Field Lab Media · Hands-on coverage planned</small>
+<section>
+<h2>GMRS Radios</h2>
+<div class="item" id="uv5g">
+<p class="tag">Handheld GMRS</p>
+<h3>Baofeng UV-5G</h3>
+<p>A compact GMRS handheld option for learning the basics of channel use, portable communications and antenna setup.</p>
+<p><a href="https://www.buytwowayradios.com/baofeng-uv-5g.html?afid=26465cf039fb18d0f729270ed9074f7e" target="_blank" rel="sponsored nofollow noopener">View Baofeng UV-5G</a></p>
+<small>Affiliate link: Field Lab Media may earn a commission.</small>
 </div>
-
-<div class="card">
-<h3>Baofeng UV-5G GMRS Handhelds</h3>
-<p>Two GMRS handhelds for exploring local communications, accessories and field-use considerations.</p>
-<small>Owned by Field Lab Media · Hands-on coverage planned</small>
+<div class="item" id="btech50x2">
+<p class="tag">Mobile / Base GMRS</p>
+<h3>BTECH 50X2</h3>
+<p>A 50-watt GMRS mobile radio suitable for a vehicle or a properly installed base station. Installation, antenna system and applicable FCC rules matter.</p>
+<p>See the <a href="/gmrs-guide/">GMRS setup guide</a> for more on mobile and base configurations.</p>
 </div>
-
-<div class="card">
-<h3>Seeed SenseCAP Solar Node P1 Pro</h3>
-<p>Our solar-powered Meshtastic/LoRa node. Planned coverage includes deployment, solar charging, power considerations and real-world usability.</p>
-<small>Owned by Field Lab Media · Hands-on coverage planned</small>
-</div>
-
-<div class="card">
+<div class="item" id="uv5r">
+<p class="tag">Amateur Radio</p>
 <h3>Baofeng UV-5R</h3>
-<p>A handheld radio for discussing features, programming and appropriate amateur-radio use. It is not a GMRS radio and must not be used to transmit on GMRS frequencies.</p>
-<small>Owned by Field Lab Media · Hands-on coverage planned</small>
+<p>A widely used entry-level amateur handheld. This is not a GMRS radio; do not use it to transmit on GMRS frequencies.</p>
+<p><a href="https://www.buytwowayradios.com/baofeng-uv-5r.html?afid=26465cf039fb18d0f729270ed9074f7e" target="_blank" rel="sponsored nofollow noopener">View Baofeng UV-5R</a></p>
+<small>Affiliate link: Field Lab Media may earn a commission.</small>
 </div>
-
-<div class="card">
-<h3>Baofeng DM32UV</h3>
-<p>A digital handheld radio for exploring setup, operation and digital-radio features.</p>
-<small>Owned by Field Lab Media · Hands-on coverage planned</small>
+<div class="item" id="mxr10">
+<p class="tag">GMRS Repeater</p>
+<h3>Midland MXR10</h3>
+<p>A GMRS repeater option for extending communications when compatible radios, coverage and a suitable installation are in place.</p>
+<p><a href="https://www.buytwowayradios.com/guide/consumer/best-two-way-radios/midland-mxr10.html?afid=26465cf039fb18d0f729270ed9074f7e" target="_blank" rel="sponsored nofollow noopener">View Midland MXR10</a></p>
+<small>Affiliate link: Field Lab Media may earn a commission.</small>
 </div>
+</section>
 
-<div class="card">
-<h3>BearTracker Scanner</h3>
-<p>A scanner for exploring receiving and monitoring concepts. Exact model details will be added when confirmed.</p>
-<small>Owned by Field Lab Media · Model identification pending</small>
+<section>
+<h2>Antennas and Accessories</h2>
+<div class="item" id="na701g">
+<p class="tag">Handheld Antenna</p>
+<h3>Nagoya NA-701G</h3>
+<p>A GMRS-oriented handheld antenna option. Check connector compatibility and radio frequency range before purchasing.</p>
+<p><a href="https://www.buytwowayradios.com/accessories/antennas/portable-and-handheld/nagoya-na-701g.html?afid=26465cf039fb18d0f729270ed9074f7e" target="_blank" rel="sponsored nofollow noopener">View Nagoya NA-701G</a></p>
+<small>Affiliate link: Field Lab Media may earn a commission.</small>
 </div>
+<p>Other field equipment includes homemade J-pole, Yagi and dipole antennas, coax, connectors, an SWR meter and general test equipment. Antenna performance depends on installation, feedline, surroundings and frequency.</p>
+</section>
 
-<div class="card">
-<h3>Standard Horizon Marine Handheld</h3>
-<p>A marine VHF handheld for discussing marine communications and appropriate maritime use.</p>
-<small>Owned by Field Lab Media · Model identification pending</small>
+<section>
+<h2>Meshtastic and LoRa Equipment</h2>
+<div class="item" id="p1pro">
+<p class="tag">Solar-powered mesh node</p>
+<h3>SenseCAP Solar Node P1 Pro</h3>
+<p>A solar-powered Meshtastic node. Field Lab Media owns this model; ownership does not imply independent performance testing.</p>
+<p><a href="https://www.seeedstudio.com/SenseCAP-Solar-Node-P1-Pro-for-Meshtastic-LoRa-p-6412.html?sensecap_affiliate=K2imwnA&amp;referring_service=link" target="_blank" rel="sponsored nofollow noopener">View SenseCAP Solar Node P1 Pro</a></p>
+<p>Code: <strong>YBTA6HYR</strong> — 5% off P1 series.</p>
+<small>Affiliate code/link: Field Lab Media may earn a commission.</small>
 </div>
-
-<h2>Antennas & Test Equipment</h2>
-<div class="card">
-<h3>Homemade J-poles, Yagis and Dipoles</h3>
-<p>Our antenna projects provide opportunities to discuss construction, tuning, directionality and measured performance.</p>
+<div class="item">
+<p class="tag">Portable mesh tracker</p>
+<h3>SenseCAP MeshTracker X1</h3>
+<p>A Meshtastic GPS tracker option for portable mesh networking projects.</p>
+<p><a href="https://www.seeedstudio.com/sensecap-meshtracker-x1-meshtastic-gps-tracker-p-6935.html?sensecap_affiliate=K2imwnA&amp;referring_service=link" target="_blank" rel="sponsored nofollow noopener">View SenseCAP MeshTracker X1</a></p>
+<p>Code: <strong>RTOYHZ7L</strong> — 10% off this product.</p>
+<small>Affiliate code/link: Field Lab Media may earn a commission.</small>
 </div>
-<div class="card">
-<h3>Basic Measurement Tools</h3>
-<p>Our current bench includes a small SWR meter and multimeter. We are working toward access to an antenna analyzer for more detailed measurements.</p>
+<div class="item">
+<p class="tag">LoRa expansion</p>
+<h3>Wio-SX1262 for XIAO</h3>
+<p>A LoRa radio expansion board for compatible XIAO development projects.</p>
+<p><a href="https://www.seeedstudio.com/Wio-SX1262-for-XIAO-p-6379.html?sensecap_affiliate=K2imwnA&amp;referring_service=link" target="_blank" rel="sponsored nofollow noopener">View Wio-SX1262 for XIAO</a></p>
+<p>Code: <strong>DCR8O5C8</strong> — check product eligibility for discount.</p>
+<small>Affiliate code/link: Field Lab Media may earn a commission.</small>
 </div>
-
-<h2>Affiliate Gear & Recommendations</h2>
-<p>Some links below are affiliate links. Field Lab Media may earn a commission from qualifying purchases at no additional cost to you. Affiliate relationships do not mean a product is sponsored, endorsed or personally tested by us. Product specifications, pricing and discount eligibility may change.</p>
-
-<div class="card">
-<h3>Baofeng UV-5G GMRS Handheld</h3>
-<p>A GMRS handheld option for basic family and local communications. GMRS operation requires an appropriate FCC license and compliance with applicable rules.</p>
-<a href="https://www.buytwowayradios.com/baofeng-uv-5g.html?afid=26465cf039fb18d0f729270ed9074f7e" rel="sponsored noopener noreferrer">View Baofeng UV-5G</a>
-<p><small>Affiliate link: Field Lab Media may earn a commission.</small></p>
+<div class="item">
+<p class="tag">Additional Seeed products</p>
+<h3>Seeed Studio Store</h3>
+<p>Browse additional development boards, components and accessories.</p>
+<p><a href="https://www.seeedstudio.com/catalogsearch/result?sensecap_affiliate=K2imwnA&amp;referring_service=link" target="_blank" rel="sponsored nofollow noopener">Browse Seeed Studio</a></p>
+<p>Universal code: <strong>JGS139YJ</strong> — $2 off cart.</p>
+<p>Lite code: <strong>OAKRGQY2</strong> — 5% off eligible purchases.</p>
+<small>Affiliate code/link: Field Lab Media may earn a commission. Codes have different eligibility; check the retailer's terms.</small>
 </div>
+<p>For setup, regional frequency settings, channels and deployment considerations, see the <a href="/meshtastic-guide/">Meshtastic field guide</a>.</p>
+</section>
 
-<div class="card">
-<h3>Baofeng UV-5R Amateur Radio Handheld</h3>
-<p>For amateur-radio education and use by appropriately licensed operators. Not for GMRS transmissions.</p>
-<a href="https://www.buytwowayradios.com/baofeng-uv-5r.html?afid=26465cf039fb18d0f729270ed9074f7e" rel="sponsored noopener noreferrer">View Baofeng UV-5R</a>
-<p><small>Affiliate link: Field Lab Media may earn a commission.</small></p>
-</div>
+<section>
+<h2>Field Preparation</h2>
+<p>Before heading out, check batteries, antennas, connectors, power supplies, weather protection and operating permissions.</p>
+<p>Use the <a href="/checklist/">Field Communications Checklist</a> to prepare your equipment.</p>
+</section>
 
-<div class="card">
-<h3>Nagoya NA-701G GMRS Antenna</h3>
-<p>A GMRS handheld antenna option. Confirm connector compatibility with your radio before purchasing.</p>
-<a href="https://www.buytwowayradios.com/accessories/antennas/portable-and-handheld/nagoya-na-701g.html?afid=26465cf039fb18d0f729270ed9074f7e" rel="sponsored noopener noreferrer">View Nagoya NA-701G</a>
-<p><small>Affiliate link: Field Lab Media may earn a commission.</small></p>
-</div>
-
-<div class="card">
-<h3>Midland MXR10 GMRS Repeater</h3>
-<p>A repeater option for people researching ways to extend GMRS coverage. Installation, antenna systems and operation must follow applicable rules.</p>
-<a href="https://www.buytwowayradios.com/guide/consumer/best-two-way-radios/midland-mxr10.html?afid=26465cf039fb18d0f729270ed9074f7e" rel="sponsored noopener noreferrer">View Midland MXR10</a>
-<p><small>Affiliate link: Field Lab Media may earn a commission.</small></p>
-</div>
-
-<div class="card">
-<h3>Seeed SenseCAP MeshTracker X1</h3>
-<p>A Meshtastic GPS tracker for exploring off-grid mesh messaging and location sharing.</p>
-<a href="https://www.seeedstudio.com/sensecap-meshtracker-x1-meshtastic-gps-tracker-p-6935.html?sensecap_affiliate=K2imwnA&amp;referring_service=link" rel="sponsored noopener noreferrer">View MeshTracker X1 at Seeed Studio</a>
-<p><small>Discount code: <strong>RTOYHZ7L</strong> — 10% off this product.</small></p>
-<p><small>Affiliate code/link: Field Lab Media may earn a commission.</small></p>
-</div>
-
-<div class="card">
-<h3>Seeed SenseCAP Solar Node P1 Pro</h3>
-<p>A solar-powered Meshtastic/LoRa node. This is the same P1 Pro model owned by Field Lab Media.</p>
-<a href="https://www.seeedstudio.com/SenseCAP-Solar-Node-P1-Pro-for-Meshtastic-LoRa-p-6412.html?sensecap_affiliate=K2imwnA&amp;referring_service=link" rel="sponsored noopener noreferrer">View Solar Node P1 Pro at Seeed Studio</a>
-<p><small>Discount code: <strong>YBTA6HYR</strong> — 5% off the P1 series.</small></p>
-<p><small>Affiliate code/link: Field Lab Media may earn a commission.</small></p>
-</div>
-
-<div class="card">
-<h3>Seeed Wio-SX1262 for XIAO</h3>
-<p>A LoRa radio module for compatible XIAO-based projects. Confirm exact board and SKU compatibility before ordering.</p>
-<a href="https://www.seeedstudio.com/Wio-SX1262-for-XIAO-p-6379.html?sensecap_affiliate=K2imwnA&amp;referring_service=link" rel="sponsored noopener noreferrer">View Wio-SX1262 for XIAO</a>
-<p><small>Discount code: <strong>DCR8O5C8</strong> — 2% off eligible items.</small></p>
-<p><small>Affiliate code/link: Field Lab Media may earn a commission.</small></p>
-</div>
-
-<div class="card">
-<h3>More Seeed Studio Products — Universal Offer</h3>
-<p>For relevant Seeed products outside the specific product offers above.</p>
-<a href="https://www.seeedstudio.com/catalogsearch/result?sensecap_affiliate=K2imwnA&amp;referring_service=link" rel="sponsored noopener noreferrer">Browse Seeed Studio</a>
-<p><small>Code: <strong>JGS139YJ</strong> — $2 off the cart.</small></p>
-<p><small>Affiliate code/link: Field Lab Media may earn a commission.</small></p>
-</div>
-
-<div class="card">
-<h3>More Seeed Studio Products — Lite Offer</h3>
-<p>An alternative general-store offer. Use this code instead of the Universal offer, not together with it.</p>
-<a href="https://www.seeedstudio.com/catalogsearch/result?sensecap_affiliate=K2imwnA&amp;referring_service=link" rel="sponsored noopener noreferrer">Browse Seeed Studio</a>
-<p><small>Code: <strong>OAKRGQY2</strong> — 5% off eligible purchases.</small></p>
-<p><small>Affiliate code/link: Field Lab Media may earn a commission.</small></p>
-</div>
-
-<p><small>We use the exact referral URLs supplied by the affiliate programs. Discount eligibility is controlled by the retailer. We do not publish pending or untracked links.</small></p>
-
-<h2>How We Review</h2>
-<p>We distinguish manufacturer specifications from our own observations and measurements. We do not claim to have tested products we have not tested. Samples, loans and affiliate relationships will be disclosed clearly. An affiliate relationship never guarantees a positive review.</p>
-
-<h2>Responsible Radio Use</h2>
-<p>Radio services have different operating rules. Always follow applicable FCC requirements, licensing rules and equipment restrictions. Marine VHF equipment is for appropriate maritime use.</p>
-
-<div class="card">
-<h3>Have equipment or a project suggestion?</h3>
-<p>We welcome questions, corrections and opportunities to evaluate communications equipment honestly.</p>
-<a href="/#contact">Contact Field Lab Media</a>
-</div>
-
+<section>
+<h2>Affiliate Disclosure</h2>
+<p>Some links and discount codes on this page are affiliate links. Field Lab Media may earn a commission if you make a qualifying purchase through them, at no additional cost to you. Affiliate relationships do not mean a product has been independently tested or endorsed. Product details and availability may change; confirm current information with the retailer.</p>
+</section>
 </main>
-<footer>Field Lab Media · Independent communications education and equipment coverage.</footer>
+<footer>Field Lab Media · Practical communications education.</footer>
 </body>
 </html>
