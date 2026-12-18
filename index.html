@@ -2,137 +2,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Field Lab Media — radio communications, Meshtastic, GMRS, amateur radio and field technology.">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Field Lab Media: practical guides to Meshtastic, GMRS, radio communications, antennas and field technology.">
 <title>Field Lab Media | Radio & Field Technology</title>
 <style>
 :root{--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#aab6c2;--cyan:#48dce9;--line:#34414e}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}
-a{color:var(--cyan);text-decoration:none}
-header,main,footer{max-width:1100px;margin:auto;padding:24px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:20px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--text)}
-.logo{width:54px;height:54px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:bold}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:var(--text);font-size:13px}
-.hero{padding:100px 24px 85px}
-.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px}
-h1{font-size:clamp(42px,7vw,72px);line-height:1.08;letter-spacing:-2px}
-h1 em,h2 em{color:var(--cyan);font-style:normal}
-.lead{font-size:19px;color:var(--muted);max-width:680px}
-.button{display:inline-block;background:var(--cyan);color:#071419;padding:13px 20px;font-weight:bold;margin:15px 0}
-section{padding:55px 24px;border-top:1px solid var(--line)}
-h2{font-size:clamp(30px,4vw,45px);line-height:1.2}
-p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-article{background:var(--panel);border:1px solid var(--line);padding:22px}
-article h3{color:var(--text)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+header,main,footer{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text)}.logo{width:54px;height:54px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:bold}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--text);font-size:13px}
+.hero{padding:82px 24px 70px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(42px,7vw,72px);line-height:1.08;letter-spacing:-2px;margin:14px 0}h1 em,h2 em{color:var(--cyan);font-style:normal}
+.lead{font-size:19px;color:var(--muted);max-width:720px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.button{display:inline-block;background:var(--cyan);color:#071419;padding:12px 19px;font-weight:bold;border:1px solid var(--cyan)}.button.secondary{background:transparent;color:var(--cyan)}
+section{padding:50px 24px;border-top:1px solid var(--line)}h2{font-size:clamp(29px,4vw,43px);line-height:1.2;margin:10px 0 18px}p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{background:var(--panel);border:1px solid var(--line);padding:22px}
+article h3{margin:0 0 8px;color:var(--text)}article p{margin:0 0 12px}.card-link{font-weight:bold}
 .disclosure{font-size:13px;border-left:3px solid var(--cyan);padding:12px 18px;background:var(--panel)}
-footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-footer div{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.hero{padding:65px 24px}.cards{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-<a class="brand" href="#">
-<span class="logo">FLM</span>
-<span><strong>FIELD LAB MEDIA</strong><small>RADIO · NETWORKS · FIELD TECHNOLOGY</small></span>
-</a>
-<nav>
-<a href="#topics">Topics</a>
-<a href="#equipment">Equipment</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-<a href="/gear/">Gear & Reviews</a>
-<a href="/checklist/">Field Checklist</a>
-</nav>
-</header>
-
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer div{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.hero{padding:56px 24px}.cards{grid-template-columns:1fr}}
+</style></head><body>
+<header><a class="brand" href="/" aria-label="Field Lab Media home"><span class="logo">FLM</span><span><strong>FIELD LAB MEDIA</strong><small>RADIO · NETWORKS · FIELD TECHNOLOGY</small></span></a>
+<nav aria-label="Main navigation"><a href="#resources">Resources</a><a href="/meshtastic-guide/">Meshtastic</a><a href="/gmrs-guide/">GMRS</a><a href="/gear/">Gear</a><a href="/checklist/">Checklist</a><a href="#contact">Contact</a></nav></header>
 <main>
-<section class="hero">
-<div class="eyebrow">INDEPENDENT TECHNOLOGY MEDIA</div>
-<h1>Understand the technology.<br><em>Get connected.</em></h1>
-<p class="lead">Practical, accessible coverage of radio communications, mesh networking, and the technology that keeps people connected.</p>
-<a class="button" href="https://youtube.com/@fieldlabmedia">WATCH ON YOUTUBE ↗</a>
-<p>MESHTASTIC & LORA · GMRS & HAM RADIO · FIELD TECHNOLOGY</p>
-</section>
-
-<section id="topics">
-<div class="eyebrow">WHAT WE COVER</div>
-<h2>Technology worth <em>understanding.</em></h2>
+<section class="hero"><div class="eyebrow">INDEPENDENT TECHNOLOGY MEDIA</div>
+<h1>Understand the technology.<br><em>Build your connection.</em></h1>
+<p class="lead">Practical, accessible guides to radio communications, mesh networking, antennas, and the technology that helps people stay connected in the field.</p>
+<div class="actions"><a class="button" href="#resources">EXPLORE FIELD GUIDES</a><a class="button secondary" href="https://youtube.com/@fieldlabmedia" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
+<p>MESHTASTIC & LoRa · GMRS & AMATEUR RADIO · ANTENNAS · FIELD POWER</p></section>
+<section id="resources"><div class="eyebrow">START HERE</div><h2>Practical knowledge for <em>real-world setups.</em></h2>
+<p>Choose a topic to get started. Learn how the equipment works, what its limitations are, and which decisions matter before you build or buy.</p>
 <div class="cards">
-<article><h3>Meshtastic & LoRa</h3><p>Mesh networking, 915 MHz, devices, antennas and off-grid messaging.</p></article>
-<article><h3>GMRS & Two-Way Radio</h3><p>Handheld radios, mobile radios, power, range claims and equipment specifications.</p></article>
-<article><h3>Amateur Radio</h3><p>Radio fundamentals, equipment, licensing concepts and learning resources.</p></article>
-<article><h3>Field Technology</h3><p>Portable power, communications gear and technology for use beyond the everyday.</p></article>
-</div>
-</section>
-
-<section id="equipment">
-<div class="eyebrow">EQUIPMENT & RESOURCES</div>
-<h2>Tools for the <em>curious.</em></h2>
-<p>We highlight equipment, explain product specifications and help readers explore communications technology.</p>
-<p>Product recommendations and affiliate links will be clearly identified. We do not claim hands-on testing unless specifically stated.</p>
-<div class="disclosure"><strong>Affiliate disclosure:</strong> Some links may be affiliate links. Field Lab Media may earn a commission from qualifying purchases at no additional cost to you. Affiliate relationships do not automatically mean a product is sponsored or personally tested.</div>
-</section>
-
-<section id="about">
-<div class="eyebrow">ABOUT FLM</div>
-<h2>Making communications technology easier to <em>understand.</em></h2>
-<p>Field Lab Media is an independent educational media project focused on radio communications and practical technology. We create accessible, specification-aware content about Meshtastic, GMRS, amateur radio and related field equipment.</p>
-</section>
-
-<section id="contact">
-<div class="eyebrow">GET IN TOUCH</div>
-<h2>Have a question or a <em>project in mind?</em></h2>
-<p>For business inquiries, media questions and general messages:</p>
-<a href="mailto:fieldlabmedia@gmail.com">fieldlabmedia@gmail.com</a>
-<p>Follow Field Lab Media on social media:</p>
-<p><a href="https://youtube.com/@fieldlabmedia">YouTube</a> ·
-<a href="https://www.instagram.com/fieldlabmedia">Instagram</a> ·
-<a href="https://www.tiktok.com/@fieldlabmedia">TikTok</a> ·
-<a href="https://www.facebook.com/profile.php?id=61597088775928">Facebook</a></p>
-</section>
-
-<section id="privacy">
-<div class="eyebrow">LEGAL</div>
-<h2>Privacy <em>Policy</em></h2>
-<p>Effective date: December 17, 2026.</p>
-<p>When you contact Field Lab Media by email, we receive the information you choose to provide, such as your email address and message.</p>
+<article><h3>Meshtastic & LoRa</h3><p>Understand off-grid mesh messaging, nodes, channels, antennas, range factors and solar-powered deployments.</p><a class="card-link" href="/meshtastic-guide/">Read the Meshtastic field guide →</a></article>
+<article><h3>Build a GMRS System</h3><p>Compare handheld, mobile, home-base, antenna and repeater options while keeping licensing and safe installation in view.</p><a class="card-link" href="/gmrs-guide/">Read the GMRS system guide →</a></article>
+<article><h3>Equipment & Recommendations</h3><p>Explore selected radios, antennas, mesh devices and related equipment, with clear affiliate and testing disclosures.</p><a class="card-link" href="/gear/">Explore Gear & Recommendations →</a></article>
+<article><h3>Field Communications Checklist</h3><p>Work through a practical preparation checklist for radios, power, antennas, mesh devices and field notes.</p><a class="card-link" href="/checklist/">Open the field checklist →</a></article>
+</div></section>
+<section id="equipment"><div class="eyebrow">EQUIPMENT & RECOMMENDATIONS</div><h2>Understand the gear before <em>you buy.</em></h2>
+<p>We highlight equipment, explain product specifications and help readers explore communications technology. We distinguish equipment we own from products we have not personally tested.</p>
+<div class="actions"><a class="button" href="/gear/">EXPLORE GEAR & RECOMMENDATIONS</a></div>
+<div class="disclosure"><strong>Affiliate disclosure:</strong> Some links on this site are affiliate links. Field Lab Media may earn a commission from qualifying purchases at no additional cost to you. An affiliate relationship does not mean a product is sponsored or personally tested.</div></section>
+<section id="about"><div class="eyebrow">ABOUT FIELD LAB MEDIA</div><h2>Making communications technology easier to <em>understand.</em></h2>
+<p>Field Lab Media is an independent educational media project focused on radio communications and practical field technology. Our coverage includes Meshtastic, GMRS, amateur radio, antennas and related equipment. We aim to make technical subjects approachable while respecting specifications, licensing requirements and the limits of what can be verified.</p></section>
+<section id="contact"><div class="eyebrow">CONTACT</div><h2>Questions, corrections, or a <em>business inquiry?</em></h2>
+<p>For general questions, media inquiries and business correspondence:</p><a href="mailto:fieldlabmedia@gmail.com">fieldlabmedia@gmail.com</a>
+<p>Follow Field Lab Media:</p><p><a href="https://youtube.com/@fieldlabmedia">YouTube</a> · <a href="https://www.instagram.com/fieldlabmedia">Instagram</a> · <a href="https://www.tiktok.com/@fieldlabmedia">TikTok</a> · <a href="https://www.facebook.com/profile.php?id=61597088775928">Facebook</a></p></section>
+<section id="privacy"><div class="eyebrow">LEGAL</div><h2>Privacy <em>Policy</em></h2>
+<p>Effective date: December 18, 2026.</p><p>When you contact Field Lab Media by email, we receive the information you choose to provide, such as your email address and message.</p>
 <p>This website is hosted by GitHub Pages. GitHub may process technical information, including IP addresses and browser information, to provide and secure its hosting services. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub's Privacy Statement</a>.</p>
 <p>Field Lab Media may use YouTube API Services to manage its own channel and access channel analytics. Approved credentials are kept in restricted environments and are not published on this website. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://www.youtube.com/t/terms">YouTube's Terms</a>.</p>
-<p>Affiliate links may allow retailers or affiliate networks to use cookies to attribute purchases under their own privacy policies.</p>
-<p>This initial website does not intentionally set its own advertising or analytics cookies. Contact: fieldlabmedia@gmail.com.</p>
-</section>
-
-<section id="terms">
-<div class="eyebrow">LEGAL</div>
-<h2>Terms of <em>Service</em></h2>
-<p>Effective date: December 17, 2026.</p>
-<p>Field Lab Media provides general educational information about radio communications, Meshtastic, GMRS, amateur radio and related technology.</p>
-<p>Content is for informational purposes and is not a substitute for applicable laws, licensing requirements, manufacturer instructions or professional advice. Always verify current regulations and product specifications.</p>
-<p>Prices, availability, technical details and regulations may change. We do not guarantee that all information is complete or current.</p>
-<p>This website may contain affiliate links. Third-party websites are governed by their own terms and privacy policies.</p>
-<p>Unless otherwise stated, original website content and branding belong to Field Lab Media or are used with permission.</p>
-<p>Contact: fieldlabmedia@gmail.com.</p>
-</section>
-</main>
-
-<footer>
-<strong>FIELD LAB MEDIA</strong>
-<div>
-<a href="https://youtube.com/@fieldlabmedia">YouTube</a>
-<a href="https://www.instagram.com/fieldlabmedia">Instagram</a>
-<a href="https://www.tiktok.com/@fieldlabmedia">TikTok</a>
-<a href="https://www.facebook.com/profile.php?id=61597088775928">Facebook</a>
-</div>
-<p><a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Service</a></p>
-<p>© 2026 Field Lab Media. All rights reserved.</p>
-</footer>
-</body>
-</html>
+<p>Affiliate links may allow retailers or affiliate networks to use cookies or similar technologies to attribute purchases under their own privacy policies.</p>
+<p>This website does not currently intentionally set its own advertising or analytics cookies. If analytics or other tracking tools are added, this policy should be updated to describe them. Contact: fieldlabmedia@gmail.com.</p></section>
+<section id="terms"><div class="eyebrow">LEGAL</div><h2>Terms of <em>Service</em></h2>
+<p>Effective date: December 18, 2026.</p><p>Field Lab Media provides general educational information about radio communications, Meshtastic, GMRS, amateur radio, antennas and related technology.</p>
+<p>Content is for informational purposes and is not a substitute for applicable laws, licensing requirements, manufacturer instructions or professional advice. Always verify current regulations and product specifications before operating equipment.</p>
+<p>Prices, availability, technical details and regulations may change. We do not guarantee that all information is complete or current. You are responsible for safe installation and lawful operation of equipment.</p>
+<p>This website may contain affiliate links. Third-party websites are governed by their own terms and privacy policies. Unless otherwise stated, original website content and branding belong to Field Lab Media or are used with permission.</p><p>Contact: fieldlabmedia@gmail.com.</p></section>
+</main><footer><strong>FIELD LAB MEDIA</strong><div><a href="https://youtube.com/@fieldlabmedia">YouTube</a><a href="https://www.instagram.com/fieldlabmedia">Instagram</a><a href="https://www.tiktok.com/@fieldlabmedia">TikTok</a><a href="https://www.facebook.com/profile.php?id=61597088775928">Facebook</a></div>
+<p><a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Service</a> · <a href="mailto:fieldlabmedia@gmail.com">Contact</a></p><p>© 2026 Field Lab Media. All rights reserved.</p></footer></body></html>
