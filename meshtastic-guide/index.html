@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A practical Meshtastic field guide covering LoRa mesh networking, nodes, antennas, range, channels and solar power.">
+<title>Meshtastic Field Guide | Field Lab Media</title>
+<style>
+:root{--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#aab6c2;--cyan:#48dce9;--line:#34414e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+header,main,footer{max-width:1050px;margin:auto;padding:24px}
+header{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text)}
+.hero{padding:65px 24px 45px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(39px,7vw,65px);line-height:1.1;margin:12px 0}h1 em,h2 em{color:var(--cyan);font-style:normal}
+h2{font-size:clamp(25px,4vw,36px);line-height:1.2;margin-top:0}
+p,li{color:var(--muted)}section{padding:35px 24px;border-top:1px solid var(--line)}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:18px 0}
+.button{display:inline-block;background:var(--cyan);color:#071419;padding:11px 17px;font-weight:bold;margin:8px 8px 8px 0}
+footer{border-top:1px solid var(--line);font-size:13px}
+</style></head>
+<body>
+<header><strong>FIELD LAB MEDIA</strong><nav><a href="/">Home</a><a href="/gmrs-guide/">GMRS</a><a href="/gear/">Gear</a><a href="/checklist/">Checklist</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">FIELD TECHNOLOGY GUIDE</div>
+<h1>Meshtastic & <em>LoRa Mesh Networking</em></h1>
+<p>Understand off-grid messaging, node hardware, antennas, range and practical deployment considerations.</p>
+<a class="button" href="/gear/">Explore Mesh Equipment</a>
+<a class="button" href="/checklist/">Field Checklist</a></div>
+
+<section><div class="eyebrow">01 / THE BASICS</div><h2>What is <em>Meshtastic?</em></h2>
+<p>Meshtastic is an open-source project that allows compatible low-power LoRa radios to exchange messages over a decentralized mesh network. Nodes can relay messages for other nodes, helping extend communication beyond the range of a single direct connection.</p>
+<p>Most setups use a small radio device connected to a phone or computer over Bluetooth, USB or another supported connection. The phone provides the user interface while the radio handles the LoRa communication.</p>
+<div class="panel"><strong>Important distinction:</strong><p>Meshtastic is not cellular service, Wi-Fi internet or a guaranteed emergency communications system. Coverage depends on other reachable nodes, terrain, configuration and power.</p></div></section>
+
+<section><div class="eyebrow">02 / FREQUENCY & REGION</div><h2>Understanding the <em>915 MHz band</em></h2>
+<p>In the United States, compatible LoRa devices commonly operate in the 902–928 MHz ISM band. The commonly used Meshtastic regional configuration is US 915 MHz.</p>
+<p>Choose hardware and regional settings appropriate for your country and local regulations. Regional settings affect frequency and radio behavior. Do not select another region to bypass local restrictions.</p>
+<ul><li>Confirm the device supports the intended frequency band.</li><li>Set the correct region in the device configuration.</li><li>Use supported transmit power, bandwidth and antenna configurations.</li><li>Check current local radio regulations before operating.</li></ul>
+</section>
+
+<section><div class="eyebrow">03 / BUILDING A NODE</div><h2>What makes up a <em>mesh node?</em></h2>
+<ul><li><strong>LoRa radio:</strong> The radio module handles low-power long-range communication.</li>
+<li><strong>Controller:</strong> Runs the firmware and manages device functions.</li>
+<li><strong>Antenna:</strong> A suitable antenna helps the radio transmit and receive effectively.</li>
+<li><strong>Power:</strong> Battery, USB or solar charging keeps the node running.</li>
+<li><strong>Enclosure:</strong> Protects the electronics from weather and physical damage when properly designed.</li></ul>
+<p>Some products combine these parts into a compact device. Others allow you to choose modules, antennas, batteries and enclosures separately.</p>
+<a class="button" href="/gear/">See Equipment Recommendations</a></section>
+
+<section><div class="eyebrow">04 / RANGE & ANTENNAS</div><h2>What determines <em>range?</em></h2>
+<p>There is no universal range figure. LoRa communication can travel a considerable distance in favorable conditions, but real-world results vary widely.</p>
+<ul><li>Line of sight and terrain.</li><li>Antenna quality, placement and orientation.</li><li>Node height above surrounding obstructions.</li><li>Buildings, trees and other physical barriers.</li><li>Interference and local radio conditions.</li><li>Device settings, antenna matching and installation quality.</li></ul>
+<div class="panel"><strong>Field tip:</strong><p>Before buying a higher-powered device, consider antenna placement and elevation. A well-positioned node can make a meaningful difference. Keep antennas suitable for the frequency band and device.</p></div></section>
+
+<section><div class="eyebrow">05 / CHANNELS & PRIVACY</div><h2>Understand <em>mesh channels</em></h2>
+<p>Meshtastic supports channels that organize communication between nodes. Channel configuration, including the shared encryption key, determines which devices can participate in a channel.</p>
+<ul><li>The default public channel is not private.</li><li>Use a properly configured private channel when appropriate.</li><li>Share channel credentials only with intended participants.</li><li>Do not transmit passwords, sensitive personal information or anything that requires guaranteed confidentiality.</li></ul>
+<p>Encryption does not make a radio network invisible, guarantee delivery or eliminate all security risks.</p></section>
+
+<section><div class="eyebrow">06 / MESHTASTIC & MESHCORE</div><h2>Two projects, <em>different systems</em></h2>
+<p>Meshtastic and MeshCore are separate LoRa communications projects. They have different software, network behavior and device support. Do not assume that nodes running one project can communicate directly with nodes running the other.</p>
+<p>Check firmware compatibility and supported hardware before purchasing devices or planning a deployment.</p></section>
+
+<section><div class="eyebrow">07 / POWER & DEPLOYMENT</div><h2>Keeping a node <em>running</em></h2>
+<p>Portable and remote nodes need a power plan. Battery capacity, transmit activity, GPS use, display settings, temperature and charging conditions all affect runtime.</p>
+<ul><li>Estimate power consumption for your intended configuration.</li><li>Choose a battery with suitable capacity and protection.</li><li>Use a solar panel and charge controller designed for the system.</li><li>Protect connectors and electronics from moisture.</li><li>Check battery condition and charging performance regularly.</li></ul>
+<p>Solar does not guarantee continuous operation. Plan for cloudy weather, seasonal sunlight and battery limitations.</p></section>
+
+<section><div class="eyebrow">08 / FIELD SETUP</div><h2>A sensible first <em>deployment</em></h2>
+<ol>
+<li>Confirm the device is compatible with Meshtastic.</li>
+<li>Install the official app and supported firmware.</li>
+<li>Select the correct regional setting.</li>
+<li>Configure your channels and device name.</li>
+<li>Test messaging between nearby nodes.</li>
+<li>Move a node to a higher or more open position and compare results.</li>
+<li>Record location, antenna, settings and battery performance.</li>
+</ol>
+<p>Make one change at a time so you can understand what actually improves your results.</p></section>
+
+<section><div class="eyebrow">OFFICIAL RESOURCES</div><h2>Continue <em>learning</em></h2>
+<p>For current firmware instructions, supported devices and configuration details, use the official project documentation.</p>
+<a class="button" href="https://meshtastic.org/docs/" target="_blank" rel="noopener noreferrer">Meshtastic Documentation ↗</a>
+<a class="button" href="https://github.com/meshtastic" target="_blank" rel="noopener noreferrer">Meshtastic on GitHub ↗</a>
+<p>Explore more Field Lab Media resources:</p>
+<p><a href="/gmrs-guide/">GMRS Guide</a> · <a href="/gear/">Equipment & Recommendations</a> · <a href="/checklist/">Field Communications Checklist</a></p>
+<div class="panel"><strong>Ownership and testing disclosure</strong><p>Field Lab Media owns a SenseCAP Solar Node P1 Pro. Ownership does not mean every product or configuration discussed on this page has undergone independent hands-on testing. Product specifications should be verified with the manufacturer.</p></div>
+</section>
+</main>
+<footer><strong>FIELD LAB MEDIA</strong><p>Practical radio and field technology education.</p><p><a href="/">Home</a> · <a href="/gear/">Gear</a> · <a href="/checklist/">Checklist</a> · <a href="mailto:fieldlabmedia@gmail.com">Contact</a></p><p>© 2026 Field Lab Media.</p></footer>
+</body></html>
