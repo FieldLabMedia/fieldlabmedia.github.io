@@ -69,5 +69,5 @@ Layered home safety: locks, lighting, alarms, cameras, privacy, family plans, de
 ## Current change log
 - Added `/field-topics/` with the four new editorial pillars.
 - Added homepage navigation and resource card pointing to the new hub.
-- Added a direct PDF download link to `/checklist/`.\n- Added the approved MailerLite embed (`6ohY5t`, account `2877196`) to the checklist page; the signup and welcome-email workflow must still be tested live.
+- Added a direct PDF download link to `/checklist/`.\n- Added the approved MailerLite embed (`6ohY5t`, account `2877196`) to the checklist page; the signup and welcome-email workflow must still be tested live.\n- Added a homepage hero CTA linking directly to the checklist signup.
 - No production deployment, DNS changes, external email, or payment activation performed.
