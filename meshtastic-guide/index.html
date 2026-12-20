@@ -82,6 +82,15 @@ footer{border-top:1px solid var(--line);font-size:13px}
 <ul><li>Estimate power consumption for your intended configuration.</li><li>Choose a battery with suitable capacity and protection.</li><li>Use a solar panel and charge controller designed for the system.</li><li>Protect connectors and electronics from moisture.</li><li>Check battery condition and charging performance regularly.</li></ul>
 <p>Solar does not guarantee continuous operation. Plan for cloudy weather, seasonal sunlight and battery limitations.</p></section>
 
+<section><div class="eyebrow">POWER PLANNING / SIMPLE MATH</div><h2>Estimate node runtime before <em>adding solar</em></h2>
+<p>Battery labels can be confusing because milliamp-hours (mAh) alone do not tell you how much energy is stored. Compare batteries using watt-hours (Wh), which account for voltage.</p>
+<div class="panel"><strong>Battery energy</strong><p>Watt-hours = nominal voltage × amp-hours. For example, a hypothetical 3.7 V, 5 Ah battery stores about 18.5 Wh before accounting for protection-circuit limits, conversion losses, temperature and the usable discharge range.</p></div>
+<div class="panel"><strong>Estimated runtime</strong><p>Estimated hours = usable battery watt-hours ÷ average device power in watts. If a hypothetical setup averages 0.25 W and has 14 Wh available, the arithmetic estimate is 56 hours. This is an illustration, not a runtime claim for any specific node.</p></div>
+<ul><li>Use measured average power for your actual firmware, radio settings and traffic pattern whenever possible.</li><li>Account for GPS, Bluetooth, display use, transmit activity and peripherals.</li><li>Leave reserve capacity; do not plan to drain a battery to its absolute rated limit.</li><li>Expect cold temperatures, battery age and conversion losses to reduce usable energy.</li></ul>
+<p>For solar, estimate daily energy from panel rating × expected peak-sun hours, then reduce that figure for orientation, shade, weather, controller and charging losses. Use conservative local seasonal assumptions and provide enough battery reserve for several low-sun periods. A panel's advertised wattage is not a promise of daily energy production.</p>
+<p>Record actual battery voltage or state-of-charge trends over several days. That is more useful than relying on a single idealized calculation.</p>
+</section>
+
 <section><div class="eyebrow">08 / FIELD SETUP</div><h2>A sensible first <em>deployment</em></h2>
 <ol>
 <li>Confirm the device is compatible with Meshtastic.</li>
