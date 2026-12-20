@@ -40,7 +40,8 @@ Current work branch: `flm/phase-2-trust-foundation`
 
 ## Stage 5 — Reviews and credibility
 - [x] Publish the testing and review standards at `/review-standards/`.
-- [ ] Create a reusable review article template with model, setup, methods, conditions, observations, limitations, price and source links.
+- [x] Create a reusable review article template with model, setup, methods, conditions, observations, limitations, price and source links.
+- [x] Create a reusable product comparison template with source attribution and testing-status fields.
 - [ ] Prepare manufacturer inquiry and media-kit materials.
 - [ ] Build category-specific review pages only as products are actually evaluated.
 
@@ -68,4 +69,5 @@ Layered home safety: locks, lighting, alarms, cameras, privacy, family plans, de
 - MailerLite live signup and welcome-email delivery were tested; the checklist PDF link worked.
 - Added `/review-standards/` to document how FLM distinguishes manufacturer claims, ownership, hands-on observations and commercial relationships.
 - Linked the standards page from the homepage, Gear page and Field Topics hub.
+- Added reusable review and product-comparison templates under `/templates/` for consistent, evidence-based future coverage.
 - No new affiliate relationships, sponsorships, external emails, paid services or payment systems have been activated.
