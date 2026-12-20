@@ -73,6 +73,27 @@ https://www.reddit.com/r/gmrs/comments/1cwh03k/
 
 **Evidence label:** **Participant reported.** A participant reported improvement after changing the spacing. The thread is not a controlled test and does not establish a universal mounting distance.
 
+
+
+## Case 04 — “I programmed the repeater tones, but still got silence”: model-specific repeater channels
+
+**Original discussion:** Reddit r/gmrs, “Struggling to reach out and connect to repeaters”  
+https://www.reddit.com/r/gmrs/comments/1sar1vg/
+
+**Original problem:** A new GMRS operator using a Midland MTX275 mobile radio and roof-mounted antenna could hear local repeater traffic but could not make contact. They had entered the listed CTCSS codes and enabled the offset, and wondered whether distance or transmit power was the problem.
+
+**Breakthrough:** The original poster discovered that enabling repeater operation exposed additional repeater-specific channels (labeled with an “R”). The access codes had to be set on those repeater channels, rather than the ordinary channels they had initially configured.
+
+**Original poster confirmation:** They edited the post to say the issue was solved, then later followed up that they had corrected the channel selection and successfully accessed a repeater. They reported one long-distance contact from a favorable elevated location; that distance is an individual report and must not be presented as a typical range or promise.
+
+**What this teaches:** A radio can have model-specific channel banks or repeater modes that are not obvious from the front-panel labels. A user may enter the correct tone but save it to the wrong channel. Before changing antennas or buying a higher-power radio, confirm the exact model's repeater mode, channel bank, programming steps and manual.
+
+**Technical companion chapter:** GMRS repeater channel pairs, +5 MHz offset, model-specific channel banks, transmit tones, and manufacturer support/version differences.
+
+**Reader worksheet:** Record the exact radio model and hardware/version identifiers; note whether repeater mode is enabled; identify the exact repeater-specific memory channel; verify the published transmit access tone; and document the source of the instructions. Do not assume another model's programming sequence applies.
+
+**Evidence label:** **Original poster confirmed.** The poster explicitly edited the thread as solved and described successful repeater access after correcting the channel selection. The reported range is context-specific, not a coverage guarantee.
+
 ## Technical cross-check — Meshtastic Solar Node P1 receiving problems
 
 This is not counted as a community success story. It is a useful manufacturer technical reference for a future Meshtastic troubleshooting guide.
