@@ -8,9 +8,9 @@
 
 ## Working product promise
 
-Plan a practical GMRS communications setup before spending more money.
+Learn the technical fundamentals—and solve the kinds of real-world problems GMRS operators actually encounter.
 
-This workbook helps readers organize the decisions behind a useful radio setup: who needs to communicate, where they operate, licensing responsibilities, equipment roles, antenna placement, power, channel planning, field checks and maintenance.
+This workbook combines clear technical instruction with documented community troubleshooting cases. Readers learn how GMRS licensing, channels, repeaters, antennas, coax, SWR, power and system planning work, then see how those concepts help people diagnose real problems. It is designed to help readers make better decisions before spending more money.
 
 It is a planning and education resource. It does not guarantee coverage, replace FCC rules or manufacturer instructions, or provide emergency communications service.
 
@@ -30,7 +30,9 @@ A practical, printable workbook for planning home, vehicle and handheld communic
 - Power, charging and battery-care planning.
 - A channel and operator-plan worksheet.
 - A field-test log for recording conditions and actual results.
-- A maintenance checklist and staged buying plan.\n- Real-world case studies drawn from public user discussions, with clear labels showing whether the original poster confirmed the solution, another participant reported it, or the suggestion remains unverified.\n- Step-by-step troubleshooting worksheets that connect the story to the underlying technical lesson.
+- A maintenance checklist and staged buying plan.
+- Real-world case studies drawn from public user discussions, with clear labels showing whether the original poster confirmed the solution, another participant reported it, or the suggestion remains unverified.
+- Step-by-step troubleshooting worksheets that connect the story to the underlying technical lesson.\n- Real-world case studies drawn from public user discussions, with clear labels showing whether the original poster confirmed the solution, another participant reported it, or the suggestion remains unverified.\n- Step-by-step troubleshooting worksheets that connect the story to the underlying technical lesson.
 
 ### Who this is for
 - New GMRS users who want a structured starting point.
