@@ -23,18 +23,18 @@ small{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted)}
 </style>
 
-<meta name="description" content="Compare GMRS radios, Meshtastic devices, antennas and field communications gear. Use FLM's practical buying checklist and transparent affiliate disclosures before you buy.">
+<meta name="description" content="Compare GMRS radios, Meshtastic devices and field gear. Use the buying checklist and setup-cost calculator to compare complete equipment costs before you buy.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.github.io/gear/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GMRS Radios, Meshtastic Devices & Field Gear Buying Guide | FLM">
-<meta property="og:description" content="Compare GMRS radios, Meshtastic devices, antennas and field communications gear. Use FLM's practical buying checklist and transparent affiliate disclosures before you buy.">
+<meta property="og:description" content="Compare GMRS radios, Meshtastic devices and field gear. Use the buying checklist and setup-cost calculator to compare complete equipment costs before you buy.">
 <meta property="og:url" content="https://fieldlabmedia.github.io/gear/">
 <meta property="og:site_name" content="Field Lab Media">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="GMRS Radios, Meshtastic Devices & Field Gear Buying Guide | FLM">
-<meta name="twitter:description" content="Compare GMRS radios, Meshtastic devices, antennas and field communications gear. Use FLM's practical buying checklist and transparent affiliate disclosures before you buy.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GMRS Radios, Meshtastic Devices & Field Gear Buying Guide | FLM","description":"Compare GMRS radios, Meshtastic devices, antennas and field communications gear. Use FLM's practical buying checklist and transparent affiliate disclosures before you buy.","url":"https://fieldlabmedia.github.io/gear/","isPartOf":{"@type":"WebSite","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"}}</script>
+<meta name="twitter:description" content="Compare GMRS radios, Meshtastic devices and field gear. Use the buying checklist and setup-cost calculator to compare complete equipment costs before you buy.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GMRS Radios, Meshtastic Devices & Field Gear Buying Guide | FLM","description":"Compare GMRS radios, Meshtastic devices and field gear. Use the buying checklist and setup-cost calculator to compare complete equipment costs before you buy.","url":"https://fieldlabmedia.github.io/gear/","isPartOf":{"@type":"WebSite","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"}}</script>
 </head>
 <body>
 <header>
@@ -169,6 +169,64 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 <tr><th scope="row">Complete setup cost</th><td></td><td></td></tr>
 <tr><th scope="row">Open questions / limitations</th><td></td><td></td></tr>
 </tbody></table>
+
+<div class="item" id="setup-cost-calculator">
+<h3>Complete setup cost calculator</h3>
+<p>Compare two equipment options by adding the device and the extra costs needed to make each setup usable. Enter current prices from the retailer; the calculator does not fetch prices or recommend a seller.</p>
+<div class="grid">
+<div>
+<h3>Candidate A</h3>
+<label for="costAdevice">Device price (USD)</label><input id="costAdevice" type="number" min="0" max="1000000" step="0.01" value="100" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+<label for="costAaccessories">Required accessories (USD)</label><input id="costAaccessories" type="number" min="0" max="1000000" step="0.01" value="35" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+<label for="costAshipping">Shipping / delivery (USD)</label><input id="costAshipping" type="number" min="0" max="1000000" step="0.01" value="0" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+<label for="costAtax">Tax / other fees (USD)</label><input id="costAtax" type="number" min="0" max="1000000" step="0.01" value="0" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+</div>
+<div>
+<h3>Candidate B</h3>
+<label for="costBdevice">Device price (USD)</label><input id="costBdevice" type="number" min="0" max="1000000" step="0.01" value="125" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+<label for="costBaccessories">Required accessories (USD)</label><input id="costBaccessories" type="number" min="0" max="1000000" step="0.01" value="20" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+<label for="costBshipping">Shipping / delivery (USD)</label><input id="costBshipping" type="number" min="0" max="1000000" step="0.01" value="0" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+<label for="costBtax">Tax / other fees (USD)</label><input id="costBtax" type="number" min="0" max="1000000" step="0.01" value="0" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+</div>
+</div>
+<div class="note" aria-live="polite" aria-atomic="true">
+<p><strong>Candidate A complete setup:</strong> <output id="costAtotal">$135.00</output></p>
+<p><strong>Candidate B complete setup:</strong> <output id="costBtotal">$145.00</output></p>
+<p><strong>Difference:</strong> <output id="costDifference">$10.00</output></p>
+<p id="costMessage" class="small">Illustrative example only. Include all required accessories and verify final checkout totals.</p>
+</div>
+<button type="button" id="costReset">RESET EXAMPLE</button>
+<script>
+(function(){
+const ids=['costAdevice','costAaccessories','costAshipping','costAtax','costBdevice','costBaccessories','costBshipping','costBtax'];
+const fields=ids.map(id=>document.getElementById(id));
+const a=document.getElementById('costAtotal');
+const b=document.getElementById('costBtotal');
+const diff=document.getElementById('costDifference');
+const msg=document.getElementById('costMessage');
+const reset=document.getElementById('costReset');
+if(fields.some(x=>!x)||!a||!b||!diff||!msg||!reset)return;
+const defaults=[100,35,0,0,125,20,0,0];
+const money=n=>n.toLocaleString(undefined,{style:'currency',currency:'USD'});
+function calculate(){
+const v=fields.map(x=>x.value===''?NaN:Number(x.value));
+if(!v.every(Number.isFinite)||v.some(x=>x<0||x>1000000)){
+a.textContent='—';b.textContent='—';diff.textContent='—';msg.textContent='Enter non-negative amounts up to $1,000,000 for each cost category.';return;
+}
+const totalA=v.slice(0,4).reduce((s,x)=>s+x,0);
+const totalB=v.slice(4,8).reduce((s,x)=>s+x,0);
+a.textContent=money(totalA);b.textContent=money(totalB);
+const delta=Math.abs(totalA-totalB);
+diff.textContent=money(delta)+(totalA===totalB?' — equal totals':totalA<totalB?' — Candidate A costs less':' — Candidate B costs less');
+msg.textContent='Compare like-for-like configurations. This total does not measure quality, compatibility, warranty value, durability or performance. Check final retailer checkout totals.';
+}
+fields.forEach(x=>x.addEventListener('input',calculate));
+reset.addEventListener('click',()=>{fields.forEach((x,i)=>x.value=defaults[i]);calculate();});
+calculate();
+})();
+</script>
+</div>
+
 <p><button type="button" onclick="window.print()">Print / Save comparison worksheet</button></p>
 <p><strong>Before purchasing:</strong> confirm the exact model, current specifications, compatibility, return policy and applicable operating rules with the manufacturer or retailer.</p>
 </section>
