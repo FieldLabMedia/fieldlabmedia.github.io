@@ -38,6 +38,7 @@ Read these pages before making changes to content themes, profile descriptions o
 - Gear and recommendations: https://fieldlabmedia.github.io/gear/
 - Resource Center: https://fieldlabmedia.github.io/resources/
 - Testing and review standards: https://fieldlabmedia.github.io/review-standards/
+- Manufacturer and media partnerships: https://fieldlabmedia.github.io/partners/
 
 Use the exact subject matter and claims on these pages. If a page says a topic is a guide or planned coverage, do not turn that into a claim that FLM has tested products or completed field deployments.
 
@@ -71,6 +72,8 @@ Build a prioritized prospect list that matches the actual site coverage. Researc
 For each prospect, record: company, product category, why it fits FLM, relevant website page, official partnership/media contact, affiliate or creator program (if publicly documented), geographic availability, date checked, and a concise personalized pitch angle. Prioritize companies with products that naturally complement existing FLM guides and tools.
 
 Do not claim a relationship exists unless it is confirmed. Do not invent contact addresses, commission rates, program terms, audience metrics or product capabilities. Use official company sources for contact details and program rules.
+
+The public **Work With FLM** page at https://fieldlabmedia.github.io/partners/ is the external-facing explanation of coverage areas, collaboration types and editorial standards. Link to it in appropriate company introductions alongside the most relevant technical guide.
 
 ## 6. Outreach workflow and authority
 
