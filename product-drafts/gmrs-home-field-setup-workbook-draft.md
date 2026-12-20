@@ -225,3 +225,55 @@ Primary regulatory reference:
 - [ ] Determine price and checkout/delivery provider.
 - [ ] Test checkout, delivery, refund and customer-support process.
 - [ ] Obtain explicit approval before activating any payment or paid offer.
+
+
+---
+
+## 11. Learn the fundamentals, then learn from real-world cases
+
+This workbook deliberately combines two complementary kinds of learning.
+
+### Track A — Technical guide
+
+The core chapters above teach the underlying planning and operating concepts: licensing, system roles, antenna placement, feedlines, power, channel planning, testing and maintenance. Future technical expansions should add clear, standalone explainers for:
+
+- GMRS channel groups, repeater pairs and the role of the +5 MHz transmit offset.
+- CTCSS and DCS access tones, receive tones, and what privacy codes do not do.
+- Antenna basics: polarization, height, line of sight, directional versus omnidirectional patterns, and installation environment.
+- Coax and connectors: cable type, length, loss, connector compatibility, condition, weatherproofing and adapters.
+- SWR: what it measures, what it does not measure, measurement setup, and why a low reading alone does not prove good coverage or antenna efficiency.
+- Power systems: radio current draw, duty cycle, battery compatibility, fusing and safe portable-power planning.
+- Repeater etiquette, access permission, programming records and troubleshooting.
+- Safe installation practices, lightning/electrical hazards and when to use a qualified installer.
+
+Every technical explanation must be checked against current FCC rules, the exact equipment manual, and suitable technical references. Avoid one-size-fits-all settings: channel use, power limits, antenna rules and equipment authorization depend on the service, station type and exact equipment.
+
+### Track B — Real-world troubleshooting cases
+
+Alongside each relevant technical topic, include short, clearly labeled case studies drawn from public user discussions. Each one should show the original symptom, what the person tried, the response that helped, whether the original poster confirmed the result, and the technical lesson.
+
+A case study is not a substitute for the technical explanation. It is the human example that helps the reader recognize the problem and understand why the diagnostic process matters.
+
+### How the two tracks work together
+
+| Technical lesson | Real-world scenario |
+|---|---|
+| Antenna connections and feedline inspection | “I can hear the repeater, but it won't hear me.” |
+| Repeater channel pairs and access tones | “I can hear the repeater on one channel, but my transmission isn't getting through.” |
+| Antenna placement, obstructions and line of sight | “Why can't I reach someone nearby?” |
+| Coax selection, connector condition and SWR | “I installed a better antenna and got worse results.” |
+| Interference and receiver overload | “Why does my radio or mesh node stop receiving when another device transmits?” |
+| Battery capacity, solar input and duty cycle | “Why does my remote node die overnight or during winter?” |
+| Operator procedures and channel plans | “My family has radios, but nobody knows what to do with them.” |
+
+### Case-study evidence labels
+
+Every story must use one of these labels:
+
+- **Original poster confirmed:** The person who asked the question explicitly reports that the suggested change worked.
+- **Original poster tentative:** The person reports that it appears to work, but the outcome is not fully established.
+- **Another participant reproduced/reported:** A different participant documents the same symptom and their own successful troubleshooting.
+- **Suggested, not confirmed:** Advice appears in the thread without a documented successful outcome.
+- **FLM tested:** FLM personally reproduced and documented the test. Do not use this label for online reports or equipment ownership.
+
+Keep the original technical workbook intact as the foundation. Add cases to explain and reinforce the concepts—not to replace the instructional chapters.
