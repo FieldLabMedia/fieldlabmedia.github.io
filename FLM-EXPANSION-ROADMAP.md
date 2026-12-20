@@ -22,7 +22,7 @@ Production branch: `main` (not modified by this project)
 - [x] Add a checklist conversion path to the Field Topics hub.
 - [x] Standardize the primary navigation across all six public pages.
 - [x] Add Cloudflare Web Analytics to the Field Topics hub and verify one beacon per page.
-- [ ] Review duplicate/legacy Gear file before any removal.
+- [x] Inspect the legacy `gear/index.html.` file; retain it because it contains equipment-inventory notes and is not referenced by the current navigation. Do not remove without confirming its purpose.
 
 ## Stage 2 — Lead generation
 - [x] Add the previously approved MailerLite universal embed and form identifier to the checklist landing page (live form rendering still needs verification).
@@ -33,6 +33,7 @@ Production branch: `main` (not modified by this project)
 
 ## Stage 3 — Affiliate and buyer-guide infrastructure
 - [x] Add planned categories for portable power, drones, rugged field equipment and home safety without inventing product recommendations.
+- [x] Document the existing FLM field bench as available equipment for future coverage, clearly separating ownership from completed testing.
 - [ ] Add verified products and comparison templates as suitable sources and testing status are confirmed.
 - [ ] Build comparison templates with price, use case, trade-offs, source links, and testing status.
 - [ ] Add new affiliate links only after the relevant program and link are confirmed.
@@ -76,6 +77,7 @@ Layered home safety: locks, lighting, alarms, cameras, privacy, family plans, de
 - Added a direct PDF download link to `/checklist/`; confirmed the PDF exists in the repository.
 - Standardized navigation across the six public pages and added analytics coverage to `/field-topics/`.
 - Added planned expansion categories and a checklist CTA to the Equipment Bench.
+- Added a clearly labeled FLM Field Bench inventory section for equipment available for future coverage; it makes no unsupported testing claims.
 - Added a checklist CTA to the Field Topics hub.
 - Added the approved MailerLite embed (`6ohY5t`, account `2877196`) to the checklist page; the signup and welcome-email workflow must still be tested live.
 - Added a homepage hero CTA linking directly to the checklist signup.
