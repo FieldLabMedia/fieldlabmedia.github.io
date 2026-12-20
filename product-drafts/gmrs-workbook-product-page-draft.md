@@ -30,7 +30,7 @@ A practical, printable workbook for planning home, vehicle and handheld communic
 - Power, charging and battery-care planning.
 - A channel and operator-plan worksheet.
 - A field-test log for recording conditions and actual results.
-- A maintenance checklist and staged buying plan.
+- A maintenance checklist and staged buying plan.\n- Real-world case studies drawn from public user discussions, with clear labels showing whether the original poster confirmed the solution, another participant reported it, or the suggestion remains unverified.\n- Step-by-step troubleshooting worksheets that connect the story to the underlying technical lesson.
 
 ### Who this is for
 - New GMRS users who want a structured starting point.
@@ -44,7 +44,7 @@ A practical, printable workbook for planning home, vehicle and handheld communic
 - Anyone expecting a product-specific performance test or endorsement.
 
 ### Why use a workbook?
-Radio setup decisions are connected. A radio, antenna, power source, location and operator plan need to work together. This workbook gives readers a place to record those decisions and revisit them as their equipment or needs change.
+Radio setup decisions are connected. A radio, antenna, power source, location and operator plan need to work together. The technical chapters explain those relationships. The real-world case studies show how ordinary operators ran into problems, what troubleshooting helped, and what readers can learn without treating one person's experience as a universal guarantee.
 
 ### Important notes
 GMRS operation in the United States is subject to FCC rules. Readers must verify current licensing, equipment authorization, operating limits and other requirements using official sources before transmitting. The workbook is educational and does not provide legal, engineering or emergency-service advice.
