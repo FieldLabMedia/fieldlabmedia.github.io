@@ -81,7 +81,7 @@ FLM distinguishes manufacturer specifications from hands-on observations. Mentio
 
 ## Pricing hypothesis — not a decision
 
-A possible introductory test range is **US$9–$15**, depending on final page count, design quality, originality of diagrams and worksheet usefulness. This is an internal hypothesis, not a researched market price or approved offer. Compare similar products and assess the finished product before setting a price.
+A preliminary market scan found adjacent GMRS products ranging from a $0.99 printable communication guide on Etsy, to an $8.99 GMRS beginner eBook, to print books listed around $19.99–$24.95. These are asking prices for different products and formats, not evidence of sales volume or customer willingness to pay. Sources checked 2026-12-20: https://www.etsy.com/listing/1883489965/emergency-communication-guide-prepper ; https://www.barnesandnoble.com/w/gmrs-user-guide-for-beginners-laitan-michael/1149978741?ean=2940185173237 ; https://bookshop.org/p/books/gmrs-radio-guide-for-beginners-and-experts-the-complete-step-by-step-masterclass-in-licensing-setup-programming-and-advanced-signal-strategies-for/c143f9684369bb9d ; https://www.booksamillion.com/p/Technical-Guide-GMRS/Sean-D-Liming/9798985417258.\n\nFor FLM's first focused downloadable workbook, a more conservative **US$6.99–$9.99** test range may be worth evaluating after the product is complete. This remains an internal hypothesis, not an approved price. Its value must come from genuinely useful, well-designed worksheets and accurate, maintained information—not merely repackaging generic radio advice. Recheck competitor listings immediately before launch.
 
 ## Launch gates
 
