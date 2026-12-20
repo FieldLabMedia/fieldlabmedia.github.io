@@ -18,12 +18,12 @@ Production branch: `main` (not modified by this project)
 - [x] Link the new topic hub from the homepage.
 - [x] Add the new topic hub to its own navigation.
 - [x] Connect the existing printable checklist PDF from the checklist landing page.
-- [ ] Standardize the remaining page navigation and visual system.
+- [x] Add the Field Topics link to the existing Gear, GMRS and Meshtastic navigation.\n- [ ] Standardize the remaining page visual system.
 - [ ] Review duplicate/legacy Gear file before any removal.
 
 ## Stage 2 — Lead generation
-- [ ] Verify the live MailerLite embed and form identifier before adding or changing forms.
-- [ ] Connect the checklist landing page to the approved signup and delivery flow.
+- [x] Add the previously approved MailerLite universal embed and form identifier to the checklist landing page (live form rendering still needs verification).
+- [x] Connect the checklist landing page to the approved signup form; the welcome automation and PDF delivery still need an end-to-end test.
 - [ ] Draft and review the welcome email sequence.
 - [ ] Add relevant signup calls to action to high-intent pages.
 - [ ] Test signup, consent language, delivery, and unsubscribe behavior.
@@ -69,5 +69,5 @@ Layered home safety: locks, lighting, alarms, cameras, privacy, family plans, de
 ## Current change log
 - Added `/field-topics/` with the four new editorial pillars.
 - Added homepage navigation and resource card pointing to the new hub.
-- Added a direct PDF download link to `/checklist/`.
+- Added a direct PDF download link to `/checklist/`.\n- Added the approved MailerLite embed (`6ohY5t`, account `2877196`) to the checklist page; the signup and welcome-email workflow must still be tested live.
 - No production deployment, DNS changes, external email, or payment activation performed.
