@@ -20,7 +20,7 @@ FLM is not just a radio page and should not be positioned as a generic survivali
 5. **Communications and connected systems** — GMRS, Meshtastic/LoRa, antennas, repeaters, emergency communications, network links and practical field testing.
 6. **Power and equipment integration** — batteries, portable power stations, solar charging, cables, connectors, charging plans and total setup cost.
 
-The strongest FLM angle is the **system between the devices**: a drone or camera needs power, a communications path, data handling, maintenance and an operating plan. Show how the pieces fit together.
+The strongest FLM angle is the **system between the devices**: a drone or camera needs power, a communications path, data handling, maintenance and an operating plan. Show how the pieces fit together. The new printable planner is a useful anchor for content that connects sensors, aerial platforms, networks, backup power, privacy and failure planning.
 
 ## 3. Website pages to review and use
 
@@ -37,6 +37,7 @@ Read these pages before making changes to content themes, profile descriptions o
 - Portable power and solar: https://fieldlabmedia.github.io/portable-power/
 - Gear and recommendations: https://fieldlabmedia.github.io/gear/
 - Resource Center: https://fieldlabmedia.github.io/resources/
+- Integrated field system planner: https://fieldlabmedia.github.io/field-system-planner/
 - Testing and review standards: https://fieldlabmedia.github.io/review-standards/
 - Manufacturer and media partnerships: https://fieldlabmedia.github.io/partners/
 
