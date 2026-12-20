@@ -19,7 +19,8 @@ Production branch: `main` (not modified by this project)
 - [x] Add the new topic hub to its own navigation.
 - [x] Connect the existing printable checklist PDF from the checklist landing page.
 - [x] Add the Field Topics link to the existing Gear, GMRS and Meshtastic navigation.
-- [x] Add a checklist conversion path to the Field Topics hub. - [x] Standardize the primary navigation across all six public pages.
+- [x] Add a checklist conversion path to the Field Topics hub.
+- [x] Standardize the primary navigation across all six public pages.
 - [x] Add Cloudflare Web Analytics to the Field Topics hub and verify one beacon per page.
 - [ ] Review duplicate/legacy Gear file before any removal.
 
@@ -75,5 +76,7 @@ Layered home safety: locks, lighting, alarms, cameras, privacy, family plans, de
 - Added a direct PDF download link to `/checklist/`; confirmed the PDF exists in the repository.
 - Standardized navigation across the six public pages and added analytics coverage to `/field-topics/`.
 - Added planned expansion categories and a checklist CTA to the Equipment Bench.
-- Added a checklist CTA to the Field Topics hub. - Added the approved MailerLite embed (`6ohY5t`, account `2877196`) to the checklist page; the signup and welcome-email workflow must still be tested live. - Added a homepage hero CTA linking directly to the checklist signup.
+- Added a checklist CTA to the Field Topics hub.
+- Added the approved MailerLite embed (`6ohY5t`, account `2877196`) to the checklist page; the signup and welcome-email workflow must still be tested live.
+- Added a homepage hero CTA linking directly to the checklist signup.
 - No production deployment, DNS changes, external email, or payment activation performed.
