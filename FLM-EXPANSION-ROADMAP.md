@@ -1,7 +1,7 @@
 # Field Lab Media — Expansion Build Roadmap
 
 Production branch: `main`  
-Current work branch: `flm/phase-2-trust-foundation`
+Current work branch: `flm/paid-guide-draft` (internal product development; not published)
 
 ## Working principles
 - Preserve the live site while changes are developed and checked.
@@ -33,8 +33,10 @@ Current work branch: `flm/phase-2-trust-foundation`
 - [ ] Add consistent UTM conventions and conversion tracking where supported.
 
 ## Stage 4 — FLM-owned products
-- [ ] Develop the Emergency Communications Quick-Start Guide.
-- [ ] Create a product page and preview.
+- [x] Draft the Practical GMRS Home & Field Setup Workbook manuscript on a separate development branch (internal review required; not for sale).
+- [x] Draft companion product-page copy and packaging requirements on the same development branch (internal only; not published).
+- [ ] Complete regulatory/technical review, original diagrams, printable worksheets and final PDF design.
+- [ ] Create a public product page and preview only after the product is ready and launch is approved.
 - [ ] Compare checkout and digital-delivery providers, including fees and requirements.
 - [ ] Test purchase and delivery before any commercial launch. No checkout or payment activation without explicit approval.
 
@@ -70,4 +72,5 @@ Layered home safety: locks, lighting, alarms, cameras, privacy, family plans, de
 - Added `/review-standards/` to document how FLM distinguishes manufacturer claims, ownership, hands-on observations and commercial relationships.
 - Linked the standards page from the homepage, Gear page and Field Topics hub.
 - Added reusable review and product-comparison templates under `/templates/` for consistent, evidence-based future coverage.
+- Started an internal GMRS workbook product package on `flm/paid-guide-draft`: manuscript and companion sales-page draft are separate from `main` and are not publicly offered.
 - No new affiliate relationships, sponsorships, external emails, paid services or payment systems have been activated.
