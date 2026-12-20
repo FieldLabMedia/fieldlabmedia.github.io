@@ -18,18 +18,21 @@ Production branch: `main` (not modified by this project)
 - [x] Link the new topic hub from the homepage.
 - [x] Add the new topic hub to its own navigation.
 - [x] Connect the existing printable checklist PDF from the checklist landing page.
-- [x] Add the Field Topics link to the existing Gear, GMRS and Meshtastic navigation.\n- [ ] Standardize the remaining page visual system.
+- [x] Add the Field Topics link to the existing Gear, GMRS and Meshtastic navigation.
+- [x] Add a checklist conversion path to the Field Topics hub. - [x] Standardize the primary navigation across all six public pages.
+- [x] Add Cloudflare Web Analytics to the Field Topics hub and verify one beacon per page.
 - [ ] Review duplicate/legacy Gear file before any removal.
 
 ## Stage 2 — Lead generation
 - [x] Add the previously approved MailerLite universal embed and form identifier to the checklist landing page (live form rendering still needs verification).
 - [x] Connect the checklist landing page to the approved signup form; the welcome automation and PDF delivery still need an end-to-end test.
 - [ ] Draft and review the welcome email sequence.
-- [ ] Add relevant signup calls to action to high-intent pages.
+- [x] Add checklist calls to action on the homepage and Field Topics hub; GMRS and Meshtastic pages already link to the checklist.
 - [ ] Test signup, consent language, delivery, and unsubscribe behavior.
 
 ## Stage 3 — Affiliate and buyer-guide infrastructure
-- [ ] Organize gear into communications, portable power, antennas, mesh networking, drones, field equipment, and home safety.
+- [x] Add planned categories for portable power, drones, rugged field equipment and home safety without inventing product recommendations.
+- [ ] Add verified products and comparison templates as suitable sources and testing status are confirmed.
 - [ ] Build comparison templates with price, use case, trade-offs, source links, and testing status.
 - [ ] Add new affiliate links only after the relevant program and link are confirmed.
 - [ ] Add clear page-level affiliate disclosures and link tracking.
@@ -47,7 +50,7 @@ Production branch: `main` (not modified by this project)
 - [ ] Build category-specific review pages as products are actually tested.
 
 ## Stage 6 — Analytics and quality assurance
-- [ ] Verify Cloudflare analytics on every page.
+- [x] Verify Cloudflare analytics script is present once on each of the six public pages.
 - [ ] Add consistent UTM conventions and conversion events where supported.
 - [ ] Test all internal links, downloads, responsive layouts, and accessibility basics.
 - [ ] Review metadata, disclosures, and page titles.
@@ -69,5 +72,8 @@ Layered home safety: locks, lighting, alarms, cameras, privacy, family plans, de
 ## Current change log
 - Added `/field-topics/` with the four new editorial pillars.
 - Added homepage navigation and resource card pointing to the new hub.
-- Added a direct PDF download link to `/checklist/`.\n- Added the approved MailerLite embed (`6ohY5t`, account `2877196`) to the checklist page; the signup and welcome-email workflow must still be tested live.\n- Added a homepage hero CTA linking directly to the checklist signup.
+- Added a direct PDF download link to `/checklist/`; confirmed the PDF exists in the repository.
+- Standardized navigation across the six public pages and added analytics coverage to `/field-topics/`.
+- Added planned expansion categories and a checklist CTA to the Equipment Bench.
+- Added a checklist CTA to the Field Topics hub. - Added the approved MailerLite embed (`6ohY5t`, account `2877196`) to the checklist page; the signup and welcome-email workflow must still be tested live. - Added a homepage hero CTA linking directly to the checklist signup.
 - No production deployment, DNS changes, external email, or payment activation performed.
