@@ -7,9 +7,11 @@
 
 ## A directional antenna built for quick deployment
 
-This field setup features a homemade six-element Yagi antenna tuned around the middle of the GMRS frequency range. The antenna has a magnetic base for quick mounting and is used by its builder as a go-to option for directional communications while mobile or working in the field.
+This field setup features a homemade six-element Yagi antenna tuned to **462.7250 MHz**. The antenna has a magnetic base for quick mounting and is used by its builder as a go-to option for directional communications while mobile or working in the field.
 
-The builder reports an SWR reading of **1.01**. That is the reported measurement for this antenna; the measurement setup, instrument, calibration, test frequency, and bandwidth have not yet been documented, so FLM is not presenting it as an independently verified result.
+The builder reports an SWR reading of **1.01**. That is the reported measurement for this antenna; the measurement setup, instrument, calibration, and frequency span have not yet been documented, so FLM is not presenting it as an independently verified result.
+
+The specified 462.7250 MHz frequency is one of the GMRS 462 MHz main-channel center frequencies (the highest of those eight listed frequencies), rather than the midpoint of the entire GMRS allocation. See 47 CFR § 95.1763 for the channel table.
 
 Unlike an omnidirectional antenna, a Yagi is directional. Its useful coverage is concentrated toward the antenna's intended forward direction, so orientation matters. This makes it a practical tool when the operator wants to favor a particular direction rather than provide equal coverage in every direction.
 
@@ -17,7 +19,7 @@ Unlike an omnidirectional antenna, a Yagi is directional. Its useful coverage is
 
 - **Antenna:** Homemade Yagi
 - **Element count:** Six
-- **Band:** GMRS; described by the builder as tuned near the middle of the GMRS frequencies
+- **Tuned frequency:** 462.7250 MHz
 - **Reported SWR:** 1.01
 - **Mount:** Magnetic base for quick attachment
 - **Use:** Directional communications on the go
@@ -34,10 +36,10 @@ Use only a secure, suitable mounting surface and confirm the antenna and feed li
 
 ## What FLM has and has not verified
 
-This feature is based on the builder's description and supplied video. FLM has not independently measured SWR, confirmed the antenna's exact center frequency or bandwidth, measured gain, or conducted a controlled range test. The reported 1.01 SWR is therefore attributed to the builder.
+This feature is based on the builder's description and supplied video. FLM has not independently measured SWR, confirmed the antenna's frequency response or bandwidth, measured gain, or conducted a controlled range test. The reported 1.01 SWR is therefore attributed to the builder.
 
 Before publishing a full technical build article, add:
-- Exact measured frequency (MHz) and the frequency span over which SWR remains acceptable.
+- The frequency span over which SWR remains acceptable.
 - Analyzer or meter make/model and calibration or measurement method.
 - Element dimensions, spacing, boom length, and material details, if the builder is comfortable sharing them.
 - Feed-line type and length, connector details, and mounting surface.
@@ -46,9 +48,9 @@ Before publishing a full technical build article, add:
 
 ## Suggested short social caption
 
-A homemade six-element GMRS Yagi, tuned near the middle of the band, with a magnetic base for quick mounting. The builder reports an SWR of 1.01 and uses it as a go-to directional antenna for communications on the go. Direction matters with a Yagi—this setup is built to favor a chosen direction, not provide equal coverage all around.
+A homemade six-element GMRS Yagi tuned to 462.7250 MHz, with a magnetic base for quick mounting. The builder reports an SWR of 1.01 and uses it as a go-to directional antenna for communications on the go. Direction matters with a Yagi—this setup is built to favor a chosen direction, not provide equal coverage all around.
 
-#GMRS #HamRadio #RadioCommunications #FieldLabMedia
+#GMRS #RadioCommunications #FieldLabMedia
 
 ## Editorial disclosure
 
