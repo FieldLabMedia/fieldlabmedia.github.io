@@ -19,6 +19,7 @@ Unlike an omnidirectional antenna, a Yagi is directional. Its useful coverage is
 
 - **Antenna:** Homemade Yagi
 - **Element count:** Six
+- **Driven element:** Builder reports a length of 12 5/8 inches, with a 1/2-inch gap between the upper and lower sections at the feed point. It has not yet been clarified whether the stated length includes the gap.
 - **Tuned frequency:** 462.7250 MHz
 - **Reported SWR:** 1.01
 - **Mount:** Magnetic base for quick attachment
@@ -42,13 +43,14 @@ Before publishing a full technical build article, add:
 - The frequency span over which SWR remains acceptable.
 - Analyzer or meter make/model and calibration or measurement method.
 - Element dimensions, spacing, boom length, and material details, if the builder is comfortable sharing them.
+- Clarification whether the 12 5/8-inch driven-element dimension includes the 1/2-inch feed-point gap.
 - Feed-line type and length, connector details, and mounting surface.
 - Photos or footage showing the antenna elements and feed point clearly.
 - Any real-world test conditions and results, recorded without implying guaranteed range.
 
 ## Suggested short social caption
 
-A homemade six-element GMRS Yagi tuned to 462.7250 MHz, with a magnetic base for quick mounting. The builder reports an SWR of 1.01 and uses it as a go-to directional antenna for communications on the go. Direction matters with a Yagi—this setup is built to favor a chosen direction, not provide equal coverage all around.
+A homemade six-element GMRS Yagi tuned to 462.7250 MHz, with a magnetic base for quick mounting. The builder reports an SWR of 1.01 and uses it as a go-to directional antenna for communications on the go. The driven element is reported as 12 5/8 inches with a 1/2-inch feed-point gap. Direction matters with a Yagi—this setup is built to favor a chosen direction, not provide equal coverage all around.
 
 #GMRS #RadioCommunications #FieldLabMedia
 
