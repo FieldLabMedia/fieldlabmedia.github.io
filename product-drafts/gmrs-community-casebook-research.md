@@ -1,159 +1,152 @@
-# FLM GMRS Workbook — Community-Solved Case Research
+# FLM GMRS & Field Communications — Community Case Research
 
 **Internal research draft — not for sale or public distribution**  
-**Purpose:** Build the workbook around real problems people encountered, the troubleshooting path, and the solution the original poster or participant reported. Community posts are anecdotes, not controlled tests or universal instructions.
+**Purpose:** Build a companion case library alongside the technical workbook. Community posts are individual experiences, not controlled tests or universal instructions.
+
+## The two-track product
+
+The main workbook remains a technical guide: licensing, channels, repeater operation, antennas, feedlines, SWR, power, system planning, field testing and maintenance.
+
+This casebook adds the human side: real people describing a problem, what they tried, what other users suggested, and whether the person who asked reported success. Each case should reinforce a technical lesson in the main workbook.
 
 ## Editorial rule: follow the whole story
 
 A case earns a place in the workbook only when we can identify:
 1. The person's actual goal and symptom.
-2. What they had already tried, where the thread documents it.
+2. What they had already tried, where documented.
 3. The suggestion or diagnostic step that changed the outcome.
-4. A follow-up from the original poster or a clearly identified participant confirming what happened.
+4. Whether the original poster confirmed success, another participant reported their own result, or the thread contains advice only.
 5. The limits of what the story proves.
 
-Do not turn an unconfirmed comment into a proven fix. Do not reproduce usernames, profile details, or long quotations unless necessary and permitted. Summarize in FLM's own words, link to the original discussion, and make clear that community reports are individual experiences.
+Do not turn an unconfirmed comment into a proven fix. Do not reproduce usernames, profile details, or long quotations unless necessary and permitted. Summarize in FLM's own words, link to the original discussion, and identify community reports as anecdotes.
 
-## Research case 01 — The attic antenna that performed worse than the kitchen setup
+## Case 01 — “I can hear the repeater, but it won't hear me”: antenna not fully seated
 
-**Reader-facing hook:** “I installed a better antenna, but my range got worse. What did I miss?”
+**Original discussion:** myGMRS, “Baofeng UV-5G GMRS Repeater Setup”  
+https://forums.mygmrs.com/topic/7808-baofeng-uv-5g-gmrs-repeater-setup/
 
-**Original discussion:** myGMRS, “GMRS attic antenna not working”  
-https://forums.mygmrs.com/topic/8495-gmrs-attic-antenna-not-working/  
-Original poster follow-up dated September 17, 2024.
+**Original problem:** A new operator was trying to set up a Baofeng UV-5G for repeater use and was unsure about offset and transmit/receive CTCSS settings. The radio did not appear to transmit correctly.
 
-**What happened:** The operator had poor results with an attic antenna and a long LMR-400 feedline. A kitchen setup had previously worked better. During troubleshooting, the operator noticed the LMR-400 connection felt loose even though it had been finger-tightened. They substituted the shorter RG-58 cable used in the kitchen while keeping the antenna in the attic.
+**Important distinction:** The original poster's problem is not shown as definitively solved in the thread. Another participant, while trying to help, unboxed two UV-9G radios and discovered that both had a similar repeater connection problem.
 
-**Reported outcome:** The operator reported successful simplex communication over a stated 19.6-mile straight-line distance, with signal degradation in dense foliage and valleys. This is the poster's report, not an FLM-verified range test.
+**Participant's reported breakthrough:** After trying programming changes and another antenna, the participant found that the supplied antenna was not making proper contact. They reported that the antenna needed to be seated more snugly; once fully seated, their radios worked for transmit and receive.
 
-**What the reader should learn:** Do not assume the antenna itself is the problem. Check the entire RF path: connector engagement and condition, adapters, feedline, antenna, mounting, and the radio connection. Change one variable at a time and compare against a known-working configuration. Never transmit into a potentially damaged or disconnected antenna system.
+**What this teaches:** Before changing programming repeatedly or buying accessories, inspect the physical connection. Check that the correct antenna is fully and properly engaged according to the radio manual, and inspect for visible damage. Do not overtighten or force a connector. Do not transmit if the antenna connection is damaged or uncertain.
 
-**Important nuance:** This case does not show that RG-58 is generally superior to LMR-400. Cable loss depends on cable type, frequency, length, condition, and connector quality. The useful lesson is fault isolation and connector inspection—not “use thinner coax.”
+**Technical companion chapter:** antenna connectors, radio/antenna compatibility, repeater programming, and receive-versus-transmit troubleshooting.
 
-**Workbook exercise:** Draw the signal path from radio to antenna. Record every cable, adapter, connector, and approximate length. Inspect safely with the radio powered down. If substituting a known-good cable, change only that one part and document the result.
+**Reader worksheet:** Record the exact radio model, antenna model, connector type, repeater channel, required transmit access setting, and symptom. Power down before inspecting or reconnecting the antenna. Change one variable at a time.
 
-**Evidence grade:** Strong community case: the original poster explicitly marked the issue solved and described the substitution and outcome. Not independently tested by FLM.
+**Evidence label:** **Another participant reproduced/reported.** The thread documents that participant's successful fix on their own UV-9G radios, not a confirmed resolution by the original UV-5G poster. This nuance must remain in any published version.
 
-## Research case 02 — The unexplained noise at a temporary repeater site
+## Case 02 — “Why can I hear the repeater on this channel but not access it?”
 
-**Reader-facing hook:** “Why is a strange electronic noise getting into our repeater system?”
+**Original discussion:** Reddit r/gmrs, “GMRS Noobie Help”  
+https://www.reddit.com/r/gmrs/comments/1hiap9g/
 
-**Original discussion:** myGMRS, “Help identifying this tone when using GMRS Repeater”  
-https://forums.mygmrs.com/topic/10734-help-identifying-this-tone-when-using-gmrs-repeater/  
-Original poster's solution update dated October 21, 2025.
+**Original problem:** A new operator had permission to use a repeater transmitting on 462.725 MHz. They programmed channel 22 and matching CTCSS tones for transmit and receive, but did not think they were reaching the repeater.
 
-**What happened:** A group testing a temporary repeater in a wooded location heard an intermittent tone/noise that appeared across radios and complicated testing. The system included a repeater, an elevated antenna, and a battery pack.
+**Community suggestion:** A commenter recommended the appropriate GMRS repeater channel (channel 30 for this 462.725 MHz output), setting the transmit tone, and leaving the receive tone off initially to simplify troubleshooting. The explanation was that the repeater receives on the paired 467.725 MHz input while transmitting back on 462.725 MHz.
 
-**Reported outcome:** The poster later identified the source as a Bluetooth battery monitor. The interference appeared when the antenna cable and battery pack were in a particular physical arrangement. Moving the antenna a few inches or rotating/moving the battery pack reportedly eliminated the noise.
+**Original poster response:** The original poster replied, “I think it worked!” and asked why channel 30 worked rather than channel 22. A follow-up explained the repeater input/output pairing.
 
-**What the reader should learn:** Not every strange sound is a radio programming problem or a defective repeater. Nearby electronics, power equipment, wiring, and physical layout can contribute to interference. Keep a troubleshooting log and vary one physical factor at a time.
+**What this teaches:** Hearing a repeater's output does not prove the radio is transmitting on the repeater's input. A repeater channel is a paired-frequency arrangement, not simply the same simplex channel with a tone. For GMRS repeater operation, use the correct channel and the repeater owner's current access instructions. Exact radio menus and channel labels vary by model.
 
-**Workbook exercise:** List nearby electronics and power components. Note cable routing and relative positions. With the system operated safely and in compliance with equipment instructions, compare the symptom before and after changing one placement variable. Do not defeat shielding, grounding, or safety protections.
+**Technical companion chapter:** GMRS channel plan, repeater pairs, +5 MHz transmit offset, CTCSS/DCS transmit access tones, optional receive tones, and repeater permission.
 
-**Evidence grade:** Strong community case: the original poster supplied a specific follow-up describing the identified source and reported corrective action. Not independently reproduced by FLM.
+**Reader worksheet:** Write down the repeater's published output frequency, the matching input frequency/channel, required transmit tone or code, owner permission/access notes, radio model, and the exact programmed channel. Verify against current official rules and the radio manual before transmitting.
 
-## Research case 03 — A repeater setup that would not work because the radio was in the wrong mode
+**Evidence label:** **Original poster tentative.** The poster reported “I think it worked,” which is encouraging but not a definitive later confirmation. Do not upgrade this to a fully confirmed success story without further evidence.
 
-**Reader-facing hook:** “I entered the repeater settings, but the radio just beeps when I press transmit.”
+## Case 03 — Antenna near metal mast: installation geometry can change performance
 
-**Original discussion:** Reddit r/gmrs, “Trying to program my TD-H3 to work with repeater”  
-https://www.reddit.com/r/gmrs/comments/1uzci0n/trying_to_program_my_tdh3_to_work_with_repeater/
+**Original discussion:** Reddit r/gmrs, “GMRS Antenna Install Prt 2”  
+https://www.reddit.com/r/gmrs/comments/1cwh03k/
 
-**What happened:** A new operator struggled to save repeater settings. Replies identified that the transmit and receive frequencies were reversed and raised the possibility that the radio was using the wrong firmware/mode. The original poster later confirmed that switching to GMRS mode and programming again resolved the problem.
+**What the discussion documents:** A user described an initial installation using a metal pole. Another participant suggested separating the antenna from the mast. The discussion describes changing to a PVC support and spacing the antenna away from nearby metal; a participant reported that after separating the antenna from the mast, it “lit right up and worked great.”
 
-**Reported outcome:** The poster said the radio worked with the repeater after correcting the mode and programming. The thread also illustrates how a transmit beep can be misinterpreted when the operator does not yet understand the radio's mode and status indications.
+**What this teaches:** Antenna installation is more than choosing an antenna model. Nearby conductive structures, mounting geometry, feedline routing and the antenna's intended environment can affect how it behaves. The correct spacing depends on antenna design and manufacturer guidance; do not turn one person's two-foot spacing comment into a universal rule.
 
-**What the reader should learn:** Repeater programming is not just entering a frequency and tone. Confirm the exact radio model, supported service mode, correct repeater channel pair/direction, required access tone, and the manufacturer's programming procedure. Never assume a menu item or online codeplug is correct for every firmware version or model.
+**Technical companion chapter:** antenna mounting, nearby conductive objects, feedline routing, polarization, SWR measurement and controlled comparisons.
 
-**Workbook exercise:** Use the exact radio manual and authorized GMRS channel plan to create a settings checklist. Have the reader record radio model, firmware/mode if applicable, repeater input/output, transmit tone, receive tone (if used), and the source of the repeater's access information. Verify each field before transmitting.
+**Reader worksheet:** Photograph or sketch the installation; record antenna model, mast material, separation, feedline route, height and test conditions. Change one installation variable at a time. Use the antenna manufacturer's instructions and safe mounting practices.
 
-**Evidence grade:** Good community case: the original poster explicitly confirmed the change that got the radio working. The details are model/firmware-specific and must not be generalized to other radios.
+**Evidence label:** **Participant reported.** A participant reported improvement after changing the spacing. The thread is not a controlled test and does not establish a universal mounting distance.
 
-## Research case 04 — Meshtastic direct messages fail after a node is reflashed
+## Technical cross-check — Meshtastic Solar Node P1 receiving problems
 
-**Reader-facing hook:** “My nodes can see each other, but direct messages won't arrive.”
+This is not counted as a community success story. It is a useful manufacturer technical reference for a future Meshtastic troubleshooting guide.
 
-**Original discussion:** Reddit r/meshtastic, “No Channel Error”  
-https://www.reddit.com/r/meshtastic/comments/1isnt8z/no_channel_error/
+Seeed Studio's current Solar Node guide identifies two possible reasons a P1 may fail to receive messages: a disconnected antenna, and a nearby high-power transmitter that overloads the receiver. It advises powering down before reconnecting the antenna and increasing separation between antennas/cables if nearby transmission is causing the issue.
 
-**What happened:** The operator reported two nodes with matching channel configuration that appeared to communicate, while direct messages failed with a “No Channel” error. A commenter described a possible cause after a full-chip erase: the node's public key changed, so another node's stored contact information no longer matched.
+Source: https://wiki.seeedstudio.com/get_started_with_meshtastic_solar_node/ (FAQ section “Why is my P1 not receiving messages?”; page updated November 26, 2026).
 
-**Reported fix:** The commenter recommended resetting the other node's NodeDB so it could rebuild the relevant node information. The discussion presents this as a fix for that configuration scenario.
+This is a manufacturer troubleshooting explanation, not independent FLM testing. Verify that the advice applies to the exact hardware revision and current documentation before publication.
 
-**What the reader should learn:** A device can appear to participate in a mesh while a specific messaging function still fails. Firmware changes, resets, stored node information, channel configuration, and key identity can affect behavior differently. Diagnose the exact error and version before resetting stored data.
+## What the research is showing so far
 
-**Caution:** This is a community troubleshooting report, not a universal Meshtastic procedure. Before recommending a reset, check current official Meshtastic documentation for the relevant firmware/app version and explain what stored information may be cleared.
+The most useful beginner cases are not always complicated. A person can spend hours changing programming or shopping for a new antenna when the actual issue may be a basic connection, incorrect repeater channel, or installation detail.
 
-**Evidence grade:** Moderate community case: a concrete diagnosis and proposed fix are documented in the discussion, but the available thread excerpt does not establish a clear follow-up from the original poster confirming success. Keep it out of any “confirmed solved” collection unless the full thread verifies the outcome.
+Early recurring problem themes to investigate further:
 
----
+1. **“I can hear them, but they can't hear me.”** Separate antenna/connector faults, incorrect repeater input/output programming, access tones, repeater permission, distance and terrain.
+2. **“My new antenna performs worse.”** Inspect the complete RF path, mounting environment, nearby conductive structures, cable condition and connectors before blaming the antenna.
+3. **“Why can't I reach someone nearby?”** Investigate building materials, terrain, antenna location/orientation, interference and realistic line-of-sight expectations.
+4. **“I don't understand the repeater channel settings.”** Explain paired frequencies, +5 MHz offset, channel labels, transmit access tones and optional receive tones in plain language.
+5. **“My Meshtastic node is not receiving.”** Distinguish antenna connection, RF desense/interference, channel configuration, node database state, firmware, power and solar availability.
+6. **“My setup works sometimes, but not consistently.”** Teach repeatable field logs, one-variable-at-a-time tests and environmental notes.
 
-## What these cases tell us about the product
+These are research directions, not statistical claims about how often each issue occurs.
 
-The workbook should not begin with a long sequence of radio theory chapters. It should begin with the moment the reader recognizes their own problem.
+## Evidence labels
 
-### Proposed reader journey
+Use one label on every case:
 
-1. **“I can't reach someone nearby.”** Separate terrain/obstruction, antenna placement, connection faults, programming, and expectations before recommending purchases.
-2. **“My new antenna made things worse.”** Inspect the complete antenna/feedline path and compare against a known-good baseline.
-3. **“I can hear the repeater, but it can't hear me.”** Check correct repeater pair/direction, transmit access tone, permission/access requirements, radio mode, and the return path.
-4. **“My radio beeps or refuses to transmit.”** Identify the exact radio/model/mode/status indication; consult its manual and verify service authorization.
-5. **“I hear a strange tone or noise.”** Consider unwanted signals, nearby electronics, power systems, cable routing, and physical layout.
-6. **“My mobile setup works in one place but not another.”** Record antenna location, vehicle body/ground-plane arrangement, feedline routing, obstructions, and repeatable test conditions.
-7. **“My Meshtastic nodes see each other but messages fail.”** Separate channel configuration, node database/contact state, firmware version, and message type.
-8. **“My off-grid node dies overnight or in winter.”** Work through load, battery capacity, solar input, shade, season, enclosure, and environmental conditions using current device documentation.
-9. **“I need my family or group to use this reliably.”** Turn equipment into a simple operating plan, practice routine, and backup plan.
+- **Original poster confirmed:** The person who asked explicitly reports that the suggested change worked.
+- **Original poster tentative:** The person reports that it appears to work, but the outcome is not fully established.
+- **Another participant reproduced/reported:** A different participant documents the same symptom and their own successful troubleshooting.
+- **Suggested, not confirmed:** Advice appears without a documented successful outcome.
+- **Manufacturer documented:** The device maker describes the symptom or troubleshooting step in official documentation.
+- **FLM tested:** FLM personally reproduced and documented the test. Never use this label for online reports or equipment ownership.
 
-### Repeatable chapter format
+## Repeatable chapter format
 
-Each scenario should use the same friendly structure:
+Each scenario in the workbook should include:
 
-- **Does this sound familiar?** A short first-person problem statement, rewritten in FLM's own words.
-- **What the person was trying to do.** The real-world context.
-- **What they tried.** Only details documented in the source.
-- **The breakthrough.** The actual suggestion or change.
-- **Did it work?** Explicitly label confirmed by original poster, reported by another participant, suggested but unconfirmed, or independently tested by FLM.
-- **Why it may have worked.** FLM explanation cross-checked against manuals, FCC rules, and reliable technical references.
-- **Try this in order.** Safe, lawful, low-cost diagnostic steps before shopping.
-- **When to stop and get help.** Electrical, tower/roof, lightning, battery, or equipment-repair hazards.
-- **Your troubleshooting worksheet.** Symptom, setup, baseline, one change at a time, result, next step.
-- **Sources and update date.** Link to the community discussion and authoritative technical sources.
+1. **Does this sound familiar?** A short first-person problem statement, rewritten in FLM's own words.
+2. **What the person was trying to do.** Real-world context.
+3. **What they tried.** Only details documented in the source.
+4. **The breakthrough.** The actual suggestion or change.
+5. **Did it work?** State who confirmed it and how certain the result is.
+6. **The technical explanation.** Cross-check against current FCC rules, exact manuals, manufacturer documentation and suitable technical references.
+7. **Try this in order.** Safe, lawful, low-cost diagnostic steps before shopping.
+8. **When to stop and get help.** Electrical, tower/roof, lightning, battery or equipment-repair hazards.
+9. **Your troubleshooting worksheet.** Symptom, setup, baseline, one change at a time, result and next step.
+10. **Sources and update date.** Link the discussion and authoritative technical references.
 
-## Evidence labels for every story
-
-Use one of these labels consistently:
-
-- **OP confirmed:** The original poster explicitly reports the solution worked.
-- **Participant reported:** Another participant reports an outcome, but the original poster has not confirmed it.
-- **Suggested, not confirmed:** Advice appears in the thread without a documented successful outcome.
-- **FLM tested:** FLM personally reproduced and documented the test. Only use this label when the test was actually performed and recorded.
-
-Never turn “someone suggested this” into “this fixed it.” Never present one user's reported range, SWR, or performance as a promise to readers.
-
-## Research workflow before publication
+## Research workflow
 
 For every proposed case:
-1. Search Reddit, myGMRS, specialist forums, manufacturer support discussions, and relevant public communities using symptom-based searches.
-2. Open the complete thread and inspect the replies and later updates—not just search snippets.
-3. Capture the source URL, date, exact symptom, documented troubleshooting, and whether the original poster confirmed the result.
-4. Cross-check technical explanations against primary documentation (FCC/eCFR for regulations; exact manufacturer manuals; official Meshtastic documentation; reputable engineering references).
-5. Remove unsafe, illegal, speculative, or product-promotional advice.
-6. Paraphrase; do not reproduce long comments. Avoid usernames unless essential.
+1. Search Reddit, myGMRS, specialist forums, manufacturer support discussions and public communities using symptom-based searches.
+2. Open the complete thread and inspect replies and later updates—not just search snippets.
+3. Record source URL, date, symptom, documented troubleshooting and confirmation status.
+4. Cross-check technical explanations against primary sources: FCC/eCFR for regulations, exact manufacturer manuals, official Meshtastic documentation and reputable engineering references.
+5. Remove unsafe, illegal, speculative or product-promotional advice.
+6. Paraphrase in FLM's own words; avoid usernames and long quotations.
 7. Keep a source log and review links before each edition update.
 
-## Product positioning
+## Primary technical reference shelf
 
-**Working concept:** *Field Lab Media: Real-World GMRS & Field Communications Troubleshooting Workbook*
-
-**Promise:** Help new operators recognize common problems, troubleshoot in a sensible order, learn from documented real-world experiences, and avoid buying parts before identifying the fault.
-
-This should be a practical problem-solving companion—not a generic radio encyclopedia, a collection of unverified internet tips, or a guarantee of range.
+- 47 CFR Part 95, Subpart E — GMRS rules: https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol5/xhtml/CFR-2025-title47-vol5-part95-subpartE.html
+- Seeed Studio, Get Started with Meshtastic / Solar Node troubleshooting: https://wiki.seeedstudio.com/get_started_with_meshtastic_solar_node/
+- Exact radio and antenna manuals must be added for every model-specific example before publication.
 
 ## Outstanding editorial work
 
-- Expand the case library substantially across beginner, home/base, mobile, repeater, antenna/feedline, power, and family-use scenarios.
-- Verify full threads and follow-up status for every case before classifying it as solved.
+- Expand the case library across beginner, home/base, mobile, repeater, antenna/feedline, power, family-use and Meshtastic scenarios.
+- Verify every full thread and confirmation status before publication.
 - Add primary-source technical references to explain each fix.
-- Add original FLM diagrams and worksheets.
-- Review current FCC rules and exact model-specific manufacturer documentation before publication.
-- Do not publish, sell, or activate checkout until the manuscript, citations, design, delivery, support, and user approval gates are complete.
+- Add original FLM diagrams and printable diagnostic worksheets.
+- Review current FCC rules and exact model-specific manufacturer documentation.
+- Keep the technical workbook as the foundation; the casebook is a companion, not a replacement.
+- Do not publish, sell or activate checkout until technical review, citations, design, delivery, support and explicit user approval are complete.
