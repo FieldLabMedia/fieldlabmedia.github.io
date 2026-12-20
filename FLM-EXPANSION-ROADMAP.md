@@ -54,6 +54,9 @@ Current work branch: `flm/paid-guide-draft` (internal product development; not p
 - [ ] Confirm GitHub Pages deployment after each production merge.
 
 ## Editorial coverage
+### Surveillance and monitoring
+Lawful civilian camera and sensor systems, property awareness, environmental monitoring, thermal and low-light technology, network resilience, local recording, privacy and data protection. Avoid invasive surveillance, unlawful tracking or covert recording where prohibited.
+
 ### Aerial drones
 Civilian applications, platform comparisons, camera and sensor capabilities, batteries, maintenance, privacy and responsible flight planning. Verify current FAA requirements before publication.
 
@@ -74,3 +77,9 @@ Layered home safety: locks, lighting, alarms, cameras, privacy, family plans, de
 - Added reusable review and product-comparison templates under `/templates/` for consistent, evidence-based future coverage.
 - Started an internal GMRS workbook product package on `flm/paid-guide-draft`: manuscript and companion sales-page draft are separate from `main` and are not publicly offered.
 - No new affiliate relationships, sponsorships, external emails, paid services or payment systems have been activated.
+
+
+## Scout reset handoff
+- [x] Establish expanded FLM positioning across the homepage and Field Topics hub: preparedness, aerial drones, surveillance and monitoring, tactical field technology, communications and portable power.
+- [x] Add a dedicated surveillance and monitoring pillar with privacy, lawful-use and system-reliability boundaries.
+- [x] Create `SCOUT-RESET-HANDOFF.md` as the social strategy and manufacturer-outreach source of truth.
