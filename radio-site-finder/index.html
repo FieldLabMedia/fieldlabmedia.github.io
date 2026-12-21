@@ -101,7 +101,7 @@ async function elevation(lat,lon){
  const r=await fetch(u);if(!r.ok)throw new Error("USGS elevation service returned "+r.status);const j=await r.json();const v=Number(j.value);if(!Number.isFinite(v)||v===-1000000)throw new Error("No elevation data returned for this point");return {feet:v,date:j.epoch||null};
 }
 function setOrigin(lat,lon,label){
- origin={lat,lon,label:label||"Selected map location"};if(originMarker)map.removeLayer(originMarker);
+ candidateMarkers.forEach(m=>map.removeLayer(m));candidateMarkers=[];origin={lat,lon,label:label||"Selected map location"};if(originMarker)map.removeLayer(originMarker);
  originMarker=L.marker([lat,lon],{draggable:true}).addTo(map).bindPopup("<strong>Starting location</strong><br>Drag to refine the point.").openPopup();
  originMarker.on("dragend",async e=>{const p=e.target.getLatLng();setOrigin(p.lat,p.lng,"Manually adjusted point")});
  $("scanBtn").disabled=false;$("profileBtn").disabled=true;selected=null;candidates=[];
@@ -127,7 +127,7 @@ async function locate(){
  finally{$("findBtn").disabled=false}
 }
 async function scan(){
- if(!origin)return;const radius=Number($("radius").value);$("scanBtn").disabled=true;setStatus("Sampling nearby terrain elevations… this may take a moment.");
+ if(!origin)return;const radius=Number($("radius").value);$("scanBtn").disabled=true;$("profileBtn").disabled=true;selected=null;lastReport=null;$("exportReportBtn").hidden=true;$("pathSummary").textContent="Select a candidate and build a new profile.";$("profileChart").textContent="Select a candidate and build a new profile.";setStatus("Sampling nearby terrain elevations… this may take a moment.");
  candidateMarkers.forEach(m=>map.removeLayer(m));candidateMarkers=[];candidates=[];
  const offsets=[[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1],[.55,.55],[-.55,.55],[.55,-.55],[-.55,-.55]];
  const points=offsets.map((o,i)=>({id:i+1,lat:origin.lat+o[0]*milesToLat(radius),lon:origin.lon+o[1]*milesToLon(radius,origin.lat)}));
@@ -166,7 +166,7 @@ function drawChart(samples,model){
  $("profileChart").innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Modeled radio path profile showing sampled terrain, straight line of sight and the 60 percent first Fresnel zone. Vertical range '+labels[0]+' to '+labels[1]+'"><line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(h-pad)+'" stroke="#607080"/><line x1="'+pad+'" y1="'+(h-pad)+'" x2="'+(w-pad)+'" y2="'+(h-pad)+'" stroke="#607080"/><polyline points="'+upper+'" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="'+lower+'" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="'+los+'" fill="none" stroke="#f2c879" stroke-width="2.5"/><polyline points="'+terrain+'" fill="none" stroke="#48dce9" stroke-width="3"/><text x="'+pad+'" y="16" fill="#aab6c2" font-size="11">'+labels[1]+'</text><text x="'+pad+'" y="'+(h-4)+'" fill="#aab6c2" font-size="11">'+labels[0]+'</text><text x="'+(w-pad)+'" y="'+(h-4)+'" fill="#aab6c2" text-anchor="end" font-size="11">'+samples[samples.length-1].distance.toFixed(1)+' mi</text></svg><p class="small"><span style="color:#48dce9">━ Terrain + curvature</span> · <span style="color:#f2c879">━ Line of sight</span> · <span style="color:#a78bfa">┄ 60% Fresnel bounds</span></p><p class="small muted">Vertical scale auto-fits all modeled lines; the Fresnel bounds are geometric guides, not a propagation prediction.</p>';
 }
 async function profile(){
- if(!origin||!selected)return;const startH=Number($("homeHeight").value),endH=Number($("siteHeight").value),freq=Number($("frequency").value);if(!Number.isFinite(startH)||!Number.isFinite(endH)||startH<0||startH>500||endH<0||endH>1000){profileStatus.textContent="Enter antenna heights from 0–500 ft at the starting site and 0–1,000 ft at the destination.";return}if(!Number.isFinite(freq)||freq<=0){profileStatus.textContent="Select a valid operating frequency.";return}
+ if(!origin||!selected)return;lastReport=null;$("exportReportBtn").hidden=true;const startH=Number($("homeHeight").value),endH=Number($("siteHeight").value),freq=Number($("frequency").value);if(!Number.isFinite(startH)||!Number.isFinite(endH)||startH<0||startH>500||endH<0||endH>1000){profileStatus.textContent="Enter antenna heights from 0–500 ft at the starting site and 0–1,000 ft at the destination.";return}if(!Number.isFinite(freq)||freq<=0){profileStatus.textContent="Select a valid operating frequency.";return}
  $("profileBtn").disabled=true;profileStatus.textContent="Sampling terrain along the path…";
  try{
   const total=distanceMiles(origin,selected);if(!Number.isFinite(total)||total<0.01)throw new Error("The two sites must be at least 0.01 mile apart.");const n=Math.min(61,Math.max(11,Math.ceil(total*4)+1));const pts=[];
