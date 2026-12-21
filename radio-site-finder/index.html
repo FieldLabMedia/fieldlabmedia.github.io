@@ -198,6 +198,13 @@ async function profile(){
 }
 $("findBtn").addEventListener("click",locate);$("scanBtn").addEventListener("click",scan);$("profileBtn").addEventListener("click",profile);
 $("address").addEventListener("keydown",e=>{if(e.key==="Enter")locate()});
+async function importPathFromQuery(){
+ const q=new URLSearchParams(location.search),from=q.get("from"),to=q.get("to");if(!from||!to)return;
+ const pair=v=>{const parts=v.split(",").map(x=>Number(x.trim()));if(parts.length!==2||parts.some(x=>!Number.isFinite(x)))throw new Error("The supplied coordinates are not valid decimal-degree pairs.");const [lat,lon]=parts;if(Math.abs(lat)>90||Math.abs(lon)>180)throw new Error("The supplied coordinates are outside valid latitude/longitude limits.");return {lat,lon};};
+ try{const a=pair(from),b=pair(to);if(a.lat===b.lat&&a.lon===b.lon)throw new Error("The two sites must have different coordinates.");const fromLabel=q.get("fromLabel")||"Site A",toLabel=q.get("toLabel")||"Site B";setOrigin(a.lat,a.lon,fromLabel);$("address").value=a.lat.toFixed(5)+", "+a.lon.toFixed(5);setStatus("Two sites imported. Retrieving endpoint elevation from USGS…");const elev=await elevation(b.lat,b.lon);selected={id:"imported-endpoint",lat:b.lat,lon:b.lon,feet:elev.feet,label:toLabel};L.circleMarker([b.lat,b.lon],{radius:9,color:"#f2c879",fillColor:"#f2c879",fillOpacity:.9}).addTo(map).bindPopup("Imported Site B");$("profileBtn").disabled=false;$("originSummary").textContent=fromLabel+" · "+a.lat.toFixed(5)+", "+a.lon.toFixed(5)+" | Destination: "+toLabel+" · "+b.lat.toFixed(5)+", "+b.lon.toFixed(5);map.fitBounds([[a.lat,a.lon],[b.lat,b.lon]],{padding:[35,35]});setStatus("Both sites imported. Set antenna heights and frequency below, then build the terrain profile.");
+ }catch(e){setStatus(e.message||"Unable to import the two-site path.");}
+}
+importPathFromQuery();
 })();
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {})); }
 </script>
