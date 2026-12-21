@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline Field Maps: Phone, Tablet & Raspberry Pi Guide | FLM</title>
+<meta name="description" content="Understand how to use offline maps in the field, what FLM's current app can cache, and how a future Raspberry Pi local map server could work without internet.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fieldlabmedia.github.io/offline-field-maps/">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#10151d">
+<link rel="icon" href="/assets/flm-app-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:title" content="Offline Field Maps: Phone, Tablet & Raspberry Pi Guide"><meta property="og:description" content="A practical, honest guide to offline mapping, downloadable map regions and local Raspberry Pi map servers."><meta property="og:url" content="https://fieldlabmedia.github.io/offline-field-maps/"><meta property="og:site_name" content="Field Lab Media">
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#aab6c2;--accent:#48dce9;--line:#34414e;--warn:#f2c879}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}header,main,footer{max-width:1000px;margin:auto;padding:20px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text)}.hero{padding:42px 24px 28px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:bold}h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-1.3px;margin:10px 0}h1 em,h2 em{color:var(--accent);font-style:normal}h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:8px 0 12px}h3{margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px;max-width:850px}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:16px 0}.note{border-left:3px solid var(--accent);padding:13px 16px;background:var(--panel);margin:16px 0}.warning{border-left-color:var(--warn)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid .panel{margin:0}.tag{display:inline-block;border:1px solid var(--line);padding:3px 8px;font-size:12px;margin:3px 4px 3px 0;color:var(--muted)}.small{font-size:13px}footer{border-top:1px solid var(--line);font-size:13px;margin-top:32px}code{color:#d8e6ef;background:#0d141b;padding:2px 5px;border-radius:3px}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.hero{padding:30px 8px 20px}main{padding:12px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resources</a><a href="/communications/">Communications</a><a href="/field-explorer/">Field Explorer</a><a href="/data-sources/">Data &amp; Accuracy</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">FIELD SYSTEMS · OFFLINE READINESS</div><h1>Offline Field Maps &amp; <em>Local Mapping.</em></h1><p class="lead">A map that still opens when the internet disappears is useful—but “offline map” can mean several different things. This guide explains what works today, what requires downloaded data, and how a small local server could make maps available to phones and tablets in a field kit.</p><div class="note warning"><strong>Current FLM status:</strong> The FLM Field App is an installable website shell that can cache selected core pages. It does not yet include downloadable offline map regions, offline USGS elevation services, or a Raspberry Pi image. The live map layers still require internet access.</div></div>
+<section class="panel"><h2>Three levels of <em>offline capability.</em></h2>
+<div class="grid">
+<div class="panel"><h3>1. Cached app pages</h3><span class="tag">Available now</span><p>The browser can keep selected FLM pages available after a successful visit. This is useful for reading saved guides and opening the app shell, but it does not save every external map tile, terrain layer, font or public-data request.</p></div>
+<div class="panel"><h3>2. Downloaded map regions</h3><span class="tag">Planned</span><p>A map package stores the geographic area and zoom levels on the device. The map renderer, style, fonts, symbols and data all need to be available locally. Storage limits and platform behavior must be tested before relying on a phone or tablet in the field.</p></div>
+<div class="panel"><h3>3. Local field server</h3><span class="tag">Planned concept</span><p>A Raspberry Pi or similar computer can serve locally stored maps and FLM tools over a private Wi-Fi network. A phone joins that network and opens the local site. Internet access is not required after the data has been installed and the system is running.</p></div>
+<div class="panel"><h3>4. Native mobile app</h3><span class="tag">Future option</span><p>A native app can use mapping libraries with platform-specific offline-region support. This is a stronger path for large downloads and storage management than relying only on a browser cache, but it adds development, testing and maintenance work.</p></div>
+</div></section>
+<section class="panel"><h2>What the Raspberry Pi field kit could <em>look like.</em></h2>
+<p>The Pi acts as a small, self-contained map and reference server. It is not a satellite receiver and it does not create internet access. The data must be prepared and copied onto its storage before deployment.</p>
+<ol>
+<li><strong>Prepare the computer:</strong> install Raspberry Pi OS on supported hardware and configure a user account, secure administration and reliable power.</li>
+<li><strong>Load permitted data:</strong> store map packages, terrain products, FLM reference pages and metadata on local storage. Keep each dataset's license, attribution, source date and geographic coverage with it.</li>
+<li><strong>Serve the local site:</strong> run a local web server and a map-data service that can read the chosen package format.</li>
+<li><strong>Provide local Wi-Fi:</strong> configure a private access point with a strong password and a DHCP service. Network setup varies by Pi model, operating-system release and wireless hardware; it must be tested on the actual device.</li>
+<li><strong>Connect field devices:</strong> join the private network and open the Pi's local address or hostname in a browser. No cloud account should be required for basic local map access.</li>
+<li><strong>Verify before leaving:</strong> disconnect internet access and test the entire workflow, including map pan/zoom, search, guide pages, power recovery and a cold restart.</li>
+</ol>
+<div class="note"><strong>Important:</strong> A local Wi-Fi network is not the same as a mesh radio network. Phones connected to the Pi can access its local website, but this does not automatically relay data over GMRS, Meshtastic, MeshCore, amateur radio or cellular networks.</div>
+<p class="small">Raspberry Pi's official documentation describes supported wireless connectivity and headless setup. The precise access-point configuration is a separate system-administration task, not something FLM has validated on a finished field kit yet. <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html" target="_blank" rel="noopener noreferrer">Raspberry Pi setup and networking</a> · <a href="https://www.raspberrypi.com/documentation/computers/configuration.html" target="_blank" rel="noopener noreferrer">Raspberry Pi networking configuration</a>.</p>
+</section>
+<section class="panel"><h2>Map data formats: <em>what we are evaluating.</em></h2>
+<h3>PMTiles</h3><p>PMTiles packages tiled map data into a single read-only archive. It can be read by compatible map clients and served from local storage through an HTTP server that supports byte-range requests. This is attractive for portable regional map packages because it avoids managing millions of individual tile files.</p>
+<p>PMTiles is not itself a map renderer and does not provide data. We still need a compatible style, fonts, sprites, map data and a local delivery path. Each source dataset must be licensed for the intended download and redistribution.</p>
+<p><a href="https://docs.protomaps.com/pmtiles" target="_blank" rel="noopener noreferrer">PMTiles concepts and local serving documentation</a> · <a href="https://github.com/protomaps/PMTiles" target="_blank" rel="noopener noreferrer">PMTiles project and specification</a>.</p>
+<h3>MapLibre</h3><p>MapLibre GL JS renders vector-tile maps in a web browser. MapLibre Native provides a related mapping stack for Android and iOS. The web renderer alone does not make a map offline; the data, style resources and local storage or server must also be available. Native mobile offline-region features are a separate capability from the current FLM PWA.</p>
+<p><a href="https://maplibre.org/maplibre-gl-js/docs/" target="_blank" rel="noopener noreferrer">MapLibre GL JS documentation</a> · <a href="https://maplibre.org/projects/" target="_blank" rel="noopener noreferrer">MapLibre projects</a>.</p>
+</section>
+<section class="panel"><h2>Data rights and <em>download rules.</em></h2>
+<ul>
+<li>Do not bulk-download or prefetch tiles from the standard OpenStreetMap tile server. Its public tile policy does not permit offline map packages or bulk scraping.</li>
+<li>Use a data provider or dataset whose license explicitly permits the intended use, storage, offline access and redistribution. Attribution requirements still apply.</li>
+<li>USGS 3DEP elevation products are available as public data, but coverage, resolution, acquisition dates and accuracy vary. A downloaded elevation package can become stale as newer surveys are published.</li>
+<li>Keep basemap data, elevation data, aerial imagery and points of interest as separate layers with separate provenance and update dates.</li>
+<li>Do not assume that “publicly viewable” means “free to copy into a distributable offline package.” Check the exact terms for every source.</li>
+</ul>
+<p><a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener noreferrer">OpenStreetMap tile usage policy</a> · <a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener noreferrer">USGS 3DEP program</a> · <a href="/data-sources/">FLM data sources and accuracy register</a>.</p>
+</section>
+<section class="panel"><h2>Reliability checklist before <em>depending on it.</em></h2>
+<ul>
+<li>Download the full intended region and confirm the package opens without internet.</li>
+<li>Test the actual phone/tablet models and browsers; browser storage can be cleared or evicted by the operating system.</li>
+<li>Show package size, geographic boundary, zoom range, source date and last verification date.</li>
+<li>Display a clear stale-data warning when the package is older than its defined review interval.</li>
+<li>Keep a second navigation method. Offline maps do not guarantee GPS reception, accurate positioning, current closures, safe routes or legal access.</li>
+<li>Protect the device and power supply from water, heat, cold and physical damage; test runtime with the screen and Wi-Fi actually in use.</li>
+<li>Never use map data alone to determine property ownership, permission, airspace authorization or whether a location is safe to enter.</li>
+</ul>
+</section>
+<section class="panel"><h2>Where FLM goes <em>next.</em></h2>
+<p>Our development order is to keep the existing installable app useful, choose a map format and data sources that permit lawful offline use, build a small regional proof of concept, and test it on real phones before expanding the download size or adding a Pi field-server build.</p>
+<p>We will not advertise a downloadable map or off-grid kit as ready until the package has been built, tested with internet disabled, checked for source licensing and documented with known limitations.</p>
+<p><a href="/field-explorer/">Explore the current LiDAR Field Explorer →</a> · <a href="/radio-site-finder/">Use the Radio Range &amp; Site Finder →</a> · <a href="/data-sources/">Review FLM data sources →</a></p>
+</section>
+</main>
+<footer><p>Field Lab Media · Independent field technology education. This guide describes a planned architecture, not a tested or currently available offline map product.</p><p><a href="/">Home</a> · <a href="/resources/">Resources</a> · <a href="/data-sources/">Data sources &amp; accuracy</a> · <a href="mailto:fieldlabmedia@gmail.com">Contact</a></p></footer>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+</body></html>
