@@ -4,6 +4,10 @@ const CACHE_NAME = "flm-field-app-v1";
 const APP_SHELL = [
   "/",
   "/field-explorer/",
+  "/radio-site-finder/",
+  "/gmrs-guide/",
+  "/meshtastic-guide/",
+  "/checklist/",
   "/manifest.webmanifest",
   "/assets/flm-app-icon.svg"
 ];
