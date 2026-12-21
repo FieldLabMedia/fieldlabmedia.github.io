@@ -91,7 +91,7 @@ const streets=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
 streets.addTo(map);
 const relief=L.tileLayer.wms("https://elevation.nationalmap.gov/arcgis/services/3DEPElevation/ImageServer/WMSServer",{layers:"0",format:"image/png",transparent:true,opacity:.48,attribution:'USGS 3DEP',version:"1.3.0"});
 L.control.layers({"Street map":streets},{"USGS elevation service":relief},{collapsed:true}).addTo(map);
-let origin=null, originMarker=null, candidateMarkers=[], selected=null, candidates=[], lastReport=null;
+let origin=null, originMarker=null, candidateMarkers=[], selected=null, candidates=[], lastReport=null, scanVersion=0, profileVersion=0;
 const milesToLat=m=>m/69.0, milesToLon=(m,lat)=>m/(69.172*Math.cos(lat*Math.PI/180));
 function setStatus(s){status.textContent=s}
 function feet(m){return m*3.28084}
@@ -101,6 +101,7 @@ async function elevation(lat,lon){
  const r=await fetch(u);if(!r.ok)throw new Error("USGS elevation service returned "+r.status);const j=await r.json();const v=Number(j.value);if(!Number.isFinite(v)||v===-1000000)throw new Error("No elevation data returned for this point");return {feet:v,date:j.epoch||null};
 }
 function setOrigin(lat,lon,label){
+ scanVersion++;profileVersion++;lastReport=null;$("exportReportBtn").hidden=true;$("profileBtn").disabled=true;$("profileStatus").textContent="";
  candidateMarkers.forEach(m=>map.removeLayer(m));candidateMarkers=[];origin={lat,lon,label:label||"Selected map location"};if(originMarker)map.removeLayer(originMarker);
  originMarker=L.marker([lat,lon],{draggable:true}).addTo(map).bindPopup("<strong>Starting location</strong><br>Drag to refine the point.").openPopup();
  originMarker.on("dragend",async e=>{const p=e.target.getLatLng();setOrigin(p.lat,p.lng,"Manually adjusted point")});
@@ -127,20 +128,20 @@ async function locate(){
  finally{$("findBtn").disabled=false}
 }
 async function scan(){
- if(!origin)return;const radius=Number($("radius").value);$("scanBtn").disabled=true;$("profileBtn").disabled=true;selected=null;lastReport=null;$("exportReportBtn").hidden=true;$("pathSummary").textContent="Select a candidate and build a new profile.";$("profileChart").textContent="Select a candidate and build a new profile.";setStatus("Sampling nearby terrain elevations… this may take a moment.");
+ if(!origin)return;const scanOrigin={...origin},version=++scanVersion;profileVersion++;const radius=Number($("radius").value);$("scanBtn").disabled=true;$("profileBtn").disabled=true;selected=null;lastReport=null;$("exportReportBtn").hidden=true;$("pathSummary").textContent="Select a candidate and build a new profile.";$("profileChart").textContent="Select a candidate and build a new profile.";setStatus("Sampling nearby terrain elevations… this may take a moment.");
  candidateMarkers.forEach(m=>map.removeLayer(m));candidateMarkers=[];candidates=[];
  const offsets=[[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1],[.55,.55],[-.55,.55],[.55,-.55],[-.55,-.55]];
- const points=offsets.map((o,i)=>({id:i+1,lat:origin.lat+o[0]*milesToLat(radius),lon:origin.lon+o[1]*milesToLon(radius,origin.lat)}));
+ const points=offsets.map((o,i)=>({id:i+1,lat:scanOrigin.lat+o[0]*milesToLat(radius),lon:scanOrigin.lon+o[1]*milesToLon(radius,scanOrigin.lat)}));
  try{
-  const base=await elevation(origin.lat,origin.lon);$("originSummary").innerHTML="Starting ground elevation: <strong>"+Math.round(base.feet).toLocaleString()+" ft</strong><br><span class='small muted'>USGS interpolated bare-earth estimate · "+origin.lat.toFixed(5)+", "+origin.lon.toFixed(5)+"</span>";
+  const base=await elevation(scanOrigin.lat,scanOrigin.lon);if(version!==scanVersion)return;$("originSummary").innerHTML="Starting ground elevation: <strong>"+Math.round(base.feet).toLocaleString()+" ft</strong><br><span class='small muted'>USGS interpolated bare-earth estimate · "+origin.lat.toFixed(5)+", "+origin.lon.toFixed(5)+"</span>";
   for(let i=0;i<points.length;i+=3){
-   const batch=points.slice(i,i+3);const vals=await Promise.all(batch.map(async p=>{try{return {...p,...await elevation(p.lat,p.lon)}}catch(e){return {...p,error:e.message}}}));
+   const batch=points.slice(i,i+3);const vals=await Promise.all(batch.map(async p=>{try{return {...p,...await elevation(p.lat,p.lon)}}catch(e){return {...p,error:e.message}}}));if(version!==scanVersion)return;
    candidates.push(...vals);setStatus("Sampling nearby terrain elevations… "+Math.min(i+3,points.length)+" of "+points.length+" locations checked.");
   }
-  candidates=candidates.filter(c=>Number.isFinite(c.feet)).map(c=>({...c,distance:distanceMiles(origin,{lat:c.lat,lon:c.lon}),relative:c.feet-base.feet})).sort((a,b)=>b.feet-a.feet);
+  if(version!==scanVersion)return;candidates=candidates.filter(c=>Number.isFinite(c.feet)).map(c=>({...c,distance:distanceMiles(scanOrigin,{lat:c.lat,lon:c.lon}),relative:c.feet-base.feet})).sort((a,b)=>b.feet-a.feet);
   renderCandidates();setStatus(candidates.length+" terrain sample points returned. Select one to inspect its terrain profile.");
- }catch(e){setStatus(e.message||"Elevation lookup failed. Try again later.");}
- finally{$("scanBtn").disabled=false}
+ }catch(e){if(version===scanVersion)setStatus(e.message||"Elevation lookup failed. Try again later.");}
+ finally{if(version===scanVersion)$("scanBtn").disabled=false}
 }
 function renderCandidates(){
  const list=$("candidateList");list.innerHTML="";
@@ -166,15 +167,15 @@ function drawChart(samples,model){
  $("profileChart").innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Modeled radio path profile showing sampled terrain, straight line of sight and the 60 percent first Fresnel zone. Vertical range '+labels[0]+' to '+labels[1]+'"><line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(h-pad)+'" stroke="#607080"/><line x1="'+pad+'" y1="'+(h-pad)+'" x2="'+(w-pad)+'" y2="'+(h-pad)+'" stroke="#607080"/><polyline points="'+upper+'" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="'+lower+'" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="'+los+'" fill="none" stroke="#f2c879" stroke-width="2.5"/><polyline points="'+terrain+'" fill="none" stroke="#48dce9" stroke-width="3"/><text x="'+pad+'" y="16" fill="#aab6c2" font-size="11">'+labels[1]+'</text><text x="'+pad+'" y="'+(h-4)+'" fill="#aab6c2" font-size="11">'+labels[0]+'</text><text x="'+(w-pad)+'" y="'+(h-4)+'" fill="#aab6c2" text-anchor="end" font-size="11">'+samples[samples.length-1].distance.toFixed(1)+' mi</text></svg><p class="small"><span style="color:#48dce9">━ Terrain + curvature</span> · <span style="color:#f2c879">━ Line of sight</span> · <span style="color:#a78bfa">┄ 60% Fresnel bounds</span></p><p class="small muted">Vertical scale auto-fits all modeled lines; the Fresnel bounds are geometric guides, not a propagation prediction.</p>';
 }
 async function profile(){
- if(!origin||!selected)return;lastReport=null;$("exportReportBtn").hidden=true;const startH=Number($("homeHeight").value),endH=Number($("siteHeight").value),freq=Number($("frequency").value);if(!Number.isFinite(startH)||!Number.isFinite(endH)||startH<0||startH>500||endH<0||endH>1000){profileStatus.textContent="Enter antenna heights from 0–500 ft at the starting site and 0–1,000 ft at the destination.";return}if(!Number.isFinite(freq)||freq<=0){profileStatus.textContent="Select a valid operating frequency.";return}
+ if(!origin||!selected)return;const profileOrigin={...origin},profileDestination={...selected},version=++profileVersion;lastReport=null;$("exportReportBtn").hidden=true;const startH=Number($("homeHeight").value),endH=Number($("siteHeight").value),freq=Number($("frequency").value);if(!Number.isFinite(startH)||!Number.isFinite(endH)||startH<0||startH>500||endH<0||endH>1000){profileStatus.textContent="Enter antenna heights from 0–500 ft at the starting site and 0–1,000 ft at the destination.";return}if(!Number.isFinite(freq)||freq<=0){profileStatus.textContent="Select a valid operating frequency.";return}
  $("profileBtn").disabled=true;profileStatus.textContent="Sampling terrain along the path…";
  try{
-  const total=distanceMiles(origin,selected);if(!Number.isFinite(total)||total<0.01)throw new Error("The two sites must be at least 0.01 mile apart.");const n=Math.min(61,Math.max(11,Math.ceil(total*4)+1));const pts=[];
+  const total=distanceMiles(profileOrigin,profileDestination);if(!Number.isFinite(total)||total<0.01)throw new Error("The two sites must be at least 0.01 mile apart.");const n=Math.min(61,Math.max(11,Math.ceil(total*4)+1));const pts=[];
   for(let i=0;i<n;i++){const t=i/(n-1);pts.push({lat:origin.lat+(selected.lat-origin.lat)*t,lon:origin.lon+(selected.lon-origin.lon)*t,distance:total*t})}
   const samples=[];
-  for(let i=0;i<pts.length;i+=3){const batch=pts.slice(i,i+3);const got=await Promise.all(batch.map(async p=>({...p,...await elevation(p.lat,p.lon)})));samples.push(...got);profileStatus.textContent="Sampling terrain… "+samples.length+" of "+pts.length+" points";}
+  for(let i=0;i<pts.length;i+=3){const batch=pts.slice(i,i+3);const got=await Promise.all(batch.map(async p=>({...p,...await elevation(p.lat,p.lon)})));if(version!==profileVersion)return;samples.push(...got);profileStatus.textContent="Sampling terrain… "+samples.length+" of "+pts.length+" points";}
   const c=299792458,lambda=c/(freq*1e6),D=total*1609.344,R=6371000*4/3;
-  const originElev=(await elevation(origin.lat,origin.lon)).feet,endElev=selected.feet;
+  const originElev=(await elevation(profileOrigin.lat,profileOrigin.lon)).feet;if(version!==profileVersion)return;const endElev=profileDestination.feet;
   function feet(m){return m*3.28084}
   let minClear=Infinity,minFresnel=Infinity,blocked=false;
   samples.forEach(s=>{
@@ -192,12 +193,12 @@ async function profile(){
   const model={D,R,losAt:d=>originElev+startH+(endElev+endH-originElev-startH)*(d/total),fresnelAt:d=>feet(Math.sqrt(lambda*(d*(D-d)/D))*0.6)};
   drawChart(samples,model);
   const sampleSpacing=total/(samples.length-1);
-  lastReport={date:new Date().toISOString(),origin:{...origin},destination:{...selected},startHeight:startH,endHeight:endH,frequency:freq,distance:total,samples:samples.length,sampleSpacing,minClear,minFresnel,blocked};
+  if(version!==profileVersion)return;lastReport={date:new Date().toISOString(),origin:profileOrigin,destination:profileDestination,startHeight:startH,endHeight:endH,frequency:freq,distance:total,samples:samples.length,sampleSpacing,minClear,minFresnel,blocked};
   $("exportReportBtn").hidden=false;
   $("pathSummary").innerHTML="<span class='metric'>Path length: "+total.toFixed(2)+" mi</span><span class='metric'>Frequency: "+freq+" MHz</span><span class='metric'>Minimum terrain clearance: "+(Number.isFinite(minClear)?Math.round(minClear)+" ft":"N/A")+"</span><p><strong>"+(blocked?"Terrain intersects the modeled straight path at one or more sampled points.":"No sampled terrain point intersects the modeled straight path.")+"</strong></p><p>Minimum estimated clearance beyond 60% of the first Fresnel zone: "+(Number.isFinite(minFresnel)?Math.round(minFresnel)+" ft":"N/A")+". Positive values are more favorable in this simplified model; negative values indicate inadequate modeled clearance.</p><p>Model includes a standard 4/3-Earth-radius approximation. It does not include buildings, trees, diffraction, local clutter, antenna pattern, polarization, receiver sensitivity, interference or atmospheric variation. Treat as preliminary only.</p>";
   profileStatus.textContent="Profile complete: "+samples.length+" USGS elevation samples.";
- }catch(e){profileStatus.textContent=e.message||"Unable to build this terrain profile."}
- finally{$("profileBtn").disabled=false}
+ }catch(e){if(version===profileVersion)profileStatus.textContent=e.message||"Unable to build this terrain profile."}
+ finally{if(version===profileVersion)$("profileBtn").disabled=false}
 }
 $("findBtn").addEventListener("click",locate);$("scanBtn").addEventListener("click",scan);$("profileBtn").addEventListener("click",profile);
 $("exportReportBtn").addEventListener("click",()=>{if(!lastReport)return;const r=lastReport,ft=v=>Number.isFinite(v)?Math.round(v)+" ft":"N/A",esc=s=>String(s??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FLM Radio Terrain Field Report</title><style>body{font:16px/1.6 Arial,sans-serif;max-width:850px;margin:40px auto;padding:0 20px;color:#17212b}h1,h2{color:#123b50}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd4da;padding:8px;text-align:left}small{color:#53616c}</style><h1>Field Lab Media — Radio Terrain Field Report</h1><p>Generated: ${esc(r.date)}</p><h2>Site inputs</h2><table><tr><th>Item</th><th>Value</th></tr><tr><td>Start</td><td>${esc(r.origin.label)} — ${r.origin.lat.toFixed(6)}, ${r.origin.lon.toFixed(6)}</td></tr><tr><td>Destination</td><td>${esc(r.destination.label||"Selected site")} — ${r.destination.lat.toFixed(6)}, ${r.destination.lon.toFixed(6)}</td></tr><tr><td>Geographic path</td><td>${r.distance.toFixed(2)} miles</td></tr><tr><td>Frequency entered</td><td>${r.frequency} MHz</td></tr><tr><td>Assumed antenna heights</td><td>${r.startHeight} ft / ${r.endHeight} ft</td></tr><tr><td>USGS elevation samples</td><td>${r.samples}; average spacing ${r.sampleSpacing.toFixed(2)} miles</td></tr><tr><td>Minimum sampled terrain clearance</td><td>${ft(r.minClear)}</td></tr><tr><td>Minimum clearance beyond modeled 60% Fresnel zone</td><td>${ft(r.minFresnel)}</td></tr><tr><td>Sampled terrain intersection</td><td>${r.blocked?"Yes":"Not detected"}</td></tr></table><h2>Important limitations</h2><p>This is a preliminary geometric terrain screen, not a radio coverage or propagation prediction. It uses sampled USGS elevation values and a simplified 4/3-Earth-radius model. Narrow terrain features between samples may be missed. Buildings, trees, diffraction, clutter, antenna patterns, polarization, feedline loss, receiver sensitivity, interference and atmospheric variation are not modeled.</p><p>USGS elevation values are interpolated estimates; resolution and accuracy vary by location. Verify actual coordinates, elevations, antenna heights, service rules, property access and installation permissions independently. This report does not authorize transmission, property access or installation.</p><small>Field Lab Media · https://fieldlabmedia.github.io/radio-site-finder/</small></html>`;const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="flm-radio-terrain-report.html";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
