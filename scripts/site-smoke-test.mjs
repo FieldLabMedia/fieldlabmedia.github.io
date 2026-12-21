@@ -30,6 +30,8 @@ const canonicalOwners = new Map();
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const rel = path.relative(root, file).split(path.sep).join("/");
+  // Google Search Console ownership verification is a bare token file, not a page.
+  if (!/<html\\b/i.test(html)) continue;
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
   const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1];
   const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1];
