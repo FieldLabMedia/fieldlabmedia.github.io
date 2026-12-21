@@ -160,14 +160,21 @@ async function profile(){
   const samples=[];
   for(let i=0;i<pts.length;i+=3){const batch=pts.slice(i,i+3);const got=await Promise.all(batch.map(async p=>({...p,...await elevation(p.lat,p.lon)})));samples.push(...got);profileStatus.textContent="Sampling terrain… "+samples.length+" of "+pts.length+" points";}
   const c=299792458,lambda=c/(freq*1e6),D=total*1609.344,R=6371000*4/3;
-  const originElev=(await elevation(origin.lat,origin.lon)).feet, endElev=selected.feet;
-  let minClear=Infinity,minFresnel=Infinity,blocked=false;
-  samples.forEach(s=>{const t=s.distance/total,earth=(s.distance*(D-s.distance))/(2*R),los=originElev+startH+(endElev+endH-originElev-startH)*t,terrain=s.feet+feet(earth);if(t>0.01&&t<0.99){const clearance=los-terrain;minClear=Math.min(minClear,clearance);const fresnel=feet(Math.sqrt(lambda*(s.distance*(D-s.distance)/D))*0.6);minFresnel=Math.min(minFresnel,clearance-fresnel);if(clearance<=0)blocked=true;}});
+  const originElev=(await elevation(origin.lat,origin.lon)).feet,endElev=selected.feet;
   function feet(m){return m*3.28084}
-  const originElev=(await elevation(origin.lat,origin.lon)).feet, endElev=selected.feet;
-  // Recalculate after endpoint elevations are known; the path check above is replaced below.
-  minClear=Infinity;minFresnel=Infinity;blocked=false;
-  samples.forEach(s=>{const t=s.distance/total,earth=(s.distance*(D-s.distance))/(2*R),los=originElev+startH+(endElev+endH-originElev-startH)*t,terrain=s.feet+feet(earth);if(t>0.01&&t<0.99){const clearance=los-terrain;minClear=Math.min(minClear,clearance);const fresnel=feet(Math.sqrt(lambda*(s.distance*(D-s.distance)/D))*0.6);minFresnel=Math.min(minFresnel,clearance-fresnel);if(clearance<=0)blocked=true;}});
+  let minClear=Infinity,minFresnel=Infinity,blocked=false;
+  samples.forEach(s=>{
+   const t=s.distance/total,earth=(s.distance*(D-s.distance))/(2*R);
+   const los=originElev+startH+(endElev+endH-originElev-startH)*t;
+   const terrain=s.feet+feet(earth);
+   if(t>0.01&&t<0.99){
+    const clearance=los-terrain;
+    minClear=Math.min(minClear,clearance);
+    const fresnel=feet(Math.sqrt(lambda*(s.distance*(D-s.distance)/D))*0.6);
+    minFresnel=Math.min(minFresnel,clearance-fresnel);
+    if(clearance<=0)blocked=true;
+   }
+  });
   drawChart(samples);
   $("pathSummary").innerHTML="<span class='metric'>Path length: "+total.toFixed(2)+" mi</span><span class='metric'>Frequency: "+freq+" MHz</span><span class='metric'>Minimum terrain clearance: "+(Number.isFinite(minClear)?Math.round(minClear)+" ft":"N/A")+"</span><p><strong>"+(blocked?"Terrain intersects the modeled straight path at one or more sampled points.":"No sampled terrain point intersects the modeled straight path.")+"</strong></p><p>Minimum estimated clearance beyond 60% of the first Fresnel zone: "+(Number.isFinite(minFresnel)?Math.round(minFresnel)+" ft":"N/A")+". Positive values are more favorable in this simplified model; negative values indicate inadequate modeled clearance.</p><p>Model includes a standard 4/3-Earth-radius approximation. It does not include buildings, trees, diffraction, local clutter, antenna pattern, polarization, receiver sensitivity, interference or atmospheric variation. Treat as preliminary only.</p>";
   profileStatus.textContent="Profile complete: "+samples.length+" USGS elevation samples.";
