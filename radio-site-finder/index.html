@@ -131,7 +131,7 @@ async function scan(){
  if(!origin)return;const scanOrigin={...origin},version=++scanVersion;profileVersion++;const radius=Number($("radius").value);$("scanBtn").disabled=true;$("profileBtn").disabled=true;selected=null;lastReport=null;$("exportReportBtn").hidden=true;$("pathSummary").textContent="Select a candidate and build a new profile.";$("profileChart").textContent="Select a candidate and build a new profile.";setStatus("Sampling nearby terrain elevations… this may take a moment.");
  candidateMarkers.forEach(m=>map.removeLayer(m));candidateMarkers=[];candidates=[];
  const offsets=[[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1],[.55,.55],[-.55,.55],[.55,-.55],[-.55,-.55]];
- const points=offsets.map((o,i)=>({id:i+1,lat:scanOrigin.lat+o[0]*milesToLat(radius),lon:scanOrigin.lon+o[1]*milesToLon(radius,scanOrigin.lat)}));
+ const points=offsets.map((o,i)=>{const norm=Math.hypot(o[0],o[1]);const north=o[0]/norm*radius,east=o[1]/norm*radius;return {id:i+1,lat:scanOrigin.lat+north*milesToLat(1),lon:scanOrigin.lon+east*milesToLon(1,scanOrigin.lat)}});
  try{
   const base=await elevation(scanOrigin.lat,scanOrigin.lon);if(version!==scanVersion)return;$("originSummary").innerHTML="Starting ground elevation: <strong>"+Math.round(base.feet).toLocaleString()+" ft</strong><br><span class='small muted'>USGS interpolated bare-earth estimate · "+origin.lat.toFixed(5)+", "+origin.lon.toFixed(5)+"</span>";
   for(let i=0;i<points.length;i+=3){
