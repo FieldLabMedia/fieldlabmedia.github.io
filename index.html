@@ -28,6 +28,13 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 <meta name="description" content="Practical guides to GMRS radios, Meshtastic, drones, portable power, field equipment and household preparedness. Compare systems and build practical skills.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.github.io/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#10151d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/assets/flm-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/flm-app-icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GMRS & Meshtastic Guides | Field Lab Media">
 <meta property="og:description" content="Practical guides to GMRS radios, Meshtastic networks, antennas, portable power and field equipment. Compare options and plan reliable setups.">
@@ -61,6 +68,7 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 <article><h3>Portable Power & Solar</h3><p>Estimate energy needs, compare battery capacity, plan solar charging and understand safe field power.</p><a class="card-link" href="/portable-power/">Read the portable power guide →</a></article>
 <article><h3>Drone Technology</h3><p>Learn platform basics, airspace checks, mission planning, batteries and responsible operation.</p><a class="card-link" href="/drones/">Explore drone technology →</a></article>
 <article><h3>Monitoring & Home Security</h3><p>Compare cameras, sensors, network reliability, privacy and backup power.</p><a class="card-link" href="/monitoring-security/">Read the monitoring guide →</a></article>
+<article><h3>FLM Field App</h3><p>Install Field Lab Media on a compatible phone or tablet for a full-screen shortcut and cached core pages. Offline map layers and downloadable regions are planned separately.</p><a class="card-link" href="/field-explorer/">Open the Field Explorer →</a></article>
 <article><h3>Free Resource Center</h3><p>Access printable planners and worksheets for communications, power and field missions.</p><a class="card-link" href="/resources/">Open the Field Lab Resource Center →</a></article>
 </div></section>
 <section id="system-planning"><div class="eyebrow">PLAN THE COMPLETE SETUP</div><h2>Connect the equipment into a <em>working system.</em></h2>
@@ -94,4 +102,11 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 <p>Prices, availability, technical details and regulations may change. We do not guarantee that all information is complete or current. You are responsible for safe installation and lawful operation of equipment.</p>
 <p>This website may contain affiliate links. Third-party websites are governed by their own terms and privacy policies. Unless otherwise stated, original website content and branding belong to Field Lab Media or are used with permission.</p><p>Contact: fieldlabmedia@gmail.com.</p></section>
 </main><footer><strong>FIELD LAB MEDIA</strong><div><a href="https://youtube.com/@fieldlabmedia">YouTube</a><a href="https://www.instagram.com/fieldlabmedia">Instagram</a><a href="https://www.tiktok.com/@fieldlabmedia">TikTok</a><a href="https://www.facebook.com/profile.php?id=61597088775928">Facebook</a></div>
-<p><a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Service</a> · <a href="mailto:fieldlabmedia@gmail.com">Contact</a></p><p>© 2026 Field Lab Media. All rights reserved.</p></footer><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "314594b491c340a0819749106c25d17b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
+<p><a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Service</a> · <a href="mailto:fieldlabmedia@gmail.com">Contact</a></p><p>© 2026 Field Lab Media. All rights reserved.</p></footer><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "314594b491c340a0819749106c25d17b"}'></script><!-- End Cloudflare Web Analytics --><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(error => console.warn("FLM offline shell registration failed", error));
+  });
+}
+</script>
+</body></html>
