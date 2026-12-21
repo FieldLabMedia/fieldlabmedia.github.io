@@ -6,6 +6,13 @@
 <meta name="description" content="Explore terrain elevations and radio site candidates, then inspect a USGS elevation profile between two locations. A free planning tool for GMRS, mesh, amateur and other radio systems.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.github.io/radio-site-finder/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#10151d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/assets/flm-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/flm-app-icon.svg">
 <meta property="og:type" content="website"><meta property="og:title" content="Radio Range & Site Finder | Field Lab Media"><meta property="og:description" content="Screen terrain, compare candidate antenna sites and inspect elevation profiles with free public elevation data."><meta property="og:url" content="https://fieldlabmedia.github.io/radio-site-finder/"><meta property="og:site_name" content="Field Lab Media">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Radio Range & Site Finder | FLM"><meta name="twitter:description" content="Explore terrain and plan radio antenna locations with free public elevation data.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -146,8 +153,8 @@ function renderCandidates(){
 }
 function selectCandidate(c){selected=c;$("profileBtn").disabled=false;setStatus("Candidate selected. Build a terrain profile to inspect the path.");candidateMarkers.forEach((m,i)=>{const p=candidates[i];m.setStyle({fillColor:p.id===c.id?"#f2c879":"#48dce9",radius:p.id===c.id?10:7})});}
 function drawChart(samples){
- const w=600,h=180,pad=32,vals=samples.map(s=>s.ground),min=Math.min(...vals),max=Math.max(...vals),span=Math.max(1,max-min);
- const pts=samples.map((s,i)=>[pad+i*(w-2*pad)/(samples.length-1),h-pad-(s.ground-min)/span*(h-2*pad)]);
+ const w=600,h=180,pad=32,vals=samples.map(s=>s.feet),min=Math.min(...vals),max=Math.max(...vals),span=Math.max(1,max-min);
+ const pts=samples.map((s,i)=>[pad+i*(w-2*pad)/(samples.length-1),h-pad-(s.feet-min)/span*(h-2*pad)]);
  const poly=pts.map(p=>p.join(",")).join(" ");
  const labels=[min,max].map(v=>Math.round(v).toLocaleString()+" ft");
  $("profileChart").innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Terrain elevation profile, ground elevation from '+labels[0]+' to '+labels[1]+'"><line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(h-pad)+'" stroke="#607080"/><line x1="'+pad+'" y1="'+(h-pad)+'" x2="'+(w-pad)+'" y2="'+(h-pad)+'" stroke="#607080"/><polyline points="'+poly+'" fill="none" stroke="#48dce9" stroke-width="3"/><text x="'+pad+'" y="17" fill="#aab6c2" font-size="11">'+labels[1]+'</text><text x="'+pad+'" y="'+(h-4)+'" fill="#aab6c2" font-size="11">'+labels[0]+'</text><text x="'+(w-pad)+'" y="'+(h-4)+'" fill="#aab6c2" text-anchor="end" font-size="11">'+samples[samples.length-1].distance.toFixed(1)+' mi</text></svg>';
@@ -185,5 +192,6 @@ async function profile(){
 $("findBtn").addEventListener("click",locate);$("scanBtn").addEventListener("click",scan);$("profileBtn").addEventListener("click",profile);
 $("address").addEventListener("keydown",e=>{if(e.key==="Enter")locate()});
 })();
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {})); }
 </script>
 </body></html>
