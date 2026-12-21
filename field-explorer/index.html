@@ -6,6 +6,13 @@
 <meta name="description" content="Explore public U.S. LiDAR coverage, bare-earth terrain models and elevation data for responsible land research, metal-detecting research and radio site planning.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.github.io/field-explorer/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#10151d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/assets/flm-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/flm-app-icon.svg">
 <meta property="og:type" content="website"><meta property="og:title" content="FLM Field Explorer: LiDAR & Terrain Research"><meta property="og:description" content="Find public LiDAR datasets and understand terrain, point clouds and bare-earth models for responsible field research."><meta property="og:url" content="https://fieldlabmedia.github.io/field-explorer/"><meta property="og:site_name" content="Field Lab Media">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="FLM Field Explorer | LiDAR & Terrain Research"><meta name="twitter:description" content="Explore public LiDAR coverage, elevation models and terrain data for field research.">
 <style>
@@ -189,4 +196,11 @@
 </script>
 
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314594b491c340a0819749106c25d17b"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(error => console.warn("FLM offline shell registration failed", error));
+  });
+}
+</script>
 </body></html>
