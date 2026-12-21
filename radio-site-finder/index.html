@@ -160,8 +160,9 @@ async function profile(){
   const samples=[];
   for(let i=0;i<pts.length;i+=3){const batch=pts.slice(i,i+3);const got=await Promise.all(batch.map(async p=>({...p,...await elevation(p.lat,p.lon)})));samples.push(...got);profileStatus.textContent="Sampling terrain… "+samples.length+" of "+pts.length+" points";}
   const c=299792458,lambda=c/(freq*1e6),D=total*1609.344,R=6371000*4/3;
-  let minClear=Infinity,blocked=false,minFresnel=Infinity;
-  samples.forEach(s=>{const t=s.distance/total,earth=(s.distance*(D-s.distance))/(2*R),line=feet(startH+(feet(0))+(0));const los=originElev+startH+(endElev+endH-originElev-startH)*t;const terrain=s.feet+feet(earth);if(t>0.01&&t<0.99){const clearance=los-terrain;minClear=Math.min(minClear,clearance);const fresnel=feet(Math.sqrt(lambda*(s.distance*D-s.distance*s.distance)/D)*0.6);minFresnel=Math.min(minFresnel,clearance-fresnel);if(clearance<=0)blocked=true;}});
+  const originElev=(await elevation(origin.lat,origin.lon)).feet, endElev=selected.feet;
+  let minClear=Infinity,minFresnel=Infinity,blocked=false;
+  samples.forEach(s=>{const t=s.distance/total,earth=(s.distance*(D-s.distance))/(2*R),los=originElev+startH+(endElev+endH-originElev-startH)*t,terrain=s.feet+feet(earth);if(t>0.01&&t<0.99){const clearance=los-terrain;minClear=Math.min(minClear,clearance);const fresnel=feet(Math.sqrt(lambda*(s.distance*(D-s.distance)/D))*0.6);minFresnel=Math.min(minFresnel,clearance-fresnel);if(clearance<=0)blocked=true;}});
   function feet(m){return m*3.28084}
   const originElev=(await elevation(origin.lat,origin.lon)).feet, endElev=selected.feet;
   // Recalculate after endpoint elevations are known; the path check above is replaced below.
