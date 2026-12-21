@@ -95,10 +95,16 @@ let origin=null, originMarker=null, candidateMarkers=[], selected=null, candidat
 const milesToLat=m=>m/69.0, milesToLon=(m,lat)=>m/(69.172*Math.cos(lat*Math.PI/180));
 function setStatus(s){status.textContent=s}
 function feet(m){return m*3.28084}
+async function fetchWithTimeout(resource,timeoutMs=15000){
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{return await fetch(resource,{signal:controller.signal})}
+ catch(e){if(e.name==="AbortError")throw new Error("The external data service took too long to respond. Check your connection and try again.");throw e}
+ finally{clearTimeout(timer)}
+}
 function distanceMiles(a,b){const R=3958.8,p1=a.lat*Math.PI/180,p2=b.lat*Math.PI/180,dp=(b.lat-a.lat)*Math.PI/180,dl=(b.lon-a.lon)*Math.PI/180;const h=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 async function elevation(lat,lon){
  const u=new URL("https://epqs.nationalmap.gov/v1/json");u.searchParams.set("x",lon);u.searchParams.set("y",lat);u.searchParams.set("units","Feet");u.searchParams.set("wkid","4326");u.searchParams.set("includeDate","true");
- const r=await fetch(u);if(!r.ok)throw new Error("USGS elevation service returned "+r.status);const j=await r.json();const v=Number(j.value);if(!Number.isFinite(v)||v===-1000000)throw new Error("No elevation data returned for this point");return {feet:v,date:j.epoch||null};
+ const r=await fetchWithTimeout(u);if(!r.ok)throw new Error("USGS elevation service returned "+r.status);const j=await r.json();const v=Number(j.value);if(!Number.isFinite(v)||v===-1000000)throw new Error("No elevation data returned for this point");return {feet:v,date:j.epoch||null};
 }
 function setOrigin(lat,lon,label){
  scanVersion++;profileVersion++;lastReport=null;$("exportReportBtn").hidden=true;$("profileBtn").disabled=true;$("profileStatus").textContent="";
@@ -121,7 +127,7 @@ async function locate(){
   if(m){lat=Number(m[1]);lon=Number(m[2]);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>=90||Math.abs(lon)>180)throw new Error("Enter finite coordinates with latitude between -90 and 90 and longitude between -180 and 180.");}
   else{
    const u=new URL("https://geocoding.geo.census.gov/geocoder/locations/onelineaddress");u.searchParams.set("address",raw);u.searchParams.set("benchmark","Public_AR_Current");u.searchParams.set("format","json");
-   const r=await fetch(u);if(!r.ok)throw new Error("Census Geocoder returned "+r.status);const j=await r.json();const hit=j.result&&j.result.addressMatches&&j.result.addressMatches[0];if(!hit)throw new Error("No address match. Try a complete U.S. street address or enter coordinates.");lon=hit.coordinates.x;lat=hit.coordinates.y;label=hit.matchedAddress||raw;
+   const r=await fetchWithTimeout(u);if(!r.ok)throw new Error("Census Geocoder returned "+r.status);const j=await r.json();const hit=j.result&&j.result.addressMatches&&j.result.addressMatches[0];if(!hit)throw new Error("No address match. Try a complete U.S. street address or enter coordinates.");lon=hit.coordinates.x;lat=hit.coordinates.y;label=hit.matchedAddress||raw;
   }
   setOrigin(lat,lon,label);$("originSummary").textContent=label+" · "+lat.toFixed(5)+", "+lon.toFixed(5);setStatus("Location found. Scan the selected radius to compare terrain elevations.");
  }catch(e){setStatus(e.message||"Unable to locate that address.");}
