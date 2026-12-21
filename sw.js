@@ -1,10 +1,11 @@
 /* Field Lab Media offline app shell.
    External live map layers and data services are intentionally not cached. */
-const CACHE_NAME = "flm-field-app-v2";
+const CACHE_NAME = "flm-field-app-v3";
 const APP_SHELL = [
   "/",
   "/field-explorer/",
   "/data-sources/",
+  "/offline-field-maps/",
   "/radio-site-finder/",
   "/gmrs-guide/",
   "/meshtastic-guide/",
