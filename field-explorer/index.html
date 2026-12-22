@@ -1,93 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FLM Hillshade Explorer | Find Hidden Terrain Features</title>
-<meta name="description" content="Explore mobile-friendly USGS bare-earth hillshade to study stone walls, cellar holes, old roads, former pastures and subtle terrain features.">
-<meta name="robots" content="index,follow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terrain Explorer Rebuild | Field Lab Media</title>
+<meta name="description" content="Field Lab Media is rebuilding its terrain mapping experience. The previous explorer has been retired while data sources, usage rights and map reliability are reviewed.">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://fieldlabmedia.github.io/field-explorer/">
 <meta name="theme-color" content="#10151d">
-<link rel="icon" href="/assets/flm-app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/esri-leaflet@3.0.16/dist/esri-leaflet.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b5c0ca;--accent:#48dce9;--line:#34414e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Arial,sans-serif}a{color:var(--accent)}header,main,footer{max-width:1180px;margin:auto;padding:14px 18px}header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text)}h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:14px 0 8px}h1 em{color:var(--accent);font-style:normal}.lead{font-size:18px;color:var(--muted);max-width:850px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0}.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}.search label{grid-column:1/-1;font-weight:bold}.search input{width:100%;min-height:48px;padding:10px 12px;border:1px solid #607080;border-radius:6px;background:#0d141b;color:white;font:inherit}.btn{min-height:46px;padding:10px 15px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#071419;font-weight:bold;font:inherit;cursor:pointer}.btn.secondary{background:transparent;color:var(--accent)}.btn:disabled{opacity:.55;cursor:wait}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tools label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px}.tools select{min-height:42px;padding:7px 10px;background:#0d141b;color:white;border:1px solid #607080;border-radius:6px;font:inherit}.status{min-height:24px;color:var(--accent);font-size:13px;margin:10px 0}.hint{background:#111a21;border-left:3px solid var(--accent);padding:11px 13px;margin:12px 0;color:var(--muted);font-size:14px}.map-wrap{position:relative}#hillshadeMap{height:min(68vh,720px);min-height:430px;width:100%;border:1px solid var(--line);border-radius:9px;background:#202a32;touch-action:pan-y pinch-zoom}.map-caption{font-size:12px;color:var(--muted);margin:8px 2px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.feature{padding:12px;background:#111a21;border:1px solid var(--line);border-radius:8px}.feature strong{display:block;color:var(--text)}.feature span{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:25px;font-size:13px;color:var(--muted)}.leaflet-control-attribution{font-size:10px!important}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}main{padding:12px}.search{grid-template-columns:1fr}.search label{grid-column:1}.tools{align-items:stretch}.tools label{width:100%;justify-content:space-between}.tools select{flex:1;max-width:65%}#hillshadeMap{height:62vh;min-height:400px}.feature-grid{grid-template-columns:1fr 1fr}.btn{width:100%}}
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#aab6c2;--accent:#48dce9;--line:#34414e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}main{max-width:760px;margin:8vh auto;padding:24px}a{color:var(--accent)}.brand{font-weight:bold;letter-spacing:2px;color:var(--text);text-decoration:none}.panel{margin-top:30px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:10px}h1{font-size:clamp(32px,6vw,48px);line-height:1.1}p{color:var(--muted)}.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px}
 </style>
 </head>
-<body>
-<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resources</a><a href="/radio-site-finder/">Radio Site Finder</a><a href="/gear/">Gear</a></nav></header>
-<main>
-<h1>FLM <em>Hillshade Explorer</em></h1>
-<p class="lead">Explore the shape of the land. Find subtle terrain patterns that may reveal old stone walls, cellar holes, former pastures, depressions and abandoned roads—all from a phone-friendly map.</p>
-<div class="panel">
-<div class="search"><label for="placeSearch">Find an area by ZIP code or town</label><input id="placeSearch" type="search" autocomplete="street-address" placeholder="ZIP code or town, e.g. 06333"><button class="btn" id="findPlace" type="button">Find area</button></div>
-<div class="tools layer-switch" role="group" aria-label="Map display">
-<button class="btn" id="showTopo" type="button" aria-pressed="true">Topo map</button>
-<button class="btn secondary" id="showHillshade" type="button" aria-pressed="false">Hillshade</button>
-<button class="btn secondary" id="multiDirection" type="button" aria-pressed="false" hidden>Multi-directional</button>
-<button class="btn secondary" id="resetMap" type="button">Reset</button>
-</div>
-<div id="mapStatus" class="status" role="status" aria-live="polite">Topo map ready. Search for a ZIP code or town, then switch to hillshade to inspect the land.</div>
-<div class="map-wrap"><div id="hillshadeMap" role="application" aria-label="Interactive bare-earth hillshade map"></div></div>
-<p class="map-caption">Topo: USGS US Topo. Hillshade: USGS 3DEP bare-earth elevation data. Fine detail depends on the best elevation resolution available for each location.</p>
-<div class="hint"><strong>How to use it:</strong> Use Topo to navigate and identify roads and landmarks. Switch to Hillshade, then zoom in closely and scan for possible walls, cellar holes, old roads and field edges. Multi-directional shading can help reveal features from different angles.</div>
-</div>
-<p class="map-caption">Hillshade is an interpretation aid, not proof of a feature’s age or identity. Respect property boundaries and archaeological protections; do not trespass or disturb sites.</p>
-</main>
-<footer><p><strong>FIELD LAB MEDIA</strong> · Independent field technology education</p><p><a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/data-sources/">Data sources</a></p><p>Educational research tool only. Always verify land access, local rules and site protections.</p></footer>
-<script>
-(function(){
- const status=document.getElementById('mapStatus');
- const serviceUrl='https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer';
- const topoUrl='https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}';
- const map=L.map('hillshadeMap',{zoomControl:true,scrollWheelZoom:true,tap:true,zoomSnap:0.5,maxZoom:19}).setView([41.35,-72.23],12);
- const topo=L.tileLayer(topoUrl,{minZoom:0,maxZoom:19,maxNativeZoom:16,attribution:'Topo map: <a href="https://www.usgs.gov/programs/national-geospatial-program/us-topo-maps" target="_blank" rel="noopener noreferrer">USGS US Topo</a>'}).addTo(map);
- let hillshade=null,activeLayer='topo',multi=false;
- const topoButton=document.getElementById('showTopo'),hillshadeButton=document.getElementById('showHillshade'),multiButton=document.getElementById('multiDirection');
- function updateButtons(){
-  topoButton.setAttribute('aria-pressed',String(activeLayer==='topo'));hillshadeButton.setAttribute('aria-pressed',String(activeLayer==='hillshade'));
-  topoButton.classList.toggle('secondary',activeLayer!=='topo');hillshadeButton.classList.toggle('secondary',activeLayer!=='hillshade');
-  multiButton.hidden=activeLayer!=='hillshade';multiButton.setAttribute('aria-pressed',String(multi));
- }
- function makeHillshade(){
-  if(hillshade)map.removeLayer(hillshade);
-  hillshade=L.esri.imageMapLayer({url:serviceUrl,renderingRule:{rasterFunction:multi?'Hillshade Multidirectional':'Hillshade Gray-Stretch'},format:'jpgpng',opacity:1,useCors:true,mosaicRule:{mosaicMethod:'esriMosaicAttribute',sortField:'Best',sortValue:'0',ascending:true},attribution:'Hillshade: <a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener noreferrer">USGS 3DEP</a>'});
-  hillshade.on('loading',()=>{status.textContent='Loading detailed bare-earth hillshade…';});
-  hillshade.on('load',()=>{if(activeLayer==='hillshade')status.textContent='Hillshade ready. Zoom in and scan the terrain; detail depends on local elevation data.';});
-  hillshade.on('error',()=>{if(activeLayer==='hillshade')status.textContent='USGS hillshade could not load this view. Try zooming out slightly or moving the map.';});
-  hillshade.addTo(map);
- }
- function showLayer(name){
-  activeLayer=name;
-  if(name==='topo'){if(hillshade&&map.hasLayer(hillshade))map.removeLayer(hillshade);if(!map.hasLayer(topo))topo.addTo(map);status.textContent='Topo map. Use roads, labels and landmarks to navigate.';}
-  else{if(map.hasLayer(topo))map.removeLayer(topo);makeHillshade();status.textContent='Loading USGS bare-earth hillshade…';}
-  updateButtons();
- }
- topoButton.addEventListener('click',()=>showLayer('topo'));hillshadeButton.addEventListener('click',()=>showLayer('hillshade'));
- multiButton.addEventListener('click',()=>{multi=!multi;makeHillshade();updateButtons();status.textContent=multi?'Loading multi-directional hillshade…':'Loading contrast-enhanced hillshade…';});
- document.getElementById('findPlace').addEventListener('click',async()=>{
-  const input=document.getElementById('placeSearch'),button=document.getElementById('findPlace'),raw=input.value.trim();
-  if(!raw){status.textContent='Enter a ZIP code or town first.';return;}
-  button.disabled=true;button.textContent='Searching…';status.textContent='Finding '+raw+'…';
-  try{
-   let lat,lon,label=raw;const zip=raw.match(/^\d{5}$/);
-   if(zip){const response=await fetch('https://api.zippopotam.us/us/'+raw,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('ZIP code not found. Try a nearby town name.');const data=await response.json(),place=data.places&&data.places[0];if(!place)throw new Error('No map location was returned for that ZIP code.');lat=Number(place.latitude);lon=Number(place.longitude);label=place['place name']+', '+place['state abbreviation'];}
-   else{const url=new URL('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress');url.searchParams.set('address',raw);url.searchParams.set('benchmark','Public_AR_Current');const data=await censusJsonp(url),hit=data.result&&data.result.addressMatches&&data.result.addressMatches[0];if(!hit)throw new Error('No match found. Include the state, for example East Lyme, CT.');lat=Number(hit.coordinates.y);lon=Number(hit.coordinates.x);label=hit.matchedAddress||raw;}
-   if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('The location service returned invalid coordinates.');
-   map.setView([lat,lon],16);status.textContent='Centered on '+label+'. Choose Topo to navigate or Hillshade to inspect the terrain.';
-  }catch(error){status.textContent=error.message||'Search failed.';}
-  finally{button.disabled=false;button.textContent='Find area';}
- });
- function censusJsonp(url,timeout=12000){return new Promise((resolve,reject)=>{const cb='__flmHillshadeCensus',prior=window[cb],script=document.createElement('script');let done=false;const finish=(fn,value)=>{if(done)return;done=true;clearTimeout(timer);script.remove();if(prior===undefined)delete window[cb];else window[cb]=prior;fn(value);};const timer=setTimeout(()=>finish(reject,new Error('Location search timed out. Try again or move the map manually.')),timeout);window[cb]=data=>finish(resolve,data);script.onerror=()=>finish(reject,new Error('Location search failed. Check your connection.'));url.searchParams.set('format','jsonp');url.searchParams.set('callback',cb);script.src=url.toString();document.head.appendChild(script);});}
- document.getElementById('resetMap').addEventListener('click',()=>{map.setView([41.35,-72.23],12);showLayer('topo');document.getElementById('placeSearch').value='';status.textContent='Map reset to the eastern Connecticut starting view.';});
- map.whenReady(()=>setTimeout(()=>map.invalidateSize(),150));window.addEventListener('pageshow',()=>setTimeout(()=>map.invalidateSize(),200));updateButtons();
-})();
-</script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314594b491c340a0819749106c25d17b"}'></script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
-</body>
-</html>
+<body><main>
+<a class="brand" href="/">FIELD LAB MEDIA</a>
+<section class="panel">
+<p>FIELD TOOLS · SERVICE NOTICE</p>
+<h1>Terrain Explorer is being rebuilt.</h1>
+<p>We have temporarily retired the previous terrain and LiDAR map because its image quality and service reliability did not meet our standards. It is not available for research or field decisions right now.</p>
+<p>We are reviewing nationwide data coverage, source licensing, attribution, commercial-use permissions, zoom-level detail and mobile reliability before choosing a replacement. We will not advertise a new map as ready until it has been tested.</p>
+<p>In the meantime, our separate radio-planning tools remain available. Their elevation profiles are estimates for radio-path screening, not survey or engineering products.</p>
+<div class="links"><a href="/radio-site-finder/">Radio Site Finder</a><a href="/radio-planning/">Radio Planning Center</a><a href="/data-sources/">Data Sources &amp; Accuracy</a><a href="/content-standards/">Content &amp; Source Standards</a><a href="/">Home</a></div>
+</section></main></body></html>
