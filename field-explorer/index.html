@@ -20,7 +20,8 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}header,main,footer{max-width:1120px;margin:auto;padding:20px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text)}.hero{padding:42px 24px 28px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:bold}h1{font-size:clamp(36px,5vw,60px);line-height:1.08;letter-spacing:-1.4px;margin:10px 0}h1 em,h2 em{color:var(--accent);font-style:normal}h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:8px 0 12px}h3{margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px;max-width:850px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:14px 0}.grid .panel{margin:0}.note{border-left:3px solid var(--accent);padding:13px 16px;background:var(--panel);margin:16px 0}.warning{border-left-color:var(--warn)}.button{display:inline-block;background:var(--accent);color:#071419;padding:11px 16px;font-weight:bold;text-decoration:none;margin:7px 8px 7px 0}.button.secondary{background:transparent;border:1px solid var(--accent);color:var(--accent)}.small{font-size:13px}.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid var(--line);padding:3px 8px;font-size:12px;margin:3px 4px 3px 0;color:var(--muted)}section{padding:24px 0;border-top:1px solid var(--line)}footer{border-top:1px solid var(--line);font-size:13px;margin-top:32px}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:700px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.hero{padding:30px 8px 20px}main{padding:12px}}
 
-#lidarMap{height:520px;width:100%;background:#17212b;border:1px solid var(--line);z-index:1}
+#lidarMap{height:520px;width:100%;background:#17212b;border:1px solid var(--line);z-index:1;touch-action:pan-y pinch-zoom}
+.address-search{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.address-search label{grid-column:1/-1}.address-search input,.coordinate-fields input{width:100%;min-height:44px;background:#0e141b;color:var(--text);border:1px solid #526171;padding:9px;border-radius:4px;font:inherit}.address-search button,.coordinate-fields button{min-height:44px;padding:9px 14px;border:1px solid var(--accent);background:var(--accent);color:#071419;font-weight:bold;border-radius:3px}.coordinate-details{margin:12px 0;color:var(--muted)}.coordinate-details summary{cursor:pointer;color:var(--accent)}.coordinate-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:10px}.coordinate-fields label{font-size:12px}.coordinate-fields input{display:block;margin-top:4px}
 .map-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .map-controls label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
 .map-controls input,.map-controls select{width:100%;min-height:42px;background:#0e141b;color:var(--text);border:1px solid #526171;padding:8px;border-radius:4px;font:inherit}
@@ -31,7 +32,7 @@
 .map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}
 .map-legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px;vertical-align:-1px;background:var(--swatch)}
 .lidar-popup{color:#18232b;line-height:1.45}.lidar-popup a{color:#075e75}
-@media(max-width:700px){.map-controls{grid-template-columns:1fr 1fr}#lidarMap{height:390px}}
+@media(max-width:700px){.map-controls{grid-template-columns:1fr 1fr}#lidarMap{height:390px}.address-search{grid-template-columns:1fr}.address-search label{grid-column:1}.coordinate-fields{grid-template-columns:1fr 1fr}.coordinate-fields button{grid-column:1/-1}}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FLM Field Explorer: LiDAR, Terrain & Land Research","description":"A free educational guide to finding public LiDAR coverage and interpreting elevation datasets for responsible field research.","url":"https://fieldlabmedia.github.io/field-explorer/","isPartOf":{"@type":"WebSite","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"}}</script>
@@ -48,21 +49,21 @@
 
 <section id="coverage-map">
 <h2>Explore nationwide LiDAR <em>coverage.</em></h2>
-<p>Use this interactive map to inspect USGS 3DEP lidar point-cloud project footprints. Select a footprint to review the project name, collection dates, quality level, publication status and available source links. Click anywhere on the map to drop a research pin and copy its coordinates.</p>
+<p>Use this interactive map to inspect USGS 3DEP lidar point-cloud project footprints. Select a footprint to review the project name, collection dates, quality level, publication status and available source links. Search by town or ZIP code, or tap the map to choose an area. You do not need to enter coordinates manually.</p>
 <div class="panel">
 <div class="map-controls">
-<div><label for="lidarQuality">Quality level</label><select id="lidarQuality"><option value="">All quality levels</option><option value="QL 0">QL0</option><option value="QL 1">QL1</option><option value="QL 2">QL2</option><option value="QL 3">QL3</option></select></div>
+<div class="address-search"><label for="lidarAddress">Find an area by town, ZIP code or U.S. street address</label><input id="lidarAddress" type="search" autocomplete="street-address" placeholder="e.g. East Lyme, CT"><button id="lidarFind" type="button">Find this area</button></div>
+<div><label for="lidarQuality">LiDAR quality</label><select id="lidarQuality"><option value="">All quality levels</option><option value="QL 0">QL0</option><option value="QL 1">QL1</option><option value="QL 2">QL2</option><option value="QL 3">QL3</option></select></div>
 <div><label for="lidarYear">Collection year from</label><input id="lidarYear" type="number" min="2000" max="2035" placeholder="Any year"></div>
-<div><label for="lidarLat">Latitude</label><input id="lidarLat" type="number" step="any" placeholder="Click map to fill"></div>
-<div><label for="lidarLon">Longitude</label><input id="lidarLon" type="number" step="any" placeholder="Click map to fill"></div>
 </div>
-<div class="map-actions"><button id="lidarGo">Go to coordinates</button><button class="secondary" id="lidarReset" type="button">Reset filters / U.S. view</button><button class="secondary" id="lidarCopy" type="button">Copy pin coordinates</button></div>
-<div id="lidarStatus" class="map-status" role="status" aria-live="polite">Loading USGS 3DEP project footprints…</div>
+<details class="coordinate-details"><summary>Enter coordinates manually (optional)</summary><div class="coordinate-fields"><label for="lidarLat">Latitude<input id="lidarLat" type="number" step="any" placeholder="Latitude"></label><label for="lidarLon">Longitude<input id="lidarLon" type="number" step="any" placeholder="Longitude"></label><button id="lidarGo" type="button">Go to coordinates</button></div></details>
+<div class="map-actions"><button class="secondary" id="lidarReset" type="button">Reset filters / U.S. view</button><button class="secondary" id="lidarCopy" type="button">Copy map pin coordinates</button></div>
+<div id="lidarStatus" class="map-status" role="status" aria-live="polite">Loading the map and USGS project footprints. You can scroll and use the map while coverage loads.</div>
 <div class="map-legend"><span style="--swatch:#244f2b">QL0</span><span style="--swatch:#267b36">QL1</span><span style="--swatch:#8acb69">QL2</span><span style="--swatch:#c5e66b">QL3</span><span style="--swatch:#e9ffbe">Other / unspecified</span></div>
 <div id="lidarMap" role="application" aria-label="Interactive map of USGS lidar point-cloud project coverage"></div>
 <p class="small">Map data: USGS The National Map 3DEP Elevation Index, Lidar Point Cloud layer. Basemap: USGS US Topo. Coverage footprints show where indexed source data is available; they do not guarantee that every product is downloadable, current at ground level, or suitable for a particular project.</p>
 </div>
-<div class="note"><strong>How to use it:</strong> zoom to an area, click a colored footprint for project details, and use the source links in the popup to inspect available products and metadata. Click the map to save a coordinate pin. You can also enter coordinates directly.</div>
+<div class="note"><strong>How to use it:</strong> Search for a town or ZIP code, then zoom and tap a colored footprint for project details. You can also tap anywhere on the map to place a research pin. Manual coordinates are optional.</div>
 </section>
 
 <section>
@@ -139,9 +140,10 @@
   let pin=null,pinText='';
   const layer=L.esri.featureLayer({
     url:'https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/8',
-    simplifyFactor:0.5,precision:5,
+    simplifyFactor:0.5,precision:5,maxFeatures:350,
     style:f=>({color:'#24313b',weight:1,opacity:.8,fillColor:colors[f.properties.ql]||colors.Other,fillOpacity:.58})
   }).addTo(map);
+  let coverageTimer=setTimeout(()=>{status.textContent='The map is available, but USGS coverage is taking longer than usual. You can still scroll, zoom and search for an area; coverage details may appear when the service responds.';},12000);
   layer.bindPopup(f=>{
     const p=f.properties||{};
     const lpc=p.lpc_link?'<a href="'+esc(p.lpc_link)+'" target="_blank" rel="noopener noreferrer">Point-cloud data</a>':'Point-cloud link not listed';
@@ -149,8 +151,42 @@
     return '<div class="lidar-popup"><strong>'+esc(p.project||p.workunit||'USGS LiDAR project')+'</strong><br>Work unit: '+esc(p.workunit)+'<br>Quality: '+esc(p.ql)+'<br>Collected: '+date(p.collect_start)+' – '+date(p.collect_end)+'<br>Published: '+date(p.lpc_pub_date)+'<br>Publication status: '+esc(p.lpc_category)+'<br>Method: '+esc(p.p_method)+'<br>'+lpc+' · '+meta+'</div>';
   });
   layer.on('loading',()=>{status.textContent='Requesting visible USGS project footprints…';});
-  layer.on('load',()=>{status.textContent='USGS project footprints loaded for the current map view. Select a footprint for details. Data service refreshes weekly; individual project collection dates vary.';});
-  layer.on('requesterror',()=>{status.textContent='The USGS coverage service did not respond. Try again later or use the official LidarExplorer link below.';});
+  layer.on('load',()=>{clearTimeout(coverageTimer);status.textContent='USGS coverage loaded for this view. Search for an area or select a colored footprint for project details. Individual project collection dates vary.';});
+  layer.on('requesterror',()=>{clearTimeout(coverageTimer);status.textContent='The USGS coverage service did not respond. The basemap is still usable; try again later or open the official USGS LidarExplorer below.';});
+  function censusGeocodeJsonp(url,timeoutMs=12000){
+    return new Promise((resolve,reject)=>{
+      const callbackName='__flmLidarCensusCallback';
+      const prior=window[callbackName],script=document.createElement('script');
+      let settled=false;
+      const cleanup=()=>{clearTimeout(timer);script.remove();if(prior===undefined)delete window[callbackName];else window[callbackName]=prior;};
+      const finish=(fn,value)=>{if(settled)return;settled=true;cleanup();fn(value);};
+      const timer=setTimeout(()=>finish(reject,new Error('Address lookup timed out. Try again or tap the map.')),timeoutMs);
+      window[callbackName]=data=>finish(resolve,data);
+      script.onerror=()=>finish(reject,new Error('Address lookup failed. Check your connection or tap the map.'));
+      url.searchParams.set('format','jsonp');url.searchParams.set('callback',callbackName);
+      script.src=url.toString();document.head.appendChild(script);
+    });
+  }
+  document.getElementById('lidarFind').addEventListener('click',async()=>{
+    const raw=document.getElementById('lidarAddress').value.trim();
+    if(!raw){status.textContent='Enter a town, ZIP code or U.S. street address first.';return;}
+    const btn=document.getElementById('lidarFind');btn.disabled=true;btn.textContent='Searching…';status.textContent='Finding your area with the U.S. Census Geocoder…';
+    try{
+      const u=new URL('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress');
+      u.searchParams.set('address',raw);u.searchParams.set('benchmark','Public_AR_Current');
+      const j=await censusGeocodeJsonp(u);
+      const hit=j.result&&j.result.addressMatches&&j.result.addressMatches[0];
+      if(!hit)throw new Error('No U.S. match found. Try a town and state or ZIP code.');
+      const lat=Number(hit.coordinates.y),lon=Number(hit.coordinates.x);
+      if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('The address service returned invalid coordinates. Tap the map to choose an area.');
+      map.setView([lat,lon],12);pinText=lat.toFixed(6)+', '+lon.toFixed(6);
+      if(pin)pin.setLatLng([lat,lon]);else pin=L.marker([lat,lon]).addTo(map);
+      pin.bindPopup('Research pin<br>'+esc(pinText)).openPopup();
+      document.getElementById('lidarLat').value=lat.toFixed(6);document.getElementById('lidarLon').value=lon.toFixed(6);
+      status.textContent='Map centered on '+(hit.matchedAddress||raw)+'. Wait for nearby coverage footprints, then select a colored project.';
+    }catch(e){status.textContent=e.message||'Address lookup failed. Try again or tap the map.';}
+    finally{btn.disabled=false;btn.textContent='Find this area';}
+  });
   map.on('click',e=>{
     pinText=e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6);
     document.getElementById('lidarLat').value=e.latlng.lat.toFixed(6);
@@ -188,6 +224,7 @@
     document.getElementById('lidarYear').value='';
     document.getElementById('lidarLat').value='';
     document.getElementById('lidarLon').value='';
+    document.getElementById('lidarAddress').value='';
     layer.setWhere('1=1');map.setView([39.5,-98.35],4);
     if(pin){map.removeLayer(pin);pin=null;}pinText='';
     status.textContent='Showing all indexed USGS 3DEP lidar point-cloud footprints.';
