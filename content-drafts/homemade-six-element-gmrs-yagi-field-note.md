@@ -26,6 +26,25 @@ Unlike an omnidirectional antenna, a Yagi is directional. Its useful coverage is
 - **Mount:** Magnetic base for quick attachment
 - **Use:** Directional communications on the go
 
+## Researched starting-point geometry (not the builder's measured layout)
+
+To make this field note more useful to readers who want to experiment, FLM has calculated a **reference starting layout** for 462.725 MHz from a published six-element Yagi-Uda design in *Modern Antenna Design* (six-element model, element lengths and positions expressed as fractions of wavelength). These are calculated reference dimensions, not measurements taken from the owner's antenna and not a validated design for the exact materials, boom, feed arrangement, or mounting used in this build.
+
+At 462.725 MHz, the free-space wavelength is approximately 25.51 inches. Scaling that reference model gives the following approximate overall element lengths and positions measured from the reflector:
+
+| Element | Starting length | Position from reflector |
+|---|---:|---:|
+| Reflector | 12.35 in | 0 in |
+| Driven element | 12.24 in | 6.38 in |
+| Director 1 | 11.07 in | 10.20 in |
+| Director 2 | 11.02 in | 14.03 in |
+| Director 3 | 10.61 in | 17.86 in |
+| Director 4 | 10.20 in | 21.68 in |
+
+This reference's driven element is about 0.39 inch shorter than the builder's reported 12 5/8-inch total measurement. That difference is not automatically a problem: element diameter, construction, feed-point arrangement, boom material and interaction, nearby metal, and the matching method all affect the finished antenna. Do not combine dimensions from unrelated Yagi designs or treat this table as a cut list guaranteed to produce a particular SWR or radiation pattern.
+
+The reference source describes a modeled design, not this owner's antenna and not an independently tested GMRS build. FLM has not run an electromagnetic model of the owner's exact construction. Readers should treat these dimensions as a starting point for further design work, then measure and tune a safely assembled antenna with suitable equipment. A low SWR alone does not establish gain, front-to-back ratio, bandwidth, or range.
+
 ## Tuning is individual to each build
 
 The builder emphasizes that every antenna is different and needs to be tuned individually—even two antennas built to the same dimensions may not produce the same result without adjustment. For that reason, the dimensions in this field note describe this particular build; they should not be treated as a guaranteed cut-and-build recipe or as dimensions that will automatically produce the same SWR on another antenna.
