@@ -170,8 +170,6 @@
     catch(e){return '<span>'+esc(label)+' link unavailable</span>';}
   };
   const detailsPanel=document.getElementById('lidarProjectPanel');
-  const safeDataLink=(value,label)=>{if(!value)return '';try{const u=new URL(value);if(u.protocol!=='https:')return '';return '<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}catch(e){return '';}};
-  const productStatus=(label,category,reason)=>'<div class="product-status"><strong>'+esc(label)+':</strong> '+esc(category||'Not reported')+(reason?'<small>'+esc(reason)+'</small>':'')+'</div>';
   layer.on('click',e=>{
     const p=e.layer&&e.layer.feature&&e.layer.feature.properties||{};
     const collected=(p.collect_start||p.collect_end)?date(p.collect_start)+' – '+date(p.collect_end):'Not reported';
