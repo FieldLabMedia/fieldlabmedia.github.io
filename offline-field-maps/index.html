@@ -18,9 +18,9 @@
 </style>
 </head>
 <body>
-<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resources</a><a href="/communications/">Communications</a><a href="/field-explorer/">Field Explorer</a><a href="/data-sources/">Data &amp; Accuracy</a></nav></header>
+<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resources</a><a href="/communications/">Communications</a><a href="/data-sources/">Data &amp; Accuracy</a></nav></header>
 <main>
-<div class="hero"><div class="eyebrow">FIELD SYSTEMS · OFFLINE READINESS</div><h1>Offline Field Maps &amp; <em>Local Mapping.</em></h1><p class="lead">A map that still opens when the internet disappears is useful—but “offline map” can mean several different things. This guide explains what works today, what requires downloaded data, and how a small local server could make maps available to phones and tablets in a field kit.</p><div class="note warning"><strong>Current FLM status:</strong> The FLM Field App is an installable website shell that can cache selected core pages. It does not yet include downloadable offline map regions, offline USGS elevation services, or a Raspberry Pi image. The live map layers still require internet access.</div></div>
+<div class="hero"><div class="eyebrow">FIELD SYSTEMS · OFFLINE READINESS</div><h1>Offline Field Maps &amp; <em>Local Mapping.</em></h1><p class="lead">A map that still opens when the internet disappears is useful—but “offline map” can mean several different things. This guide explains what works today, what requires downloaded data, and how a small local server could make maps available to phones and tablets in a field kit.</p><div class="note warning"><strong>Current FLM status:</strong> The FLM Field App is an installable website shell that can cache selected core pages. It does not yet include downloadable offline map regions, offline elevation services, or a Raspberry Pi image. The live map layers still require internet access.</div></div>
 <section class="panel"><h2>Three levels of <em>offline capability.</em></h2>
 <div class="grid">
 <div class="panel"><h3>1. Cached app pages</h3><span class="tag">Available now</span><p>The browser can keep selected FLM pages available after a successful visit. This is useful for reading saved guides and opening the app shell, but it does not save every external map tile, terrain layer, font or public-data request.</p></div>
@@ -52,7 +52,7 @@
 <ul>
 <li>Do not bulk-download or prefetch tiles from the standard OpenStreetMap tile server. Its public tile policy does not permit offline map packages or bulk scraping.</li>
 <li>Use a data provider or dataset whose license explicitly permits the intended use, storage, offline access and redistribution. Attribution requirements still apply.</li>
-<li>USGS 3DEP elevation products are available as public data, but coverage, resolution, acquisition dates and accuracy vary. A downloaded elevation package can become stale as newer surveys are published.</li>
+<li>Government-produced datasets may be reusable, but each source and any embedded third-party material must be checked for commercial use, redistribution, attribution and offline-storage terms.</li>
 <li>Keep basemap data, elevation data, aerial imagery and points of interest as separate layers with separate provenance and update dates.</li>
 <li>Do not assume that “publicly viewable” means “free to copy into a distributable offline package.” Check the exact terms for every source.</li>
 </ul>
@@ -72,7 +72,7 @@
 <section class="panel"><h2>Where FLM goes <em>next.</em></h2>
 <p>Our development order is to keep the existing installable app useful, choose a map format and data sources that permit lawful offline use, build a small regional proof of concept, and test it on real phones before expanding the download size or adding a Pi field-server build.</p>
 <p>We will not advertise a downloadable map or off-grid kit as ready until the package has been built, tested with internet disabled, checked for source licensing and documented with known limitations.</p>
-<p><a href="/field-explorer/">Explore the current LiDAR Field Explorer →</a> · <a href="/radio-site-finder/">Use the Radio Range &amp; Site Finder →</a> · <a href="/data-sources/">Review FLM data sources →</a></p>
+<p><a href="/radio-site-finder/">Use the Radio Range &amp; Site Finder →</a> · <a href="/data-sources/">Review FLM data sources →</a></p>
 </section>
 </main>
 <footer><p>Field Lab Media · Independent field technology education. This guide describes a planned architecture, not a tested or currently available offline map product.</p><p><a href="/">Home</a> · <a href="/resources/">Resources</a> · <a href="/data-sources/">Data sources &amp; accuracy</a> · <a href="mailto:fieldlabmedia@gmail.com">Contact</a></p></footer>
