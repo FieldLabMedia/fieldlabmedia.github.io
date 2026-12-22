@@ -1,313 +1,120 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FLM Field Explorer: LiDAR, Terrain & Land Research | FLM</title>
-<meta name="description" content="Explore public U.S. LiDAR coverage, elevation models and terrain data for responsible field and radio-site research.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FLM Hillshade Explorer | Find Hidden Terrain Features</title>
+<meta name="description" content="Explore mobile-friendly USGS bare-earth hillshade to study stone walls, cellar holes, old roads, former pastures and subtle terrain features.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.github.io/field-explorer/">
-<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#10151d">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="/assets/flm-app-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/flm-app-icon.svg">
-<meta property="og:type" content="website"><meta property="og:title" content="FLM Field Explorer: LiDAR & Terrain Research"><meta property="og:description" content="Find public LiDAR datasets and understand terrain, point clouds and bare-earth models for responsible field research."><meta property="og:url" content="https://fieldlabmedia.github.io/field-explorer/"><meta property="og:site_name" content="Field Lab Media">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="FLM Field Explorer | LiDAR & Terrain Research"><meta name="twitter:description" content="Explore public LiDAR coverage, elevation models and terrain data for field research.">
-<style>
-:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#aab6c2;--accent:#48dce9;--line:#34414e;--warn:#f2c879}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}header,main,footer{max-width:1120px;margin:auto;padding:20px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text)}.hero{padding:42px 24px 28px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:bold}h1{font-size:clamp(36px,5vw,60px);line-height:1.08;letter-spacing:-1.4px;margin:10px 0}h1 em,h2 em{color:var(--accent);font-style:normal}h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:8px 0 12px}h3{margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px;max-width:850px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:14px 0}.grid .panel{margin:0}.note{border-left:3px solid var(--accent);padding:13px 16px;background:var(--panel);margin:16px 0}.warning{border-left-color:var(--warn)}.button{display:inline-block;background:var(--accent);color:#071419;padding:11px 16px;font-weight:bold;text-decoration:none;margin:7px 8px 7px 0}.button.secondary{background:transparent;border:1px solid var(--accent);color:var(--accent)}.small{font-size:13px}.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid var(--line);padding:3px 8px;font-size:12px;margin:3px 4px 3px 0;color:var(--muted)}section{padding:24px 0;border-top:1px solid var(--line)}footer{border-top:1px solid var(--line);font-size:13px;margin-top:32px}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(max-width:700px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.hero{padding:30px 8px 20px}main{padding:12px}}
-
-#lidarMap{height:520px;width:100%;background:#17212b;border:1px solid var(--line);z-index:1;touch-action:pan-y pinch-zoom}
-.terrain-mode{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#111a21}.terrain-mode>strong{display:block;margin-bottom:8px}.terrain-buttons{display:flex;gap:8px;flex-wrap:wrap}.terrain-buttons button{min-height:42px;padding:9px 13px;border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);font:inherit;font-weight:bold}.terrain-buttons button.active{background:var(--accent);color:#071419}.terrain-mode p{margin:8px 0 0}
-.address-search{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.address-search label{grid-column:1/-1}.address-search input,.coordinate-fields input{width:100%;min-height:44px;background:#0e141b;color:var(--text);border:1px solid #526171;padding:9px;border-radius:4px;font:inherit}.address-search button,.coordinate-fields button{min-height:44px;padding:9px 14px;border:1px solid var(--accent);background:var(--accent);color:#071419;font-weight:bold;border-radius:3px}.coordinate-details{margin:12px 0;color:var(--muted)}.coordinate-details summary{cursor:pointer;color:var(--accent)}.coordinate-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:10px}.coordinate-fields label{font-size:12px}.coordinate-fields input{display:block;margin-top:4px}
-.map-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
-.map-controls label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
-.map-controls input,.map-controls select{width:100%;min-height:42px;background:#0e141b;color:var(--text);border:1px solid #526171;padding:8px;border-radius:4px;font:inherit}
-.map-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.map-actions button{border:1px solid var(--accent);background:var(--accent);color:#071419;font-weight:bold;padding:10px 14px;cursor:pointer;border-radius:3px}
-.map-actions button.secondary{background:transparent;color:var(--accent)}
-.map-status{font-size:13px;color:var(--accent);min-height:24px}
-.map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}
-.map-legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px;vertical-align:-1px;background:var(--swatch)}
-.leaflet-popup-content-wrapper{width:300px;max-width:calc(100vw - 92px);border-radius:8px;box-sizing:border-box}.leaflet-popup-content{width:272px!important;max-width:calc(100vw - 120px);min-width:0;margin:12px 14px;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:13px;line-height:1.45}.leaflet-popup-tip{width:14px;height:14px}.lidar-project-panel{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#111a21;color:var(--text);font-size:14px;line-height:1.5;overflow-wrap:anywhere}.lidar-project-panel h3{margin:0 0 8px;font-size:18px}.lidar-project-panel p{margin:6px 0}.lidar-project-panel .project-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.lidar-project-panel .project-links a{display:inline-block;padding:9px 11px;border:1px solid var(--accent);border-radius:6px;color:var(--accent);text-decoration:none;font-weight:650}.lidar-project-panel .muted{color:var(--muted);font-size:12px}.lidar-project-panel .product-status{margin:8px 0}.lidar-project-panel .product-status small{display:block;color:var(--muted);font-size:12px}.lidar-popup{display:block;width:100%;color:#18232b;line-height:1.45;overflow-wrap:break-word;word-break:normal;white-space:normal}.lidar-popup strong{display:block;margin-bottom:5px}.lidar-popup a{color:#075e75;display:inline-block;margin-top:4px;overflow-wrap:anywhere}.lidar-popup .product-status{margin:5px 0}.lidar-popup small{display:block;color:#526171;font-size:11px}.lidar-popup .popup-links{margin-top:8px;padding-top:7px;border-top:1px solid #ccd3d9}@media(max-width:700px){.leaflet-popup-content-wrapper{width:300px;max-width:calc(100vw - 92px)}.leaflet-popup-content{width:272px!important;max-width:calc(100vw - 120px);font-size:12px;margin:10px 12px}.lidar-popup{width:100%}}
-@media(max-width:700px){.map-controls{grid-template-columns:1fr 1fr}#lidarMap{height:390px}.address-search{grid-template-columns:1fr}.address-search label{grid-column:1}.coordinate-fields{grid-template-columns:1fr 1fr}.coordinate-fields button{grid-column:1/-1}}
-
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FLM Field Explorer: LiDAR, Terrain & Land Research","description":"A free educational guide to finding public LiDAR coverage and interpreting elevation datasets for responsible field research.","url":"https://fieldlabmedia.github.io/field-explorer/","isPartOf":{"@type":"WebSite","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"}}</script>
-
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://unpkg.com/esri-leaflet@3.0.16/dist/esri-leaflet.js"></script>
-
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b5c0ca;--accent:#48dce9;--line:#34414e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Arial,sans-serif}a{color:var(--accent)}header,main,footer{max-width:1180px;margin:auto;padding:14px 18px}header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text)}h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:14px 0 8px}h1 em{color:var(--accent);font-style:normal}.lead{font-size:18px;color:var(--muted);max-width:850px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0}.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}.search label{grid-column:1/-1;font-weight:bold}.search input{width:100%;min-height:48px;padding:10px 12px;border:1px solid #607080;border-radius:6px;background:#0d141b;color:white;font:inherit}.btn{min-height:46px;padding:10px 15px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#071419;font-weight:bold;font:inherit;cursor:pointer}.btn.secondary{background:transparent;color:var(--accent)}.btn:disabled{opacity:.55;cursor:wait}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tools label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px}.tools select{min-height:42px;padding:7px 10px;background:#0d141b;color:white;border:1px solid #607080;border-radius:6px;font:inherit}.status{min-height:24px;color:var(--accent);font-size:13px;margin:10px 0}.hint{background:#111a21;border-left:3px solid var(--accent);padding:11px 13px;margin:12px 0;color:var(--muted);font-size:14px}.map-wrap{position:relative}#hillshadeMap{height:min(68vh,720px);min-height:430px;width:100%;border:1px solid var(--line);border-radius:9px;background:#202a32;touch-action:pan-y pinch-zoom}.map-caption{font-size:12px;color:var(--muted);margin:8px 2px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.feature{padding:12px;background:#111a21;border:1px solid var(--line);border-radius:8px}.feature strong{display:block;color:var(--text)}.feature span{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:25px;font-size:13px;color:var(--muted)}.leaflet-control-attribution{font-size:10px!important}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}main{padding:12px}.search{grid-template-columns:1fr}.search label{grid-column:1}.tools{align-items:stretch}.tools label{width:100%;justify-content:space-between}.tools select{flex:1;max-width:65%}#hillshadeMap{height:62vh;min-height:400px}.feature-grid{grid-template-columns:1fr 1fr}.btn{width:100%}}
+</style>
 </head>
 <body>
-<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resource Center</a><a href="/radio-site-finder/">Radio Site Finder</a><a href="/drones/">Drones</a><a href="/gear/">Gear</a></nav></header>
+<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resources</a><a href="/radio-site-finder/">Radio Site Finder</a><a href="/gear/">Gear</a></nav></header>
 <main>
-<div class="hero"><div class="eyebrow">FREE FIELD EXPLORATION RESOURCE</div><h1>FLM Field <em>Explorer.</em></h1><p class="lead">Explore the landscape with public LiDAR, elevation models, historic maps and terrain data. Find out what data exists for an area before you head into the field—whether you're researching a potential radio site, studying landforms or planning a responsible metal-detecting outing.</p><p><span class="tag">U.S. coverage discovery</span><span class="tag">LiDAR point clouds</span><span class="tag">Bare-earth terrain</span><span class="tag">Metal-detecting research</span><span class="tag">Radio site planning</span></p></div>
-
-<section id="coverage-map">
-<h2>Explore nationwide LiDAR <em>coverage.</em></h2>
-<p>Use this interactive map to inspect USGS 3DEP lidar point-cloud project footprints. Select a footprint to review the project name, collection dates, quality level, publication status and available source links. Search by town or ZIP code, or tap the map to choose an area. You do not need to enter coordinates manually.</p>
+<h1>FLM <em>Hillshade Explorer</em></h1>
+<p class="lead">Explore the shape of the land. Find subtle terrain patterns that may reveal old stone walls, cellar holes, former pastures, depressions and abandoned roads—all from a phone-friendly map.</p>
 <div class="panel">
-<div class="map-controls">
-<div class="address-search"><label for="lidarAddress">Find an area by town, ZIP code or U.S. street address</label><input id="lidarAddress" type="search" autocomplete="street-address" placeholder="e.g. East Lyme, CT"><button id="lidarFind" type="button">Find this area</button></div>
-<div><label for="lidarQuality">LiDAR quality</label><select id="lidarQuality"><option value="">All quality levels</option><option value="QL 0">QL0</option><option value="QL 1">QL1</option><option value="QL 2">QL2</option><option value="QL 3">QL3</option></select></div>
-<div><label for="lidarYear">Collection year from</label><input id="lidarYear" type="number" min="2000" max="2035" placeholder="Any year"></div>
+<div class="search"><label for="placeSearch">Find an area by ZIP code, town or U.S. street address</label><input id="placeSearch" type="search" autocomplete="street-address" placeholder="Try 06333 or East Lyme, CT"><button class="btn" id="findPlace" type="button">Find area</button></div>
+<div class="tools">
+<label for="lightDirection">Hillshade light direction
+<select id="lightDirection"><option value="315">Northwest (315°)</option><option value="45">Northeast (45°)</option><option value="135">Southeast (135°)</option><option value="225">Southwest (225°)</option></select></label>
+<button class="btn secondary" id="multiDirection" type="button" aria-pressed="false">Multi-directional hillshade</button>
+<button class="btn secondary" id="resetMap" type="button">Reset map</button>
 </div>
-<details class="coordinate-details"><summary>Enter coordinates manually (optional)</summary><div class="coordinate-fields"><label for="lidarLat">Latitude<input id="lidarLat" type="number" step="any" placeholder="Latitude"></label><label for="lidarLon">Longitude<input id="lidarLon" type="number" step="any" placeholder="Longitude"></label><button id="lidarGo" type="button">Go to coordinates</button></div></details>
-<div class="map-actions"><button class="secondary" id="lidarReset" type="button">Reset filters / U.S. view</button><button class="secondary" id="lidarCopy" type="button">Copy map pin coordinates</button></div>
-<div id="lidarStatus" class="map-status" role="status" aria-live="polite">Loading the map and USGS project footprints. You can scroll and use the map while coverage loads.</div>
-<div class="map-legend"><span style="--swatch:#244f2b">QL0</span><span style="--swatch:#267b36">QL1</span><span style="--swatch:#8acb69">QL2</span><span style="--swatch:#c5e66b">QL3</span><span style="--swatch:#e9ffbe">Other / unspecified</span></div>
-<div class="terrain-mode" role="group" aria-label="Map terrain display">
-<strong>Terrain display</strong>
-<div class="terrain-buttons">
-<button type="button" id="terrainTopo" class="active" aria-pressed="true">Topographic map</button>
-<button type="button" id="terrainRelief" aria-pressed="false">Hillshade relief</button>
+<div id="mapStatus" class="status" role="status" aria-live="polite">Loading the USGS terrain hillshade. Search for a place or move the map to explore.</div>
+<div class="map-wrap"><div id="hillshadeMap" role="application" aria-label="Interactive bare-earth hillshade map"></div></div>
+<p class="map-caption">Terrain source: USGS 3D Elevation Program (3DEP) dynamic bare-earth elevation service. Best available published resolution varies by location and zoom level. USGS attribution is shown on the map.</p>
+<div class="hint"><strong>How to use it:</strong> Zoom in close and pan slowly. Change the light direction to make subtle features stand out from different angles. Tap the map to place a temporary research pin.</div>
 </div>
-<p id="terrainNote" class="small">Topographic basemap. Choose Hillshade relief to inspect terrain form. Hillshade is a visualization of elevation—not a LiDAR image or proof that high-resolution LiDAR exists at this location.</p>
+<section>
+<h2>What to look for</h2>
+<div class="feature-grid">
+<div class="feature"><strong>Stone walls & field boundaries</strong><span>Long, narrow raised or shadowed lines, often dividing older fields.</span></div>
+<div class="feature"><strong>Cellar holes & foundations</strong><span>Rectangular or irregular depressions, level pads, and associated paths.</span></div>
+<div class="feature"><strong>Old roads & cart paths</strong><span>Linear grades, sunken lanes, cuts and embankments through the terrain.</span></div>
+<div class="feature"><strong>Former pastures</strong><span>Old field edges, subtle clearings, drainage patterns and boundary networks.</span></div>
+<div class="feature"><strong>Depressions & earthworks</strong><span>Small pits, hollows, berms and changes in local relief.</span></div>
+<div class="feature"><strong>Drainage & slope changes</strong><span>Channels, banks, terraces and altered ground surfaces.</span></div>
 </div>
-<div id="lidarMap" role="application" aria-label="Interactive map of USGS lidar point-cloud project coverage"></div>
-<div id="lidarProjectPanel" class="lidar-project-panel" aria-live="polite"><strong>LiDAR project details</strong><p>Tap a colored footprint to see project information and available data links here. This panel stays outside the map so you can keep panning and zooming.</p></div>
-<p class="small">Map data: USGS The National Map 3DEP Elevation Index, Lidar Point Cloud layer. Basemap: USGS US Topo. Coverage footprints show where indexed source data is available; they do not guarantee that every product is downloadable, current at ground level, or suitable for a particular project.</p>
-</div>
-<div class="note"><strong>How to use it:</strong> Search for a town or ZIP code, then zoom and tap a colored footprint for project details. You can also tap anywhere on the map to place a research pin. Manual coordinates are optional.</div>
+<div class="hint"><strong>Important:</strong> Hillshade shows surface shape; it does not prove the age or identity of a feature, detect buried objects, or grant permission to enter or dig. Vegetation filtering, survey date, resolution and processing affect what is visible. Check land ownership and archaeological protections before visiting or disturbing any location.</div>
 </section>
-
-<section>
-<h2>Find LiDAR data for <em>your area.</em></h2>
-<p>There is no single uniformly complete, same-year, same-resolution LiDAR survey covering every U.S. property. Coverage is assembled from projects collected at different times and with different specifications. Start with these official public-data viewers to see what exists for your location.</p>
-<div class="grid">
-<div class="panel"><h3>USGS 3DEP LidarExplorer</h3><p>Search national 3D Elevation Program LiDAR point-cloud coverage and derived elevation products. The viewer shows project footprints, quality levels, dates and downloadable products, and can display point clouds in a browser.</p><a class="button" href="https://apps.nationalmap.gov/lidar-explorer/" target="_blank" rel="noopener noreferrer">Open USGS LidarExplorer</a><p class="small">Best first stop for nationwide U.S. topographic LiDAR discovery.</p></div>
-<div class="panel"><h3>Interagency Elevation Inventory</h3><p>Find known high-accuracy elevation collections from multiple federal and partner agencies, including topographic and bathymetric LiDAR and other elevation sources.</p><a class="button" href="https://coast.noaa.gov/inventory/" target="_blank" rel="noopener noreferrer">Open elevation inventory</a><p class="small">Useful for discovering datasets beyond a single program.</p></div>
-<div class="panel"><h3>NOAA Digital Coast</h3><p>Search and download coastal LiDAR, point clouds, digital elevation models and related land-cover data. Coastal coverage includes selected U.S. coasts, Great Lakes, Alaska, Hawaii and territories; it is not a nationwide substitute for USGS 3DEP.</p><a class="button secondary" href="https://coast.noaa.gov/dataviewer/" target="_blank" rel="noopener noreferrer">Open NOAA Data Access Viewer</a></div>
-<div class="panel"><h3>USGS The National Map</h3><p>Access elevation, hydrography, geographic names, structures, boundaries, transportation and other foundational map datasets. Useful when combining LiDAR-derived terrain with other public geographic information.</p><a class="button secondary" href="https://www.usgs.gov/the-national-map-data-delivery/gis-data-download" target="_blank" rel="noopener noreferrer">Explore National Map downloads</a></div>
-</div>
-<div class="note"><strong>FLM data approach:</strong> We link to the authoritative source and its current project metadata instead of copying an incomplete snapshot of national coverage into our own database. This helps users see current availability, collection dates, quality and download options.</div>
-</section>
-<section>
-<h2>What LiDAR can show—and what it <em>cannot.</em></h2>
-<div class="grid">
-<div class="panel"><h3>Point cloud</h3><p>A LiDAR point cloud contains millions of measured 3D returns. Depending on the project and classification, it can represent ground, vegetation, buildings and other surface features. The original points and classifications are important; a derived terrain raster may discard much of that detail.</p></div>
-<div class="panel"><h3>Bare-earth DEM</h3><p>A bare-earth digital elevation model attempts to represent the ground after vegetation and structures have been filtered out. Hillshades and slope views can make subtle terrain forms easier to recognize, including old road grades, drainage patterns, embankments and possible historic landscape features.</p></div>
-</div>
-<div class="note warning"><strong>Important for metal detecting:</strong> LiDAR does not detect buried metal, identify coins or relics, or see through soil. It is a way to study surface shape and terrain features. A LiDAR anomaly is only a research clue—not proof of an archaeological site, buried object or permission to dig.</div>
-<p>For metal-detecting research, a useful workflow is to compare a recent bare-earth hillshade with historic maps, aerial imagery, public land records and documented local history. Use the results to guide lawful research—not to disturb protected, archaeological, tribal, cemetery, battlefield or otherwise restricted sites.</p>
-</section>
-<section>
-<h2>How to research an area <em>responsibly.</em></h2>
-<ol>
-<li><strong>Choose a general area first.</strong> Use a town, public trailhead or broad map area. Avoid publishing private landowner addresses or sensitive site coordinates.</li>
-<li><strong>Check LiDAR coverage.</strong> Open USGS LidarExplorer and draw an area of interest. Review project dates, quality level, point density, metadata and available products.</li>
-<li><strong>Choose the right product.</strong> A bare-earth DEM is useful for terrain shape; a classified point cloud or surface model may preserve vegetation and structures. Read the project metadata before interpreting either.</li>
-<li><strong>Compare sources.</strong> Historic maps and aerial imagery can help explain landforms, but maps may be incomplete, misaligned or depict features that no longer exist.</li>
-<li><strong>Verify access before visiting.</strong> Check current ownership, land-manager rules, permits and local ordinances. Publicly viewable data does not grant access or digging rights.</li>
-<li><strong>Leave protected places undisturbed.</strong> Do not remove artifacts from protected public lands, archaeological resources, burial grounds or other restricted places. Follow applicable federal, state, tribal and local laws.</li>
-</ol>
-</section>
-<section>
-<h2>How this connects to the <em>Radio Site Finder.</em></h2>
-<p>The same elevation foundation can support several FLM tools. Terrain profiles help screen radio paths; LiDAR-derived bare-earth models can provide finer terrain detail where a suitable recent dataset exists. Surface models and building data may help identify obstructions, but neither replaces a proper radio survey or site permission.</p>
-<a class="button" href="/radio-site-finder/">Open Radio Range &amp; Site Finder</a>
-</section>
-<section>
-<h2>Could we eventually scan land with <em>our own drone?</em></h2>
-<p>Yes, that is a realistic long-term FLM field-research project. A drone equipped with a suitable LiDAR payload can collect a local point cloud, but the quality of the result depends on the sensor, flight planning, GNSS/INS positioning, ground control or correction workflow, calibration, vegetation, processing and operator skill. It is not simply a camera upgrade.</p>
-<p>Drone LiDAR can be valuable for creating a high-resolution local model of terrain and surface features. Under suitable conditions and processing, multiple returns may help characterize ground beneath vegetation. It still cannot locate buried metal or see through the ground.</p>
-<div class="note warning"><strong>Before any purchase or flight:</strong> we would evaluate the complete system cost, aircraft and payload compatibility, data-processing requirements, training, airspace, landowner permission, privacy and applicable FAA rules. Commercial/business drone operations generally require the appropriate FAA Part 107 compliance. No equipment purchase or paid service is authorized by this page or our research.</div>
-</section>
-<section>
-<h2>Data quality, dates and <em>limitations.</em></h2>
-<ul>
-<li>LiDAR coverage is uneven. Some locations have multiple surveys; others have older, lower-density data or no public LiDAR point cloud.</li>
-<li>Collection dates matter. A dataset may predate construction, logging, storms, grading or other landscape changes.</li>
-<li>Quality levels, point density, classification, vertical datum, horizontal accuracy and processing methods vary by project. Read the project metadata and survey report.</li>
-<li>Vegetation, water, wet ground, steep slopes, buildings and collection geometry can affect returns and derived products.</li>
-<li>Public datasets are not necessarily current, complete or suitable for surveying, engineering, navigation, archaeological determinations or safety-critical decisions.</li>
-</ul>
-<p class="small">Primary sources: <a href="https://www.usgs.gov/3d-elevation-program/about-3dep-products-services" target="_blank" rel="noopener noreferrer">USGS 3DEP products and services</a> · <a href="https://www.usgs.gov/faqs/what-difference-between-lidar-data-and-a-digital-elevation-model-dem" target="_blank" rel="noopener noreferrer">USGS: LiDAR vs. DEM</a> · <a href="https://www.usgs.gov/faqs/what-lidar-data-and-where-can-i-download-it" target="_blank" rel="noopener noreferrer">USGS: What is LiDAR?</a> · <a href="https://coast.noaa.gov/digitalcoast/data/coastallidar.html" target="_blank" rel="noopener noreferrer">NOAA Coastal LiDAR</a>.</p>
-</section>
-<section>
-<h2>FLM's field research <em>standards.</em></h2>
-<p>We distinguish public dataset measurements from our own observations and hands-on field tests. We will identify source agencies, collection dates, quality information and limitations wherever data are used. A map layer is not a survey, an archaeological assessment, a permission record or a guarantee of what exists on the ground today.</p>
-<p><a href="/review-standards/">Read FLM's review and testing standards</a> · <a href="/field-topics/">Explore Field Topics</a> · <a href="/resources/">Visit the Resource Center</a></p>
-</section>
+<section><h2>Why the image may vary</h2><p class="lead">This map uses the USGS dynamic bare-earth elevation service, which generates hillshade from the best available elevation data. Fine detail depends on what elevation data has been published for that location. Some places will show very detailed LiDAR-derived terrain; others will look smoother because only coarser elevation data is available. We will not label every visible pattern as a confirmed historic feature.</p><p><a href="https://www.usgs.gov/3d-elevation-program/about-3dep-products-services" target="_blank" rel="noopener noreferrer">USGS 3DEP elevation products and services</a> · <a href="https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer" target="_blank" rel="noopener noreferrer">USGS dynamic elevation service</a></p></section>
 </main>
-<footer><p><strong>FIELD LAB MEDIA</strong> · Independent field technology education</p><p><a href="/">Home</a> · <a href="/resources/">Resource Center</a> · <a href="/radio-site-finder/">Radio Site Finder</a> · <a href="/review-standards/">Review standards</a> · <a href="/data-sources/">Data sources &amp; accuracy</a> · <a href="mailto:fieldlabmedia@gmail.com">Contact</a></p><p>Educational information only. Verify dataset terms, land access, permits and applicable rules before acting.</p></footer>
-
+<footer><p><strong>FIELD LAB MEDIA</strong> · Independent field technology education</p><p><a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/data-sources/">Data sources</a></p><p>Educational research tool only. Always verify land access, local rules and site protections.</p></footer>
 <script>
 (function(){
-  const status=document.getElementById('lidarStatus');
-  const map=L.map('lidarMap',{scrollWheelZoom:true}).setView([39.5,-98.35],4);
-  const topo=L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',{
-    maxZoom:16,attribution:'Tiles: <a href="https://www.usgs.gov/the-national-map" target="_blank" rel="noopener">USGS The National Map</a>'
-  }).addTo(map);
-  const relief=L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSShadedReliefOnly/MapServer/tile/{z}/{y}/{x}',{
-    minZoom:0,maxZoom:19,attribution:'Shaded relief: USGS 3DEP; small-scale areas include GMTED2010'
-  });
-  const topoButton=document.getElementById('terrainTopo');
-  const reliefButton=document.getElementById('terrainRelief');
-  const terrainNote=document.getElementById('terrainNote');
-  function setTerrainMode(mode){
-    const useRelief=mode==='relief';
-    if(useRelief){if(map.hasLayer(topo))map.removeLayer(topo);if(!map.hasLayer(relief))relief.addTo(map);}
-    else{if(map.hasLayer(relief))map.removeLayer(relief);if(!map.hasLayer(topo))topo.addTo(map);}
-    topoButton.classList.toggle('active',!useRelief);topoButton.setAttribute('aria-pressed',String(!useRelief));
-    reliefButton.classList.toggle('active',useRelief);reliefButton.setAttribute('aria-pressed',String(useRelief));
-    terrainNote.textContent=useRelief
-      ?'USGS multi-directional shaded relief is on. It uses the best available elevation sources and may include LiDAR-derived DEMs at local scales, but source resolution varies. It is not a project-specific LiDAR hillshade or proof of a feature.'
-      :'Topographic basemap. Choose Hillshade relief to inspect terrain form. Hillshade is a visualization of elevation—not a LiDAR image or proof that high-resolution LiDAR exists at this location.';
-  }
-  topoButton.addEventListener('click',()=>setTerrainMode('topo'));
-  reliefButton.addEventListener('click',()=>setTerrainMode('relief'));
-  const colors={'QL 0':'#244f2b','QL 1':'#267b36','QL 2':'#8acb69','QL 3':'#c5e66b','Other':'#e9ffbe'};
-  const esc=v=>String(v??'Not reported').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const date=v=>{if(!v)return 'Not reported';const d=new Date(v);return isNaN(d)?'Not reported':d.toLocaleDateString();};
-  let pin=null,pinText='';
-  const layer=L.esri.featureLayer({
-    url:'https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/8',
-    simplifyFactor:0.5,precision:5,maxFeatures:350,
-    style:f=>({color:'#24313b',weight:1,opacity:.8,fillColor:colors[f.properties.ql]||colors.Other,fillOpacity:.58})
-  });
-  let coverageStarted=false;
-  status.textContent='The U.S. basemap is ready. Search for a town or ZIP code, or zoom into an area. Detailed LiDAR footprints load only after you zoom in, so the page stays responsive.';
-  function startCoverageIfClose(){
-    if(map.getZoom()<7){
-      if(coverageStarted&&map.hasLayer(layer)){map.removeLayer(layer);coverageStarted=false;}
-      status.textContent='Zoom in closer or search for a town or ZIP code to load local LiDAR project footprints.';
-      return;
-    }
-    if(!coverageStarted){
-      coverageStarted=true;
-      status.textContent='Loading LiDAR project footprints for this area… You can continue scrolling while the data loads.';
-      layer.addTo(map);
-    }
-  }
-  map.on('zoomend',startCoverageIfClose);
-  const productStatus=(label,category,reason)=>{
-    const value=category||'Not reported';
-    const explanation=reason?'<small>'+esc(reason)+'</small>':'';
-    return '<div class="product-status"><strong>'+esc(label)+':</strong> '+esc(value)+explanation+'</div>';
-  };
-  const safeDataLink=(value,label)=>{
-    if(!value)return '<span>'+esc(label)+' not listed</span>';
-    try{const u=new URL(value);if(u.protocol!=='https:')return '<span>'+esc(label)+' link unavailable</span>';return '<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}
-    catch(e){return '<span>'+esc(label)+' link unavailable</span>';}
-  };
-  const detailsPanel=document.getElementById('lidarProjectPanel');
-  layer.on('click',e=>{
-    const p=e.layer&&e.layer.feature&&e.layer.feature.properties||{};
-    const collected=(p.collect_start||p.collect_end)?date(p.collect_start)+' – '+date(p.collect_end):'Not reported';
-    const links=[safeDataLink(p.lpc_link,'Download LiDAR point cloud'),safeDataLink(p.sourcedem_link,'Download source DEM'),safeDataLink(p.metadata_link,'USGS project metadata'),'<a href="https://apps.nationalmap.gov/lidar-explorer/" target="_blank" rel="noopener noreferrer">Open USGS 3D LiDAR viewer</a>'].filter(Boolean).join('');
-    detailsPanel.innerHTML='<h3>'+esc(p.project||p.workunit||'USGS 3DEP LiDAR project')+'</h3>'+'<p><strong>Work unit:</strong> '+esc(p.workunit)+'</p><p><strong>Project ID:</strong> '+esc(p.project_id)+'</p>'+'<p><strong>LiDAR quality:</strong> '+esc(p.ql)+'</p><p><strong>Collection dates:</strong> '+collected+'</p>'+'<p><strong>Point-cloud publication date:</strong> '+date(p.lpc_pub_date)+'</p>'+productStatus('LiDAR point cloud',p.lpc_category,p.lpc_reason)+productStatus('Source DEM',p.sourcedem_category,p.sourcedem_reason)+productStatus('1-meter DEM',p.onemeter_category,p.onemeter_reason)+productStatus('Seamless DEM',p.seamless_category,p.seamless_reason)+'<p><strong>Processing method:</strong> '+esc(p.p_method)+'</p>'+'<p><strong>DEM grid spacing:</strong> '+(p.dem_gsd_meters?esc(p.dem_gsd_meters)+' m':'Not reported')+'</p>'+'<div class="project-links">'+links+'</div>'+'<p class="muted">LiDAR point clouds are 3D measurement data, not ordinary photographs. Use the USGS viewer to inspect available point-cloud data in 3D; downloads may require specialist software.</p>';
-    detailsPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
-  layer.on('loading',()=>{status.textContent='Requesting visible USGS project footprints…';});
-  layer.on('load',()=>{status.textContent='LiDAR coverage loaded for this area. Select a colored footprint for project details. Individual project collection dates vary.';});
-  layer.on('requesterror',()=>{status.textContent='The USGS coverage service did not respond. The basemap is still usable; try again later or open the official USGS LidarExplorer below.';});
-  function censusGeocodeJsonp(url,timeoutMs=12000){
-    return new Promise((resolve,reject)=>{
-      const callbackName='__flmLidarCensusCallback';
-      const prior=window[callbackName],script=document.createElement('script');
-      let settled=false;
-      const cleanup=()=>{clearTimeout(timer);script.remove();if(prior===undefined)delete window[callbackName];else window[callbackName]=prior;};
-      const finish=(fn,value)=>{if(settled)return;settled=true;cleanup();fn(value);};
-      const timer=setTimeout(()=>finish(reject,new Error('Address lookup timed out. Try again or tap the map.')),timeoutMs);
-      window[callbackName]=data=>finish(resolve,data);
-      script.onerror=()=>finish(reject,new Error('Address lookup failed. Check your connection or tap the map.'));
-      url.searchParams.set('format','jsonp');url.searchParams.set('callback',callbackName);
-      script.src=url.toString();document.head.appendChild(script);
-    });
-  }
-  document.getElementById('lidarFind').addEventListener('click',async()=>{
-    const raw=document.getElementById('lidarAddress').value.trim();
-    if(!raw){status.textContent='Enter a town, ZIP code or U.S. street address first.';return;}
-    const btn=document.getElementById('lidarFind');btn.disabled=true;btn.textContent='Searching…';status.textContent='Finding your area…';
-    try{
-      let lat,lon,matched=raw;
-      const zip=raw.match(/^[0-9]{5}$/);
-      if(zip){
-        status.textContent='Looking up ZIP code '+raw+'…';
-        const response=await fetch('https://api.zippopotam.us/us/'+raw,{headers:{Accept:'application/json'}});
-        if(!response.ok)throw new Error('ZIP code '+raw+' was not found. Check the five digits or search by town and state.');
-        const postal=await response.json();
-        const place=postal.places&&postal.places[0];
-        lat=Number(place&&place.latitude);lon=Number(place&&place.longitude);
-        if(!place||!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('The ZIP lookup returned no usable map location. Try the town and state.');
-        matched=place['place name']+', '+place['state abbreviation']+' '+raw;
-      }else{
-        status.textContent='Finding your town or address with the U.S. Census Geocoder…';
-        const u=new URL('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress');
-        u.searchParams.set('address',raw);u.searchParams.set('benchmark','Public_AR_Current');
-        const j=await censusGeocodeJsonp(u);
-        const hit=j.result&&j.result.addressMatches&&j.result.addressMatches[0];
-        if(!hit)throw new Error('No match found. Try a ZIP code or include the state, such as East Lyme, CT.');
-        lat=Number(hit.coordinates.y);lon=Number(hit.coordinates.x);matched=hit.matchedAddress||raw;
-      }
-      if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('The location service returned invalid coordinates. Tap the map to choose an area.');
-      map.setView([lat,lon],zip?11:12);startCoverageIfClose();pinText=lat.toFixed(6)+', '+lon.toFixed(6);
-      if(pin)pin.setLatLng([lat,lon]);else pin=L.marker([lat,lon]).addTo(map);
-      pin.bindPopup('Research pin<br>'+esc(matched)+'<br>'+esc(pinText)).openPopup();
-      document.getElementById('lidarLat').value=lat.toFixed(6);document.getElementById('lidarLon').value=lon.toFixed(6);
-      status.textContent='Map centered on '+matched+'. Wait for nearby LiDAR project footprints, then select a colored project.';
-    }catch(e){status.textContent=e.message||'Location lookup failed. Try again or tap the map.';}
-    finally{btn.disabled=false;btn.textContent='Find this area';}
-  });
-  map.on('click',e=>{
-    pinText=e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6);
-    document.getElementById('lidarLat').value=e.latlng.lat.toFixed(6);
-    document.getElementById('lidarLon').value=e.latlng.lng.toFixed(6);
-    if(pin)pin.setLatLng(e.latlng);else pin=L.marker(e.latlng).addTo(map);
-    pin.bindPopup('Research pin<br>'+esc(pinText)).openPopup();
-  });
-  document.getElementById('lidarGo').addEventListener('click',()=>{
-    const lat=Number(document.getElementById('lidarLat').value),lon=Number(document.getElementById('lidarLon').value);
-    if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){status.textContent='Enter a valid latitude (−90 to 90) and longitude (−180 to 180).';return;}
-    const pt=L.latLng(lat,lon);map.setView(pt,12);startCoverageIfClose();
-    pinText=lat.toFixed(6)+', '+lon.toFixed(6);
-    if(pin)pin.setLatLng(pt);else pin=L.marker(pt).addTo(map);
-    pin.bindPopup('Research pin<br>'+esc(pinText)).openPopup();
-    status.textContent='Map centered on your selected coordinates. Check nearby coverage footprints.';
-  });
-  document.getElementById('lidarCopy').addEventListener('click',async()=>{
-    if(!pinText){status.textContent='Click the map or enter coordinates first.';return;}
-    try{await navigator.clipboard.writeText(pinText);status.textContent='Copied coordinates: '+pinText;}
-    catch(e){status.textContent='Coordinates: '+pinText+' (clipboard access unavailable in this browser).';}
-  });
-  function applyFilters(){
-    const q=document.getElementById('lidarQuality').value;
-    const year=document.getElementById('lidarYear').value.trim();
-    let where="1=1";
-    if(q)where+=" AND ql = '"+q.replace(/'/g,"''")+"'";
-    if(year){const y=Number(year);if(!Number.isInteger(y)||y<2000||y>2035){status.textContent='Enter a collection start year between 2000 and 2035.';return;}where+=" AND collect_start >= DATE '"+y+"-01-01 00:00:00'";}
-    if(map.getZoom()<7){status.textContent='Choose a town or ZIP code, or zoom in closer, before filtering local LiDAR projects.';return;}
-    if(!coverageStarted){coverageStarted=true;layer.addTo(map);}
-    layer.setWhere(where);
-    status.textContent='Updating LiDAR coverage filter…';
-  }
-  document.getElementById('lidarQuality').addEventListener('change',applyFilters);
-  document.getElementById('lidarYear').addEventListener('change',applyFilters);
-  document.getElementById('lidarReset').addEventListener('click',()=>{
-    document.getElementById('lidarQuality').value='';
-    document.getElementById('lidarYear').value='';
-    document.getElementById('lidarLat').value='';
-    document.getElementById('lidarLon').value='';
-    document.getElementById('lidarAddress').value='';
-    if(coverageStarted&&map.hasLayer(layer))map.removeLayer(layer);coverageStarted=false;map.setView([39.5,-98.35],4);
-    if(pin){map.removeLayer(pin);pin=null;}pinText='';
-    status.textContent='Showing all indexed USGS 3DEP lidar point-cloud footprints.';
-  });
+ const status=document.getElementById('mapStatus');
+ const serviceUrl='https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer';
+ const map=L.map('hillshadeMap',{zoomControl:true,scrollWheelZoom:true,tap:true}).setView([41.35,-72.23],11);
+ const hillshadeRule=azimuth=>({rasterFunction:'Hillshade',rasterFunctionArguments:{Azimuth:Number(azimuth),Altitude:45,ZFactor:1},variableName:'DEM'});
+ const hillshade=L.esri.imageMapLayer({url:serviceUrl,renderingRule:hillshadeRule(315),format:'jpgpng',opacity:1,useCors:true,attribution:'Elevation & hillshade: <a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener noreferrer">USGS 3DEP</a>'}).addTo(map);
+ let multi=false,pin=null;
+ hillshade.on('loading',()=>{status.textContent='Loading hillshade for the visible area… You can still move and zoom the map.';});
+ hillshade.on('load',()=>{status.textContent='Hillshade loaded. Zoom in for finer terrain detail; available resolution varies by location.';});
+ hillshade.on('error',()=>{status.textContent='The USGS elevation service did not return this map image. Check your connection and try moving or zooming the map again.';});
+ function applyHillshade(){
+  multi=false;document.getElementById('multiDirection').setAttribute('aria-pressed','false');
+  hillshade.setRenderingRule(hillshadeRule(document.getElementById('lightDirection').value));
+  status.textContent='Changing hillshade illumination…';
+ }
+ document.getElementById('lightDirection').addEventListener('change',applyHillshade);
+ document.getElementById('multiDirection').addEventListener('click',()=>{
+  multi=!multi;const button=document.getElementById('multiDirection');
+  button.setAttribute('aria-pressed',String(multi));
+  if(multi){hillshade.setRenderingRule({rasterFunction:'Hillshade Multidirectional',variableName:'DEM'});status.textContent='Showing multi-directional hillshade…';}
+  else{hillshade.setRenderingRule(hillshadeRule(document.getElementById('lightDirection').value));status.textContent='Showing single-direction hillshade…';}
+ });
+ map.on('click',e=>{
+  if(pin)pin.setLatLng(e.latlng);else pin=L.marker(e.latlng).addTo(map);
+  pin.bindPopup('Research pin<br>'+e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)).openPopup();
+ });
+ function censusJsonp(url,timeout=12000){return new Promise((resolve,reject)=>{
+  const cb='__flmHillshadeCensus',prior=window[cb],script=document.createElement('script');let done=false;
+  const finish=(fn,value)=>{if(done)return;done=true;clearTimeout(timer);script.remove();if(prior===undefined)delete window[cb];else window[cb]=prior;fn(value);};
+  const timer=setTimeout(()=>finish(reject,new Error('Location search timed out. Try again or move the map manually.')),timeout);
+  window[cb]=data=>finish(resolve,data);script.onerror=()=>finish(reject,new Error('Location search failed. Check your connection.'));
+  url.searchParams.set('format','jsonp');url.searchParams.set('callback',cb);script.src=url.toString();document.head.appendChild(script);
+ });}
+ document.getElementById('findPlace').addEventListener('click',async()=>{
+  const input=document.getElementById('placeSearch'),button=document.getElementById('findPlace'),raw=input.value.trim();
+  if(!raw){status.textContent='Enter a ZIP code, town or address first.';return;}
+  button.disabled=true;button.textContent='Searching…';status.textContent='Finding '+raw+'…';
+  try{
+   let lat,lon,label=raw;const zip=raw.match(/^\d{5}$/);
+   if(zip){const response=await fetch('https://api.zippopotam.us/us/'+raw,{headers:{Accept:'application/json'}});
+    if(!response.ok)throw new Error('ZIP code not found. Try a town and state instead.');
+    const data=await response.json(),place=data.places&&data.places[0];
+    if(!place)throw new Error('No map location was returned for that ZIP code.');
+    lat=Number(place.latitude);lon=Number(place.longitude);label=place['place name']+', '+place['state abbreviation']+' '+raw;
+   }else{
+    const url=new URL('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress');
+    url.searchParams.set('address',raw);url.searchParams.set('benchmark','Public_AR_Current');
+    const data=await censusJsonp(url),hit=data.result&&data.result.addressMatches&&data.result.addressMatches[0];
+    if(!hit)throw new Error('No match found. Include the state, for example East Lyme, CT.');
+    lat=Number(hit.coordinates.y);lon=Number(hit.coordinates.x);label=hit.matchedAddress||raw;
+   }
+   if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('The location service returned invalid coordinates.');
+   map.setView([lat,lon],zip?14:15);if(pin)pin.setLatLng([lat,lon]);else pin=L.marker([lat,lon]).addTo(map);
+   pin.bindPopup('Hillshade research area<br>'+label).openPopup();status.textContent='Centered on '+label+'. Zoom in to inspect the terrain.';
+  }catch(error){status.textContent=error.message||'Search failed.';}
+  finally{button.disabled=false;button.textContent='Find area';}
+ });
+ document.getElementById('resetMap').addEventListener('click',()=>{map.setView([39.5,-98.35],4);if(pin){map.removeLayer(pin);pin=null;}status.textContent='Showing the national view. Search for a ZIP code or town to inspect local hillshade.';});
+ map.whenReady(()=>{setTimeout(()=>map.invalidateSize(),150);});
+ window.addEventListener('pageshow',()=>setTimeout(()=>map.invalidateSize(),200));
 })();
 </script>
-
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314594b491c340a0819749106c25d17b"}'></script><!-- End Cloudflare Web Analytics -->
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(error => console.warn("FLM offline shell registration failed", error));
-  });
-}
-</script>
-</body></html>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314594b491c340a0819749106c25d17b"}'></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+</body>
+</html>
