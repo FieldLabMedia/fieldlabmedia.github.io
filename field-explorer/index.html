@@ -55,10 +55,31 @@
  }
  function makeHillshade(){
   if(hillshade)map.removeLayer(hillshade);
-  hillshade=L.esri.imageMapLayer({url:serviceUrl,renderingRule:{rasterFunction:multi?'Hillshade Multidirectional':'Hillshade Gray-Stretch'},format:'jpgpng',opacity:1,useCors:true,mosaicRule:{mosaicMethod:'esriMosaicAttribute',sortField:'Best',sortValue:'0',ascending:true},attribution:'Hillshade: <a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener noreferrer">USGS 3DEP</a>'});
-  hillshade.on('loading',()=>{status.textContent='Loading detailed bare-earth hillshade…';});
-  hillshade.on('load',()=>{if(activeLayer==='hillshade')status.textContent='Hillshade ready. Zoom in and scan the terrain; detail depends on local elevation data.';});
-  hillshade.on('error',()=>{if(activeLayer==='hillshade')status.textContent='USGS hillshade could not load this view. Try zooming out slightly or moving the map.';});
+  const TiledElevation=L.GridLayer.extend({
+   createTile:function(coords,done){
+    const tile=document.createElement('img');
+    tile.alt='';tile.setAttribute('role','presentation');
+    const tileSize=this.getTileSize().x;
+    const nw=map.unproject(coords.scaleBy(tileSize),coords.z);
+    const se=map.unproject(coords.add([1,1]).scaleBy(tileSize),coords.z);
+    const nwm=L.CRS.EPSG3857.project(nw),sem=L.CRS.EPSG3857.project(se);
+    const params=new URLSearchParams({
+     f:'image',format:'png32',transparent:'false',
+     bbox:[nwm.x,sem.y,sem.x,nwm.y].join(','),
+     bboxSR:'3857',imageSR:'3857',size:(tileSize*2)+','+(tileSize*2),dpi:'192',
+     renderingRule:JSON.stringify({rasterFunction:multi?'Hillshade Multidirectional':'Hillshade Gray'})
+    });
+    tile.onload=()=>done(null,tile);
+    tile.onerror=()=>done(new Error('USGS elevation tile failed'),tile);
+    tile.src=serviceUrl+'/exportImage?'+params.toString();
+    return tile;
+   }
+  });
+  hillshade=new TiledElevation({tileSize:256,minZoom:0,maxZoom:19,opacity:1,keepBuffer:2,updateWhenZooming:false,updateWhenIdle:true,
+   attribution:'Hillshade: <a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener noreferrer">USGS 3DEP</a>'});
+  hillshade.on('loading',()=>{if(activeLayer==='hillshade')status.textContent='Loading high-density hillshade tiles…';});
+  hillshade.on('load',()=>{if(activeLayer==='hillshade')status.textContent='Hillshade ready. Zoom in and scan the terrain; fine detail depends on local elevation data.';});
+  hillshade.on('tileerror',()=>{if(activeLayer==='hillshade')status.textContent='Some USGS hillshade tiles failed to load. Try moving or zooming the map again.';});
   hillshade.addTo(map);
  }
  function showLayer(name){
