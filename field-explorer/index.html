@@ -206,7 +206,7 @@
     const btn=document.getElementById('lidarFind');btn.disabled=true;btn.textContent='Searching…';status.textContent='Finding your area…';
     try{
       let lat,lon,matched=raw;
-      const zip=raw.match(/^\\d{5}$/);
+      const zip=raw.match(/^[0-9]{5}$/);
       if(zip){
         status.textContent='Looking up ZIP code '+raw+'…';
         const response=await fetch('https://api.zippopotam.us/us/'+raw,{headers:{Accept:'application/json'}});
