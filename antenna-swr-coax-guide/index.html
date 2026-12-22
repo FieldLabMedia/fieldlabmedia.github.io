@@ -36,6 +36,40 @@
 <tr><td>Routing and strain relief</td><td>Avoid crushing, sharp bends, abrasion, pinching in doors and unsupported cable weight.</td></tr>
 </tbody></table>
 <p>RG-58, RG-8, RG-8X and other cable families are not interchangeable performance guarantees. Products sold under a broad cable-family name can have different constructions and specifications. Compare the exact manufacturer's datasheet and the full run length before choosing.</p>
+<section id="coax-loss-calculator">
+<h2>Estimate coax <em>feed-line loss.</em></h2>
+<p>Enter the attenuation from the exact cable manufacturer's datasheet at your operating frequency, plus the total cable length. This estimates power remaining at the antenna from cable loss alone; it does not model mismatch, connector defects, radio behavior or antenna performance.</p>
+<div class="panel">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+<label for="coaxDb">Cable attenuation (dB per 100 ft)<input id="coaxDb" type="number" min="0" max="100" step="0.01" placeholder="Use cable datasheet" style="display:block;width:100%;padding:10px;margin-top:6px"></label>
+<label for="coaxLength">Total cable length (feet)<input id="coaxLength" type="number" min="0" max="10000" step="0.1" placeholder="Enter total run" style="display:block;width:100%;padding:10px;margin-top:6px"></label>
+<label for="coaxExtra">Additional connector / adapter loss (dB)<input id="coaxExtra" type="number" min="0" max="50" step="0.01" value="0" style="display:block;width:100%;padding:10px;margin-top:6px"></label>
+</div>
+<div class="answer" aria-live="polite" aria-atomic="true">
+<p><strong>Estimated total feed-line loss:</strong> <output id="coaxTotal">—</output></p>
+<p><strong>Estimated power remaining:</strong> <output id="coaxRemain">—</output></p>
+<p><strong>Estimated power lost:</strong> <output id="coaxLost">—</output></p>
+<p id="coaxMessage" class="small">Enter the cable's published attenuation at the frequency you plan to use. Manufacturer values vary by exact cable construction and frequency.</p>
+</div>
+</div>
+<script>
+(function(){
+const db=document.getElementById('coaxDb'),len=document.getElementById('coaxLength'),extra=document.getElementById('coaxExtra');
+const total=document.getElementById('coaxTotal'),remain=document.getElementById('coaxRemain'),lost=document.getElementById('coaxLost'),msg=document.getElementById('coaxMessage');
+if(!db||!len||!extra||!total||!remain||!lost||!msg)return;
+function calc(){
+const d=Number(db.value),l=Number(len.value),e=Number(extra.value);
+if(db.value===''||len.value===''||!Number.isFinite(d)||!Number.isFinite(l)||!Number.isFinite(e)||d<0||l<0||e<0||d>100||l>10000||e>50){total.textContent='—';remain.textContent='—';lost.textContent='—';msg.textContent='Enter valid non-negative values. Use attenuation from the exact cable datasheet at the intended frequency.';return;}
+const loss=d*l/100+e, fraction=Math.pow(10,-loss/10),remainPct=fraction*100,lostPct=(1-fraction)*100;
+total.textContent=loss.toFixed(2)+' dB';
+remain.textContent=remainPct.toFixed(1)+'%';
+lost.textContent=lostPct.toFixed(1)+'%';
+msg.textContent='Estimate based only on the entered attenuation. Real installations can have additional losses from mismatch, damaged or wet cable, poor connectors, adapters and installation conditions.';
+}
+[db,len,extra].forEach(x=>x.addEventListener('input',calc));calc();
+})();
+</script>
+</section>
 <h2>4. Common SWR and antenna-system problems</h2>
 <div class="answer"><h3>Reading is suddenly much higher than before</h3><p>Stop transmitting until the system is checked. Possible causes include a loose connector, damaged coax, water ingress, a shifted antenna mount, a broken element or a change in nearby surroundings. Inspect only when the system is de-energized and safe to access.</p></div>
 <div class="answer"><h3>Reading changes when the coax or vehicle moves</h3><p>That can indicate a connector, cable-routing, mounting or common-mode-current issue depending on the antenna design. Do not assume that trimming cable or adding random adapters is a fix. Follow the antenna maker's installation guidance or ask a qualified radio technician.</p></div>
