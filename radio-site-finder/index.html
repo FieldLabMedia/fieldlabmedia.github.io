@@ -101,6 +101,27 @@ async function fetchWithTimeout(resource,timeoutMs=15000){
  catch(e){if(e.name==="AbortError")throw new Error("The external data service took too long to respond. Check your connection and try again.");throw e}
  finally{clearTimeout(timer)}
 }
+function censusGeocodeJsonp(url,timeoutMs=15000){
+ return new Promise((resolve,reject)=>{
+  const callbackName="__flmCensusGeocoderCallback";
+  const prior=window[callbackName];
+  const script=document.createElement("script");
+  let settled=false;
+  const cleanup=()=>{
+   clearTimeout(timer);
+   script.remove();
+   if(prior===undefined)delete window[callbackName];else window[callbackName]=prior;
+  };
+  const finish=(fn,value)=>{if(settled)return;settled=true;cleanup();fn(value)};
+  const timer=setTimeout(()=>finish(reject,new Error("The Census address service took too long to respond. Try again, enter coordinates, or select the map manually.")),timeoutMs);
+  window[callbackName]=(data)=>finish(resolve,data);
+  script.onerror=()=>finish(reject,new Error("The Census address service could not be reached. Check your connection, enter coordinates, or select the map manually."));
+  url.searchParams.set("format","jsonp");
+  url.searchParams.set("callback",callbackName);
+  script.src=url.toString();
+  document.head.appendChild(script);
+ });
+}
 function distanceMiles(a,b){const R=3958.8,p1=a.lat*Math.PI/180,p2=b.lat*Math.PI/180,dp=(b.lat-a.lat)*Math.PI/180,dl=(b.lon-a.lon)*Math.PI/180;const h=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 async function elevation(lat,lon){
  const u=new URL("https://epqs.nationalmap.gov/v1/json");u.searchParams.set("x",lon);u.searchParams.set("y",lat);u.searchParams.set("units","Feet");u.searchParams.set("wkid","4326");u.searchParams.set("includeDate","true");
@@ -127,7 +148,7 @@ async function locate(){
   if(m){lat=Number(m[1]);lon=Number(m[2]);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>=90||Math.abs(lon)>180)throw new Error("Enter finite coordinates with latitude between -90 and 90 and longitude between -180 and 180.");}
   else{
    const u=new URL("https://geocoding.geo.census.gov/geocoder/locations/onelineaddress");u.searchParams.set("address",raw);u.searchParams.set("benchmark","Public_AR_Current");u.searchParams.set("format","json");
-   const r=await fetchWithTimeout(u);if(!r.ok)throw new Error("Census Geocoder returned "+r.status);const j=await r.json();const hit=j.result&&j.result.addressMatches&&j.result.addressMatches[0];if(!hit)throw new Error("No address match. Try a complete U.S. street address or enter coordinates.");lon=hit.coordinates.x;lat=hit.coordinates.y;label=hit.matchedAddress||raw;
+   const j=await censusGeocodeJsonp(u);const hit=j.result&&j.result.addressMatches&&j.result.addressMatches[0];if(!hit)throw new Error("No address match. Try a complete U.S. street address or enter coordinates.");lon=Number(hit.coordinates.x);lat=Number(hit.coordinates.y);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>=90||Math.abs(lon)>180)throw new Error("The Census service returned an invalid map location. Try coordinates or select the map manually.");label=hit.matchedAddress||raw;
   }
   setOrigin(lat,lon,label);$("originSummary").textContent=label+" · "+lat.toFixed(5)+", "+lon.toFixed(5);setStatus("Location found. Scan the selected radius to compare terrain elevations.");
  }catch(e){setStatus(e.message||"Unable to locate that address.");}
