@@ -1,6 +1,6 @@
 /* Field Lab Media offline app shell.
    External live map layers and data services are intentionally not cached. */
-const CACHE_NAME = "flm-field-app-v6";
+const CACHE_NAME = "flm-field-app-v7";
 const APP_SHELL = [
   "/",
   "/data-sources/",
@@ -9,6 +9,9 @@ const APP_SHELL = [
   "/radio-planning/",
   "/repeater-distance/",
   "/gmrs-guide/",
+  "/antenna-field-guide/",
+  "/gmrs-antenna-buying-guide/",
+  "/radio-field-reference/",
   "/meshtastic-guide/",
   "/checklist/",
   "/manifest.webmanifest",
