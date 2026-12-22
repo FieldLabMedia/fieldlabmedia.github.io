@@ -31,7 +31,7 @@
 .map-status{font-size:13px;color:var(--accent);min-height:24px}
 .map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}
 .map-legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px;vertical-align:-1px;background:var(--swatch)}
-.leaflet-popup-content-wrapper{max-width:min(260px,calc(100vw - 72px));border-radius:8px}.leaflet-popup-content{width:auto!important;max-width:230px;margin:12px 14px;overflow-wrap:anywhere;word-break:normal;font-size:13px;line-height:1.45}.leaflet-popup-tip{width:14px;height:14px}.lidar-popup{color:#18232b;line-height:1.45;max-width:230px;overflow-wrap:anywhere}.lidar-popup strong{display:block;margin-bottom:5px}.lidar-popup a{color:#075e75;display:inline-block;margin-top:4px}@media(max-width:700px){.leaflet-popup-content-wrapper{max-width:calc(100vw - 88px)}.leaflet-popup-content{max-width:calc(100vw - 116px);font-size:12px;margin:10px 12px}.lidar-popup{max-width:calc(100vw - 116px)}}
+.leaflet-popup-content-wrapper{max-width:min(260px,calc(100vw - 72px));border-radius:8px}.leaflet-popup-content{width:auto!important;max-width:230px;margin:12px 14px;overflow-wrap:anywhere;word-break:normal;font-size:13px;line-height:1.45}.leaflet-popup-tip{width:14px;height:14px}.lidar-popup{color:#18232b;line-height:1.45;max-width:230px;overflow-wrap:anywhere}.lidar-popup strong{display:block;margin-bottom:5px}.lidar-popup a{color:#075e75;display:inline-block;margin-top:4px}.lidar-popup .product-status{margin:5px 0}.lidar-popup small{display:block;color:#526171;font-size:11px}.lidar-popup .popup-links{margin-top:8px;padding-top:7px;border-top:1px solid #ccd3d9}@media(max-width:700px){.leaflet-popup-content-wrapper{max-width:calc(100vw - 88px)}.leaflet-popup-content{max-width:calc(100vw - 116px);font-size:12px;margin:10px 12px}.lidar-popup{max-width:calc(100vw - 116px)}}
 @media(max-width:700px){.map-controls{grid-template-columns:1fr 1fr}#lidarMap{height:390px}.address-search{grid-template-columns:1fr}.address-search label{grid-column:1}.coordinate-fields{grid-template-columns:1fr 1fr}.coordinate-fields button{grid-column:1/-1}}
 
 </style>
@@ -158,12 +158,31 @@
     }
   }
   map.on('zoomend',startCoverageIfClose);
-  layer.bindPopup(f=>{
-    const p=f.properties||{};
-    const lpc=p.lpc_link?'<a href="'+esc(p.lpc_link)+'" target="_blank" rel="noopener noreferrer">Point-cloud data</a>':'Point-cloud link not listed';
-    const meta=p.metadata_link?'<a href="'+esc(p.metadata_link)+'" target="_blank" rel="noopener noreferrer">Project metadata</a>':'Metadata link not listed';
-    return '<div class="lidar-popup"><strong>'+esc(p.project||p.workunit||'USGS LiDAR project')+'</strong><div>Work unit: '+esc(p.workunit)+'</div><div>Quality: '+esc(p.ql)+'</div><div>Collected: '+date(p.collect_start)+' – '+date(p.collect_end)+'</div><div>Published: '+date(p.lpc_pub_date)+'</div><div>Publication status: '+esc(p.lpc_category)+'</div><div>Method: '+esc(p.p_method)+'</div><div>'+lpc+' · '+meta+'</div></div>';
-  },{maxWidth:260,minWidth:180,autoPan:true,autoPanPadding:[24,24],keepInView:true});
+  const productStatus=(label,category,reason)=>{
+    const value=category||'Not reported';
+    const explanation=reason?'<small>'+esc(reason)+'</small>':'';
+    return '<div class="product-status"><strong>'+esc(label)+':</strong> '+esc(value)+explanation+'</div>';
+  };
+  const safeDataLink=(value,label)=>{
+    if(!value)return '<span>'+esc(label)+' not listed</span>';
+    try{const u=new URL(value);if(u.protocol!=='https:')return '<span>'+esc(label)+' link unavailable</span>';return '<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}
+    catch(e){return '<span>'+esc(label)+' link unavailable</span>';}
+  };
+  layer.bindPopup(featureLayer=>{
+    const p=featureLayer.feature&&featureLayer.feature.properties||{};
+    const collected=(p.collect_start||p.collect_end)?date(p.collect_start)+' – '+date(p.collect_end):'Not reported';
+    return '<div class="lidar-popup"><strong>'+esc(p.project||p.workunit||'USGS 3DEP LiDAR project')+'</strong>'+
+      '<div>Work unit: '+esc(p.workunit)+'</div><div>Project ID: '+esc(p.project_id)+'</div>'+
+      '<div>LiDAR quality: '+esc(p.ql)+'</div><div>Collection dates: '+collected+'</div>'+
+      '<div>Point-cloud publication date: '+date(p.lpc_pub_date)+'</div>'+
+      productStatus('LiDAR point cloud',p.lpc_category,p.lpc_reason)+
+      productStatus('Source DEM',p.sourcedem_category,p.sourcedem_reason)+
+      productStatus('1-meter DEM',p.onemeter_category,p.onemeter_reason)+
+      productStatus('Seamless DEM',p.seamless_category,p.seamless_reason)+
+      '<div>Processing method: '+esc(p.p_method)+'</div>'+
+      '<div>DEM grid spacing: '+(p.dem_gsd_meters?esc(p.dem_gsd_meters)+' m':'Not reported')+'</div>'+
+      '<div class="popup-links">'+safeDataLink(p.lpc_link,'Download point cloud')+' · '+safeDataLink(p.sourcedem_link,'Source DEM')+' · '+safeDataLink(p.metadata_link,'Project metadata')+'</div></div>';
+  },{maxWidth:290,minWidth:180,autoPan:true,autoPanPadding:[24,24],keepInView:true});
   layer.on('loading',()=>{status.textContent='Requesting visible USGS project footprints…';});
   layer.on('load',()=>{status.textContent='LiDAR coverage loaded for this area. Select a colored footprint for project details. Individual project collection dates vary.';});
   layer.on('requesterror',()=>{status.textContent='The USGS coverage service did not respond. The basemap is still usable; try again later or open the official USGS LidarExplorer below.';});
