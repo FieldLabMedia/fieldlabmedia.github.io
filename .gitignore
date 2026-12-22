@@ -1,0 +1,13 @@
+# This repository is public because it publishes the Field Lab Media website.
+# Keep internal operating notes, private rights registers, outreach records,
+# contracts, drafts and other non-public business material outside this repository.
+
+/*-ROADMAP.md
+/*-HANDOFF.md
+/*-RESET-HANDOFF.md
+/INTERNAL-*.md
+/PRIVATE-*.md
+/CONFIDENTIAL-*.md
+/rights-register*
+/permissions-register*
+/outreach-register*
