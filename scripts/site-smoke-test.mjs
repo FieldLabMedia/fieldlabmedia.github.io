@@ -81,10 +81,27 @@ const sitemapPath = path.join(root, "sitemap.xml");
 if (!fs.existsSync(sitemapPath)) fail("missing sitemap.xml");
 else {
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
-  for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)) {
-    const u = new URL(m[1]);
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m => m[1].trim());
+  const seenSitemapUrls = new Set();
+  const sitemapPaths = new Set();
+  for (const rawUrl of sitemapUrls) {
+    let u;
+    try { u = new URL(rawUrl); } catch { fail(`invalid sitemap URL: ${rawUrl}`); continue; }
+    if (u.origin !== "https://fieldlabmedia.github.io") fail(`sitemap URL uses unexpected host or protocol: ${rawUrl}`);
+    if (seenSitemapUrls.has(rawUrl)) fail(`duplicate sitemap URL: ${rawUrl}`);
+    seenSitemapUrls.add(rawUrl);
+    sitemapPaths.add(u.pathname);
     const target = routeToFile(u.pathname);
-    if (!fs.existsSync(target)) fail(`sitemap URL has no local file: ${m[1]}`);
+    if (!fs.existsSync(target)) fail(`sitemap URL has no local file: ${rawUrl}`);
+  }
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, "utf8");
+    if (!/<html\\b/i.test(html)) continue;
+    const robots = html.match(/<meta\\s+name=["']robots["']\\s+content=["']([^"']*)["']/i)?.[1] || "";
+    if (/noindex/i.test(robots)) continue;
+    const rel = path.relative(root, file).split(path.sep).join("/");
+    const expectedPath = rel === "index.html" ? "/" : "/" + rel.replace(/\\/index\\.html$/, "") + "/";
+    if (!sitemapPaths.has(expectedPath)) fail(`${rel}: indexable page missing from sitemap (${expectedPath})`);
   }
 }
 const swPath = path.join(root, "sw.js");
