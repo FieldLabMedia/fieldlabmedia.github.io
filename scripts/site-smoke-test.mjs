@@ -68,7 +68,7 @@ for (const file of htmlFiles) {
   for (const m of html.matchAll(/<a\b[^>]*>/gi)) {
     const tag = m[0];
     const href = decode(tag.match(/\bhref=["']([^"']+)["']/i)?.[1] || "");
-    if (/afid=|sensecap_affiliate=|#ref=1985/i.test(href)) {
+    if (/afid=|sensecap_affiliate=|(?:[?&]ref=flm\b)|#ref=1985/i.test(href)) {
       const relAttr = tag.match(/\brel=["']([^"']+)["']/i)?.[1] || "";
       if (!/\bsponsored\b/i.test(relAttr)) fail(`${rel}: affiliate link missing rel=sponsored: ${href}`);
       const nearby = html.slice(Math.max(0, m.index - 500), Math.min(html.length, m.index + 900));
