@@ -61,7 +61,7 @@
     tile.alt='';tile.setAttribute('role','presentation');
     const tileSize=this.getTileSize().x;
     const nw=map.unproject(coords.scaleBy(tileSize),coords.z);
-    const se=map.unproject(coords.add([1,1]).scaleBy(tileSize),coords.z);
+    const se=map.unproject(L.point(coords.x+1,coords.y+1).scaleBy(tileSize),coords.z);
     const nwm=L.CRS.EPSG3857.project(nw),sem=L.CRS.EPSG3857.project(se);
     const params=new URLSearchParams({
      f:'image',format:'png32',transparent:'false',
