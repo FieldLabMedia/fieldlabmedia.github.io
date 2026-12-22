@@ -96,11 +96,11 @@ else {
   }
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, "utf8");
-    if (!/<html\\b/i.test(html)) continue;
-    const robots = html.match(/<meta\\s+name=["']robots["']\\s+content=["']([^"']*)["']/i)?.[1] || "";
+    if (!/<html\b/i.test(html)) continue;
+    const robots = html.match(/<meta\s+name=["\']robots["\']\s+content=["\']([^"\']*)["\']/i)?.[1] || "";
     if (/noindex/i.test(robots)) continue;
     const rel = path.relative(root, file).split(path.sep).join("/");
-    const expectedPath = rel === "index.html" ? "/" : "/" + rel.replace(/\\/index\\.html$/, "") + "/";
+    const expectedPath = rel === "index.html" ? "/" : "/" + (rel.endsWith("/index.html") ? rel.slice(0, -11) : rel) + "/";
     if (!sitemapPaths.has(expectedPath)) fail(`${rel}: indexable page missing from sitemap (${expectedPath})`);
   }
 }
