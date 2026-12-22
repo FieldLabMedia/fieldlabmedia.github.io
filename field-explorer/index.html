@@ -31,7 +31,7 @@
 .map-status{font-size:13px;color:var(--accent);min-height:24px}
 .map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}
 .map-legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px;vertical-align:-1px;background:var(--swatch)}
-.leaflet-popup-content-wrapper{width:300px;max-width:calc(100vw - 92px);border-radius:8px;box-sizing:border-box}.leaflet-popup-content{width:272px!important;max-width:calc(100vw - 120px);min-width:0;margin:12px 14px;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:13px;line-height:1.45}.leaflet-popup-tip{width:14px;height:14px}.lidar-popup{display:block;width:100%;color:#18232b;line-height:1.45;overflow-wrap:break-word;word-break:normal;white-space:normal}.lidar-popup strong{display:block;margin-bottom:5px}.lidar-popup a{color:#075e75;display:inline-block;margin-top:4px;overflow-wrap:anywhere}.lidar-popup .product-status{margin:5px 0}.lidar-popup small{display:block;color:#526171;font-size:11px}.lidar-popup .popup-links{margin-top:8px;padding-top:7px;border-top:1px solid #ccd3d9}@media(max-width:700px){.leaflet-popup-content-wrapper{width:300px;max-width:calc(100vw - 92px)}.leaflet-popup-content{width:272px!important;max-width:calc(100vw - 120px);font-size:12px;margin:10px 12px}.lidar-popup{width:100%}}
+.leaflet-popup-content-wrapper{width:300px;max-width:calc(100vw - 92px);border-radius:8px;box-sizing:border-box}.leaflet-popup-content{width:272px!important;max-width:calc(100vw - 120px);min-width:0;margin:12px 14px;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:13px;line-height:1.45}.leaflet-popup-tip{width:14px;height:14px}.lidar-project-panel{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#111a21;color:var(--text);font-size:14px;line-height:1.5;overflow-wrap:anywhere}.lidar-project-panel h3{margin:0 0 8px;font-size:18px}.lidar-project-panel p{margin:6px 0}.lidar-project-panel .project-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.lidar-project-panel .project-links a{display:inline-block;padding:9px 11px;border:1px solid var(--accent);border-radius:6px;color:var(--accent);text-decoration:none;font-weight:650}.lidar-project-panel .muted{color:var(--muted);font-size:12px}.lidar-project-panel .product-status{margin:8px 0}.lidar-project-panel .product-status small{display:block;color:var(--muted);font-size:12px}.lidar-popup{display:block;width:100%;color:#18232b;line-height:1.45;overflow-wrap:break-word;word-break:normal;white-space:normal}.lidar-popup strong{display:block;margin-bottom:5px}.lidar-popup a{color:#075e75;display:inline-block;margin-top:4px;overflow-wrap:anywhere}.lidar-popup .product-status{margin:5px 0}.lidar-popup small{display:block;color:#526171;font-size:11px}.lidar-popup .popup-links{margin-top:8px;padding-top:7px;border-top:1px solid #ccd3d9}@media(max-width:700px){.leaflet-popup-content-wrapper{width:300px;max-width:calc(100vw - 92px)}.leaflet-popup-content{width:272px!important;max-width:calc(100vw - 120px);font-size:12px;margin:10px 12px}.lidar-popup{width:100%}}
 @media(max-width:700px){.map-controls{grid-template-columns:1fr 1fr}#lidarMap{height:390px}.address-search{grid-template-columns:1fr}.address-search label{grid-column:1}.coordinate-fields{grid-template-columns:1fr 1fr}.coordinate-fields button{grid-column:1/-1}}
 
 </style>
@@ -61,6 +61,7 @@
 <div id="lidarStatus" class="map-status" role="status" aria-live="polite">Loading the map and USGS project footprints. You can scroll and use the map while coverage loads.</div>
 <div class="map-legend"><span style="--swatch:#244f2b">QL0</span><span style="--swatch:#267b36">QL1</span><span style="--swatch:#8acb69">QL2</span><span style="--swatch:#c5e66b">QL3</span><span style="--swatch:#e9ffbe">Other / unspecified</span></div>
 <div id="lidarMap" role="application" aria-label="Interactive map of USGS lidar point-cloud project coverage"></div>
+<div id="lidarProjectPanel" class="lidar-project-panel" aria-live="polite"><strong>LiDAR project details</strong><p>Tap a colored footprint to see project information and available data links here. This panel stays outside the map so you can keep panning and zooming.</p></div>
 <p class="small">Map data: USGS The National Map 3DEP Elevation Index, Lidar Point Cloud layer. Basemap: USGS US Topo. Coverage footprints show where indexed source data is available; they do not guarantee that every product is downloadable, current at ground level, or suitable for a particular project.</p>
 </div>
 <div class="note"><strong>How to use it:</strong> Search for a town or ZIP code, then zoom and tap a colored footprint for project details. You can also tap anywhere on the map to place a research pin. Manual coordinates are optional.</div>
@@ -168,21 +169,16 @@
     try{const u=new URL(value);if(u.protocol!=='https:')return '<span>'+esc(label)+' link unavailable</span>';return '<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}
     catch(e){return '<span>'+esc(label)+' link unavailable</span>';}
   };
-  layer.bindPopup(featureLayer=>{
-    const p=featureLayer.feature&&featureLayer.feature.properties||{};
+  const detailsPanel=document.getElementById('lidarProjectPanel');
+  const safeDataLink=(value,label)=>{if(!value)return '';try{const u=new URL(value);if(u.protocol!=='https:')return '';return '<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}catch(e){return '';}};
+  const productStatus=(label,category,reason)=>'<div class="product-status"><strong>'+esc(label)+':</strong> '+esc(category||'Not reported')+(reason?'<small>'+esc(reason)+'</small>':'')+'</div>';
+  layer.on('click',e=>{
+    const p=e.layer&&e.layer.feature&&e.layer.feature.properties||{};
     const collected=(p.collect_start||p.collect_end)?date(p.collect_start)+' – '+date(p.collect_end):'Not reported';
-    return '<div class="lidar-popup"><strong>'+esc(p.project||p.workunit||'USGS 3DEP LiDAR project')+'</strong>'+
-      '<div>Work unit: '+esc(p.workunit)+'</div><div>Project ID: '+esc(p.project_id)+'</div>'+
-      '<div>LiDAR quality: '+esc(p.ql)+'</div><div>Collection dates: '+collected+'</div>'+
-      '<div>Point-cloud publication date: '+date(p.lpc_pub_date)+'</div>'+
-      productStatus('LiDAR point cloud',p.lpc_category,p.lpc_reason)+
-      productStatus('Source DEM',p.sourcedem_category,p.sourcedem_reason)+
-      productStatus('1-meter DEM',p.onemeter_category,p.onemeter_reason)+
-      productStatus('Seamless DEM',p.seamless_category,p.seamless_reason)+
-      '<div>Processing method: '+esc(p.p_method)+'</div>'+
-      '<div>DEM grid spacing: '+(p.dem_gsd_meters?esc(p.dem_gsd_meters)+' m':'Not reported')+'</div>'+
-      '<div class="popup-links">'+safeDataLink(p.lpc_link,'Download point cloud')+' · '+safeDataLink(p.sourcedem_link,'Source DEM')+' · '+safeDataLink(p.metadata_link,'Project metadata')+'</div></div>';
-  },{maxWidth:290,minWidth:180,autoPan:true,autoPanPadding:[24,24],keepInView:true});
+    const links=[safeDataLink(p.lpc_link,'Download LiDAR point cloud'),safeDataLink(p.sourcedem_link,'Download source DEM'),safeDataLink(p.metadata_link,'USGS project metadata'),'<a href="https://apps.nationalmap.gov/lidar-explorer/" target="_blank" rel="noopener noreferrer">Open USGS 3D LiDAR viewer</a>'].filter(Boolean).join('');
+    detailsPanel.innerHTML='<h3>'+esc(p.project||p.workunit||'USGS 3DEP LiDAR project')+'</h3>'+'<p><strong>Work unit:</strong> '+esc(p.workunit)+'</p><p><strong>Project ID:</strong> '+esc(p.project_id)+'</p>'+'<p><strong>LiDAR quality:</strong> '+esc(p.ql)+'</p><p><strong>Collection dates:</strong> '+collected+'</p>'+'<p><strong>Point-cloud publication date:</strong> '+date(p.lpc_pub_date)+'</p>'+productStatus('LiDAR point cloud',p.lpc_category,p.lpc_reason)+productStatus('Source DEM',p.sourcedem_category,p.sourcedem_reason)+productStatus('1-meter DEM',p.onemeter_category,p.onemeter_reason)+productStatus('Seamless DEM',p.seamless_category,p.seamless_reason)+'<p><strong>Processing method:</strong> '+esc(p.p_method)+'</p>'+'<p><strong>DEM grid spacing:</strong> '+(p.dem_gsd_meters?esc(p.dem_gsd_meters)+' m':'Not reported')+'</p>'+'<div class="project-links">'+links+'</div>'+'<p class="muted">LiDAR point clouds are 3D measurement data, not ordinary photographs. Use the USGS viewer to inspect available point-cloud data in 3D; downloads may require specialist software.</p>';
+    detailsPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
   layer.on('loading',()=>{status.textContent='Requesting visible USGS project footprints…';});
   layer.on('load',()=>{status.textContent='LiDAR coverage loaded for this area. Select a colored footprint for project details. Individual project collection dates vary.';});
   layer.on('requesterror',()=>{status.textContent='The USGS coverage service did not respond. The basemap is still usable; try again later or open the official USGS LidarExplorer below.';});
