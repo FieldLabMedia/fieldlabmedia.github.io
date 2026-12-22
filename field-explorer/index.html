@@ -21,6 +21,7 @@
 @media(max-width:700px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.hero{padding:30px 8px 20px}main{padding:12px}}
 
 #lidarMap{height:520px;width:100%;background:#17212b;border:1px solid var(--line);z-index:1;touch-action:pan-y pinch-zoom}
+.terrain-mode{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#111a21}.terrain-mode>strong{display:block;margin-bottom:8px}.terrain-buttons{display:flex;gap:8px;flex-wrap:wrap}.terrain-buttons button{min-height:42px;padding:9px 13px;border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);font:inherit;font-weight:bold}.terrain-buttons button.active{background:var(--accent);color:#071419}.terrain-mode p{margin:8px 0 0}
 .address-search{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.address-search label{grid-column:1/-1}.address-search input,.coordinate-fields input{width:100%;min-height:44px;background:#0e141b;color:var(--text);border:1px solid #526171;padding:9px;border-radius:4px;font:inherit}.address-search button,.coordinate-fields button{min-height:44px;padding:9px 14px;border:1px solid var(--accent);background:var(--accent);color:#071419;font-weight:bold;border-radius:3px}.coordinate-details{margin:12px 0;color:var(--muted)}.coordinate-details summary{cursor:pointer;color:var(--accent)}.coordinate-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:10px}.coordinate-fields label{font-size:12px}.coordinate-fields input{display:block;margin-top:4px}
 .map-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .map-controls label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
@@ -60,6 +61,14 @@
 <div class="map-actions"><button class="secondary" id="lidarReset" type="button">Reset filters / U.S. view</button><button class="secondary" id="lidarCopy" type="button">Copy map pin coordinates</button></div>
 <div id="lidarStatus" class="map-status" role="status" aria-live="polite">Loading the map and USGS project footprints. You can scroll and use the map while coverage loads.</div>
 <div class="map-legend"><span style="--swatch:#244f2b">QL0</span><span style="--swatch:#267b36">QL1</span><span style="--swatch:#8acb69">QL2</span><span style="--swatch:#c5e66b">QL3</span><span style="--swatch:#e9ffbe">Other / unspecified</span></div>
+<div class="terrain-mode" role="group" aria-label="Map terrain display">
+<strong>Terrain display</strong>
+<div class="terrain-buttons">
+<button type="button" id="terrainTopo" class="active" aria-pressed="true">Topographic map</button>
+<button type="button" id="terrainRelief" aria-pressed="false">Hillshade relief</button>
+</div>
+<p id="terrainNote" class="small">Topographic basemap. Choose Hillshade relief to inspect terrain form. Hillshade is a visualization of elevation—not a LiDAR image or proof that high-resolution LiDAR exists at this location.</p>
+</div>
 <div id="lidarMap" role="application" aria-label="Interactive map of USGS lidar point-cloud project coverage"></div>
 <div id="lidarProjectPanel" class="lidar-project-panel" aria-live="polite"><strong>LiDAR project details</strong><p>Tap a colored footprint to see project information and available data links here. This panel stays outside the map so you can keep panning and zooming.</p></div>
 <p class="small">Map data: USGS The National Map 3DEP Elevation Index, Lidar Point Cloud layer. Basemap: USGS US Topo. Coverage footprints show where indexed source data is available; they do not guarantee that every product is downloadable, current at ground level, or suitable for a particular project.</p>
@@ -132,9 +141,27 @@
 (function(){
   const status=document.getElementById('lidarStatus');
   const map=L.map('lidarMap',{scrollWheelZoom:true}).setView([39.5,-98.35],4);
-  L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',{
+  const topo=L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',{
     maxZoom:16,attribution:'Tiles: <a href="https://www.usgs.gov/the-national-map" target="_blank" rel="noopener">USGS The National Map</a>'
   }).addTo(map);
+  const relief=L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSShadedReliefOnly/MapServer/tile/{z}/{y}/{x}',{
+    minZoom:0,maxZoom:19,attribution:'Shaded relief: USGS 3DEP; small-scale areas include GMTED2010'
+  });
+  const topoButton=document.getElementById('terrainTopo');
+  const reliefButton=document.getElementById('terrainRelief');
+  const terrainNote=document.getElementById('terrainNote');
+  function setTerrainMode(mode){
+    const useRelief=mode==='relief';
+    if(useRelief){if(map.hasLayer(topo))map.removeLayer(topo);if(!map.hasLayer(relief))relief.addTo(map);}
+    else{if(map.hasLayer(relief))map.removeLayer(relief);if(!map.hasLayer(topo))topo.addTo(map);}
+    topoButton.classList.toggle('active',!useRelief);topoButton.setAttribute('aria-pressed',String(!useRelief));
+    reliefButton.classList.toggle('active',useRelief);reliefButton.setAttribute('aria-pressed',String(useRelief));
+    terrainNote.textContent=useRelief
+      ?'USGS multi-directional shaded relief is on. It uses the best available elevation sources and may include LiDAR-derived DEMs at local scales, but source resolution varies. It is not a project-specific LiDAR hillshade or proof of a feature.'
+      :'Topographic basemap. Choose Hillshade relief to inspect terrain form. Hillshade is a visualization of elevation—not a LiDAR image or proof that high-resolution LiDAR exists at this location.';
+  }
+  topoButton.addEventListener('click',()=>setTerrainMode('topo'));
+  reliefButton.addEventListener('click',()=>setTerrainMode('relief'));
   const colors={'QL 0':'#244f2b','QL 1':'#267b36','QL 2':'#8acb69','QL 3':'#c5e66b','Other':'#e9ffbe'};
   const esc=v=>String(v??'Not reported').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const date=v=>{if(!v)return 'Not reported';const d=new Date(v);return isNaN(d)?'Not reported':d.toLocaleDateString();};
