@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio Field Reference: GMRS Frequencies, Q-Codes & Radio Basics | Field Lab Media</title>
+<meta name="description" content="A practical radio field reference with GMRS channel frequencies, repeater pairs, common Q-codes, radio terms, phonetic alphabet and operating reminders.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://fieldlabmedia.github.io/radio-field-reference/">
+<meta property="og:type" content="website"><meta property="og:title" content="Radio Field Reference | Field Lab Media"><meta property="og:description" content="Keep essential radio frequencies, terms and operating reminders close at hand."><meta property="og:url" content="https://fieldlabmedia.github.io/radio-field-reference/">
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b8c3ce;--accent:#48dce9;--line:#34414e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}a{color:var(--accent)}header,main,footer{max-width:1100px;margin:auto;padding:20px 24px}header{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text)}.hero{padding:42px 0 26px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:bold}h1{font-size:clamp(36px,6vw,58px);line-height:1.08;margin:10px 0}h1 em,h2 em{font-style:normal;color:var(--accent)}h2{font-size:clamp(25px,4vw,34px);margin:8px 0 12px}h3{margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px;max-width:850px}.toc,.note,.panel{background:var(--panel);border:1px solid var(--line);padding:16px 18px;margin:16px 0}.note{border-left:3px solid var(--accent)}.toc a{display:inline-block;margin:4px 12px 4px 0}section{padding:26px 0;border-top:1px solid var(--line)}table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--panel)}th,td{text-align:left;padding:10px;border:1px solid var(--line);vertical-align:top}th{color:var(--text)}td{color:var(--muted)}.scroll{overflow-x:auto}table{min-width:620px}.small{font-size:13px}.button{display:inline-block;padding:10px 14px;background:var(--accent);color:#071419;text-decoration:none;font-weight:bold;margin:6px 8px 6px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid .panel{margin:0}.tag{font-weight:bold;color:var(--text)}footer{border-top:1px solid var(--line);font-size:13px}
+@media(max-width:650px){header{flex-direction:column}.grid{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+@media print{body{background:#fff;color:#111;font:10pt/1.4 Arial,sans-serif}header,footer,.no-print{display:none!important}main{max-width:none;padding:0}.hero,section{padding:10px 0;border-color:#aaa}p,li,td{color:#222}h1,h2,h3,th{color:#111}.note,.panel,.toc,table{background:#fff;border:1px solid #aaa;break-inside:avoid}a{color:#111;text-decoration:underline}table{font-size:9pt}th,td{padding:6px}.scroll{overflow:visible}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Radio Field Reference","description":"GMRS frequencies, radio shorthand, Q-codes and field operating reminders.","url":"https://fieldlabmedia.github.io/radio-field-reference/","isPartOf":{"@type":"WebSite","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"}}</script>
+</head><body>
+<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resource Center</a><a href="/communications/">Communications</a><a href="/gmrs-guide/">GMRS Guide</a><a href="/gear/">Gear</a></nav></header>
+<main><div class="hero"><div class="eyebrow">FIELD REFERENCE · QUICK LOOKUP · PRINTABLE</div><h1>The Radio <em>Field Reference.</em></h1><p class="lead">A practical quick-reference for the radio information people often need away from a computer: channel frequencies, repeater pairs, common radio shorthand, phonetics and operating reminders. Built to work on a phone and print as a field sheet or booklet.</p><a class="button no-print" href="#gmrs">GMRS frequency chart</a><a class="button no-print" href="#q-codes">Q-code glossary</a><button class="button no-print" onclick="window.print()">Print / Save PDF</button></div>
+<div class="toc no-print"><strong>Jump to:</strong> <a href="#gmrs">GMRS channels</a><a href="#repeaters">Repeater pairs</a><a href="#tones">CTCSS & DCS</a><a href="#language">Radio language</a><a href="#phonetic">Phonetic alphabet</a><a href="#basics">Field basics</a><a href="#safety">Legal & safety</a></div>
+<section id="gmrs"><div class="eyebrow">MOST-USED LOOKUP</div><h2>GMRS channel <em>frequencies</em></h2><p>Many radios show only a channel number. This chart maps the familiar 1–22 channel labels to their 462 MHz frequencies. Frequencies are in MHz. The channel numbers 1–22 are the familiar FRS/consumer-radio numbering; the FCC rule itself lists GMRS frequency groups rather than a universal radio display numbering scheme.</p>
+<div class="note"><strong>Quick memory aid:</strong> Channels 1–7 are in the 462 MHz interstitial group; 8–14 are in the 467 MHz interstitial group; 15–22 are the 462 MHz main channels. The 467 MHz frequencies paired with channels 15–22 are the repeater inputs, not the normal simplex transmit frequencies.</div>
+<div class="scroll"><table><thead><tr><th>Radio channel</th><th>Simplex frequency (MHz)</th><th>Group / field note</th><th>GMRS power rule summary</th></tr></thead><tbody>
+<tr><td>1</td><td>462.5625</td><td>462 MHz interstitial; shared FRS/GMRS</td><td>Up to 5 W ERP for GMRS mobile, handheld and base stations</td></tr>
+<tr><td>2</td><td>462.5875</td><td>462 MHz interstitial; shared FRS/GMRS</td><td>Up to 5 W ERP</td></tr>
+<tr><td>3</td><td>462.6125</td><td>462 MHz interstitial; shared FRS/GMRS</td><td>Up to 5 W ERP</td></tr>
+<tr><td>4</td><td>462.6375</td><td>462 MHz interstitial; shared FRS/GMRS</td><td>Up to 5 W ERP</td></tr>
+<tr><td>5</td><td>462.6625</td><td>462 MHz interstitial; shared FRS/GMRS</td><td>Up to 5 W ERP</td></tr>
+<tr><td>6</td><td>462.6875</td><td>462 MHz interstitial; shared FRS/GMRS</td><td>Up to 5 W ERP</td></tr>
+<tr><td>7</td><td>462.7125</td><td>462 MHz interstitial; shared FRS/GMRS</td><td>Up to 5 W ERP</td></tr>
+<tr><td>8</td><td>467.5625</td><td>467 MHz interstitial; handheld only for GMRS</td><td>Up to 0.5 W ERP; handheld units only</td></tr>
+<tr><td>9</td><td>467.5875</td><td>467 MHz interstitial; handheld only for GMRS</td><td>Up to 0.5 W ERP</td></tr>
+<tr><td>10</td><td>467.6125</td><td>467 MHz interstitial; handheld only for GMRS</td><td>Up to 0.5 W ERP</td></tr>
+<tr><td>11</td><td>467.6375</td><td>467 MHz interstitial; handheld only for GMRS</td><td>Up to 0.5 W ERP</td></tr>
+<tr><td>12</td><td>467.6625</td><td>467 MHz interstitial; handheld only for GMRS</td><td>Up to 0.5 W ERP</td></tr>
+<tr><td>13</td><td>467.6875</td><td>467 MHz interstitial; handheld only for GMRS</td><td>Up to 0.5 W ERP</td></tr>
+<tr><td>14</td><td>467.7125</td><td>467 MHz interstitial; handheld only for GMRS</td><td>Up to 0.5 W ERP</td></tr>
+<tr><td>15</td><td>462.5500</td><td>462 MHz main; simplex or repeater output</td><td>Up to 50 W transmitter output for mobile/repeater/base; fixed station limit 15 W</td></tr>
+<tr><td>16</td><td>462.5750</td><td>462 MHz main; simplex or repeater output</td><td>Same main-channel limits</td></tr>
+<tr><td>17</td><td>462.6000</td><td>462 MHz main; simplex or repeater output</td><td>Same main-channel limits</td></tr>
+<tr><td>18</td><td>462.6250</td><td>462 MHz main; simplex or repeater output</td><td>Same main-channel limits</td></tr>
+<tr><td>19</td><td>462.6500</td><td>462 MHz main; simplex or repeater output</td><td>Same main-channel limits</td></tr>
+<tr><td>20</td><td>462.6750</td><td>462 MHz main; simplex or repeater output</td><td>Same main-channel limits</td></tr>
+<tr><td>21</td><td>462.7000</td><td>462 MHz main; simplex or repeater output</td><td>Same main-channel limits</td></tr>
+<tr><td>22</td><td>462.7250</td><td>462 MHz main; simplex or repeater output</td><td>Same main-channel limits</td></tr>
+</tbody></table></div>
+<p class="small">Power figures above summarize GMRS limits, not a promise that a particular radio can legally or technically transmit at that level. ERP and transmitter output power are different measurements. Equipment certification, station type, antenna system, bandwidth and all applicable FCC rules matter. A radio's menu label does not establish its authorization.</p>
+</section>
+<section id="repeaters"><div class="eyebrow">GMRS REPEATER QUICK LOOKUP</div><h2>Repeater <em>input / output pairs</em></h2><p>On a standard GMRS repeater pair, your radio transmits on the 467 MHz input and listens on the corresponding 462 MHz output, a 5 MHz split. In repeater mode, many radios handle this automatically when you select the repeater channel. Confirm the radio's display and programming guide.</p>
+<div class="scroll"><table><thead><tr><th>Common label</th><th>You transmit (input)</th><th>You listen (output)</th></tr></thead><tbody>
+<tr><td>RPT 15 / 15R</td><td>467.5500 MHz</td><td>462.5500 MHz</td></tr><tr><td>RPT 16 / 16R</td><td>467.5750 MHz</td><td>462.5750 MHz</td></tr><tr><td>RPT 17 / 17R</td><td>467.6000 MHz</td><td>462.6000 MHz</td></tr><tr><td>RPT 18 / 18R</td><td>467.6250 MHz</td><td>462.6250 MHz</td></tr><tr><td>RPT 19 / 19R</td><td>467.6500 MHz</td><td>462.6500 MHz</td></tr><tr><td>RPT 20 / 20R</td><td>467.6750 MHz</td><td>462.6750 MHz</td></tr><tr><td>RPT 21 / 21R</td><td>467.7000 MHz</td><td>462.7000 MHz</td></tr><tr><td>RPT 22 / 22R</td><td>467.7250 MHz</td><td>462.7250 MHz</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Important:</strong> The 467 MHz main-channel frequencies are not general-purpose simplex channels for routine mobile/handheld conversations. Mobile and handheld transmissions on those channels are restricted to communications through a repeater, with a narrow exception for brief equipment-test transmissions under the rule. Do not manually program a 467 MHz input as an ordinary simplex channel.</div>
+</section>
+<section id="tones"><div class="eyebrow">SQUELCH & ACCESS</div><h2>CTCSS, DCS & <em>privacy codes</em></h2><div class="grid">
+<div class="panel"><h3>CTCSS</h3><p>Continuous Tone-Coded Squelch System. A low-frequency tone is sent with the transmission. A receiver set to the matching tone opens its speaker for that signal.</p></div>
+<div class="panel"><h3>DCS</h3><p>Digital-Coded Squelch. A repeating digital code is used for receiver squelch control instead of an analog tone.</p></div>
+<div class="panel"><h3>What a tone does</h3><p>It helps control which signals open your speaker. It does not create a private channel, encrypt audio, prevent others from hearing you, or reserve the frequency.</p></div>
+<div class="panel"><h3>Transmit vs receive tone</h3><p>A transmit tone is encoded onto your outgoing signal. A receive tone is the code your radio requires before opening its speaker. Repeater systems may require a specific input tone; check the repeater owner's published information.</p></div>
+</div><p><strong>Field tip:</strong> If you hear nothing, check both radios' channel/frequency and tone settings. For a basic simplex test, agree on the same channel and use no tone on both radios first, where lawful and supported.</p></section>
+<section id="language"><div class="eyebrow">RADIO LANGUAGE</div><h2>Common terms & <em>Q-codes</em></h2><p>Q-codes originated in radiotelegraphy and are widely recognized in amateur-radio culture. They are useful shorthand, but not every code is commonly used on voice or on GMRS. On GMRS, plain language is usually clearest.</p>
+<div class="scroll"><table><thead><tr><th>Term</th><th>Meaning in common radio use</th></tr></thead><tbody>
+<tr><td><strong>CQ</strong></td><td>General call to any station listening; commonly used by amateur operators seeking a contact. It is not a GMRS requirement or a special GMRS command.</td></tr>
+<tr><td><strong>QSO</strong></td><td>A radio contact or conversation between stations.</td></tr>
+<tr><td><strong>QTH</strong></td><td>Location; “What is your QTH?” asks where a station is located.</td></tr>
+<tr><td><strong>QSL</strong></td><td>Received / acknowledged; confirms a message or contact was understood.</td></tr>
+<tr><td><strong>QSY</strong></td><td>Change frequency.</td></tr>
+<tr><td><strong>QRZ?</strong></td><td>Who is calling me? Often used when a station hears a call but did not copy the caller.</td></tr>
+<tr><td><strong>QRM</strong></td><td>Interference from other transmissions.</td></tr>
+<tr><td><strong>QRN</strong></td><td>Atmospheric or natural noise / static.</td></tr>
+<tr><td><strong>QRT</strong></td><td>Stop transmitting / close down.</td></tr>
+<tr><td><strong>QRV</strong></td><td>Ready to receive or operate.</td></tr>
+<tr><td><strong>QRX</strong></td><td>Stand by; wait, or I will call again.</td></tr>
+<tr><td><strong>QRP</strong></td><td>Low-power operation; also used informally to mean reduce power.</td></tr>
+<tr><td><strong>QRO</strong></td><td>Increase power; context-dependent shorthand.</td></tr>
+<tr><td><strong>QSB</strong></td><td>Signal fading or strength varying.</td></tr>
+<tr><td><strong>QSK</strong></td><td>Break-in operation; ability to hear between transmitted elements.</td></tr>
+<tr><td><strong>QSP</strong></td><td>Relay a message / I will relay.</td></tr>
+<tr><td><strong>QTC</strong></td><td>Message or traffic to send.</td></tr>
+</tbody></table></div>
+<div class="grid"><div class="panel"><h3>Simplex</h3><p>Both stations transmit and receive on the same frequency. No repeater is involved.</p></div><div class="panel"><h3>Repeater / duplex</h3><p>A repeater receives on one frequency and retransmits on another, extending communication range when coverage and access conditions allow.</p></div><div class="panel"><h3>PL tone</h3><p>Common commercial name for a CTCSS tone. “Private Line” is a trademarked term in some contexts, not privacy or encryption.</p></div><div class="panel"><h3>Carrier squelch</h3><p>Receiver opens when it detects a sufficiently strong radio carrier, without requiring a CTCSS or DCS code.</p></div><div class="panel"><h3>LOS</h3><p>Line of sight. Radio paths are affected by terrain, buildings, vegetation, antenna height and other obstructions.</p></div><div class="panel"><h3>SWR</h3><p>Standing Wave Ratio. A measurement used to assess how well an antenna system is matched to the feed line and transmitter. Follow the radio and meter manufacturer's safe test procedure.</p></div></div>
+</section>
+<section id="phonetic"><div class="eyebrow">SPELL IT CLEARLY</div><h2>International phonetic <em>alphabet</em></h2><p>Use these standard words to make letters easier to understand over noisy or weak signals.</p><div class="scroll"><table><tbody>
+<tr><th>A</th><td>Alfa</td><th>B</th><td>Bravo</td><th>C</th><td>Charlie</td></tr>
+<tr><th>D</th><td>Delta</td><th>E</th><td>Echo</td><th>F</th><td>Foxtrot</td></tr>
+<tr><th>G</th><td>Golf</td><th>H</th><td>Hotel</td><th>I</th><td>India</td></tr>
+<tr><th>J</th><td>Juliett</td><th>K</th><td>Kilo</td><th>L</th><td>Lima</td></tr>
+<tr><th>M</th><td>Mike</td><th>N</th><td>November</td><th>O</th><td>Oscar</td></tr>
+<tr><th>P</th><td>Papa</td><th>Q</th><td>Quebec</td><th>R</th><td>Romeo</td></tr>
+<tr><th>S</th><td>Sierra</td><th>T</th><td>Tango</td><th>U</th><td>Uniform</td></tr>
+<tr><th>V</th><td>Victor</td><th>W</th><td>Whiskey</td><th>X</th><td>X-ray</td></tr>
+<tr><th>Y</th><td>Yankee</td><th>Z</th><td>Zulu</td><th>0–9</th><td>Say digits clearly; repeat or group as needed.</td></tr>
+</tbody></table></div></section>
+<section id="basics"><div class="eyebrow">ON-AIR QUICK REMINDERS</div><h2>Good operating <em>habits</em></h2><ul>
+<li>Listen before transmitting. Make sure the channel is not already in use.</li>
+<li>Keep messages brief, clear and calm. Pause between transmissions so others can break in when appropriate.</li>
+<li>Identify as required by the radio service. GMRS stations must transmit the assigned call sign in accordance with FCC identification rules; family members operating under the license use the licensee's call sign.</li>
+<li>Confirm the correct channel, repeater offset and access tone before calling through a repeater.</li>
+<li>Use the lowest power that reliably completes the communication, while staying within the rules and equipment limits.</li>
+<li>Do not assume a channel is private because you selected a CTCSS or DCS code. Anyone with a compatible receiver may hear the transmission.</li>
+<li>Keep a charged spare battery or a planned power source. Know the actual radio's battery condition and charging requirements.</li>
+<li>For a range test, record both locations, antenna configuration, terrain, weather, channel, tone and readability in both directions. One successful contact is not a coverage guarantee.</li>
+</ul><p><a href="/gmrs-simplex-range-test/">Use the free GMRS simplex range-test worksheet →</a> · <a href="/communications-planner/">Use the field communications planner →</a> · <a href="/antenna-swr-coax-guide/">Read the antenna, SWR & coax guide →</a></p></section>
+<section id="safety"><div class="eyebrow">READ BEFORE TRANSMITTING</div><h2>Service rules & <em>safety</em></h2><div class="note"><strong>GMRS is not amateur radio.</strong> A GMRS license does not authorize amateur-band transmissions, and an amateur-radio license does not authorize GMRS operation. Use equipment certified for the service and follow the applicable FCC rules.</div><ul>
+<li>In the United States, GMRS operation generally requires an FCC GMRS license. The license covers the licensee and eligible immediate family members as defined by FCC rules.</li>
+<li>GMRS and FRS share certain channel frequencies, but equipment, licensing and power rules differ. The same channel number does not mean every radio may use the same power or station configuration.</li>
+<li>GMRS 462 MHz interstitial channels (1–7) and 467 MHz interstitial channels (8–14) have different power and station restrictions. Channels 15–22 are the 462 MHz main channels; their paired 467 MHz frequencies are repeater inputs.</li>
+<li>Do not transmit on a frequency simply because it appears in a programmable radio. Verify the service, authorization, equipment certification and operating rules first.</li>
+<li>Never rely on GMRS, FRS, amateur radio, or any consumer radio as the sole means of contacting emergency services. Use 911 or the appropriate emergency service when needed.</li>
+<li>Do not climb, work near power lines, install antennas on roofs, or handle electrical grounding/lightning systems without appropriate training and qualified help. Follow manufacturer instructions and applicable codes.</li>
+</ul><p class="small">This page is an educational quick reference, not legal advice or a substitute for current FCC rules, equipment certification records, manufacturer manuals, or local repeater-owner instructions. Rules can change; verify before operating.</p></section>
+<section><div class="eyebrow">PRIMARY REFERENCES</div><h2>Verify the <em>details</em></h2><ul>
+<li><a href="https://www.ecfr.gov/current/title-47/section-95.1763" target="_blank" rel="noopener">47 CFR §95.1763 — GMRS channels</a></li>
+<li><a href="https://www.ecfr.gov/current/title-47/section-95.1767" target="_blank" rel="noopener">47 CFR §95.1767 — GMRS transmitting power limits</a></li>
+<li><a href="https://www.ecfr.gov/current/title-47/section-95.1773" target="_blank" rel="noopener">47 CFR §95.1773 — GMRS authorized bandwidths</a></li>
+<li><a href="https://www.ecfr.gov/current/title-47/section-95.333" target="_blank" rel="noopener">47 CFR §95.333 — GMRS station identification</a></li>
+<li><a href="https://www.arrl.org/files/file/Get%20Licensed/Quickstart%20Guide%20EBOOK.pdf" target="_blank" rel="noopener">ARRL Quickstart Guide — amateur radio operating terms and Q-signals</a></li>
+</ul><p>Last reviewed: December 22, 2026. This reference is maintained as a living page; check the primary rules before relying on regulatory details.</p></section>
+</main><footer><p>Field Lab Media · Practical communications, field technology and independent equipment education.</p><p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/resources/">Resource Center</a></p></footer>
+</body></html>
