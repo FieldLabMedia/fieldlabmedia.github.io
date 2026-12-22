@@ -203,21 +203,35 @@
   document.getElementById('lidarFind').addEventListener('click',async()=>{
     const raw=document.getElementById('lidarAddress').value.trim();
     if(!raw){status.textContent='Enter a town, ZIP code or U.S. street address first.';return;}
-    const btn=document.getElementById('lidarFind');btn.disabled=true;btn.textContent='Searching…';status.textContent='Finding your area with the U.S. Census Geocoder…';
+    const btn=document.getElementById('lidarFind');btn.disabled=true;btn.textContent='Searching…';status.textContent='Finding your area…';
     try{
-      const u=new URL('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress');
-      u.searchParams.set('address',raw);u.searchParams.set('benchmark','Public_AR_Current');
-      const j=await censusGeocodeJsonp(u);
-      const hit=j.result&&j.result.addressMatches&&j.result.addressMatches[0];
-      if(!hit)throw new Error('No U.S. match found. Try a town and state or ZIP code.');
-      const lat=Number(hit.coordinates.y),lon=Number(hit.coordinates.x);
-      if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('The address service returned invalid coordinates. Tap the map to choose an area.');
-      map.setView([lat,lon],12);startCoverageIfClose();pinText=lat.toFixed(6)+', '+lon.toFixed(6);
+      let lat,lon,matched=raw;
+      const zip=raw.match(/^\\d{5}$/);
+      if(zip){
+        status.textContent='Looking up ZIP code '+raw+'…';
+        const response=await fetch('https://api.zippopotam.us/us/'+raw,{headers:{Accept:'application/json'}});
+        if(!response.ok)throw new Error('ZIP code '+raw+' was not found. Check the five digits or search by town and state.');
+        const postal=await response.json();
+        const place=postal.places&&postal.places[0];
+        lat=Number(place&&place.latitude);lon=Number(place&&place.longitude);
+        if(!place||!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('The ZIP lookup returned no usable map location. Try the town and state.');
+        matched=place['place name']+', '+place['state abbreviation']+' '+raw;
+      }else{
+        status.textContent='Finding your town or address with the U.S. Census Geocoder…';
+        const u=new URL('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress');
+        u.searchParams.set('address',raw);u.searchParams.set('benchmark','Public_AR_Current');
+        const j=await censusGeocodeJsonp(u);
+        const hit=j.result&&j.result.addressMatches&&j.result.addressMatches[0];
+        if(!hit)throw new Error('No match found. Try a ZIP code or include the state, such as East Lyme, CT.');
+        lat=Number(hit.coordinates.y);lon=Number(hit.coordinates.x);matched=hit.matchedAddress||raw;
+      }
+      if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('The location service returned invalid coordinates. Tap the map to choose an area.');
+      map.setView([lat,lon],zip?11:12);startCoverageIfClose();pinText=lat.toFixed(6)+', '+lon.toFixed(6);
       if(pin)pin.setLatLng([lat,lon]);else pin=L.marker([lat,lon]).addTo(map);
-      pin.bindPopup('Research pin<br>'+esc(pinText)).openPopup();
+      pin.bindPopup('Research pin<br>'+esc(matched)+'<br>'+esc(pinText)).openPopup();
       document.getElementById('lidarLat').value=lat.toFixed(6);document.getElementById('lidarLon').value=lon.toFixed(6);
-      status.textContent='Map centered on '+(hit.matchedAddress||raw)+'. Wait for nearby coverage footprints, then select a colored project.';
-    }catch(e){status.textContent=e.message||'Address lookup failed. Try again or tap the map.';}
+      status.textContent='Map centered on '+matched+'. Wait for nearby LiDAR project footprints, then select a colored project.';
+    }catch(e){status.textContent=e.message||'Location lookup failed. Try again or tap the map.';}
     finally{btn.disabled=false;btn.textContent='Find this area';}
   });
   map.on('click',e=>{
