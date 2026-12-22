@@ -9,7 +9,7 @@
 
 This field setup features a homemade six-element Yagi antenna built for GMRS use around **462.7250 MHz**. The antenna has a magnetic base for quick mounting and is used by its builder as a go-to option for directional communications while mobile or working in the field.
 
-The builder reports a best SWR reading of **1.01 across the tuning range**. This is the builder's reported best reading, not a claim that the antenna maintains 1.01 across the entire GMRS band. The measurement instrument and exact sweep range have not yet been documented, so FLM is not presenting it as an independently verified result.
+The builder reports a best SWR reading of **1.01 across the tuning range**. This is the builder's reported best reading, not a claim that the antenna maintains 1.01 across the entire GMRS band. The builder used a small, compact SWR meter (described as a little brick-style meter; make and model not yet identified). The exact sweep range has not been documented, so FLM is not presenting the reading as an independently verified result.
 
 The specified 462.7250 MHz frequency is one of the GMRS 462 MHz main-channel center frequencies (the highest of those eight listed frequencies), rather than the midpoint of the entire GMRS allocation. See 47 CFR § 95.1763 for the channel table.
 
@@ -22,7 +22,7 @@ Unlike an omnidirectional antenna, a Yagi is directional. Its useful coverage is
 - **Driven element:** Builder reports a total measurement of 12 5/8 inches, including the 1/2-inch gap between the upper and lower sections at the feed point.
 - **Tuning target:** 462.7250 MHz
 - **Reported best SWR:** 1.01, achieved across the builder's tuning process; exact sweep range and instrument not yet recorded.
-- **Feed line:** RG-8 coaxial cable; exact length and connector details not yet recorded.
+- **Feed line:** 15 feet of RG-8 coaxial cable; connector details not yet recorded.
 - **Mount:** Magnetic base for quick attachment
 - **Use:** Directional communications on the go
 
@@ -47,9 +47,9 @@ Use only a secure, suitable mounting surface and confirm the antenna and feed li
 This feature is based on the builder's description and supplied video. FLM has not independently measured SWR, confirmed the antenna's frequency response or bandwidth, measured gain, or conducted a controlled range test. The reported 1.01 best SWR is therefore attributed to the builder.
 
 Before publishing a full technical build article, add if available:
-- The exact frequency span checked during tuning and the meter/analyzer make and model.
+- The exact frequency span checked during tuning and the make/model of the compact SWR meter, if identifiable.
 - Element dimensions, spacing, boom length, and material details, if the builder is comfortable sharing them.
-- RG-8 cable length and connector details.
+- Connector details for the 15-foot RG-8 cable.
 - Photos or footage showing the antenna elements and feed point clearly.
 - Any real-world test conditions and results, recorded without implying guaranteed range.
 
