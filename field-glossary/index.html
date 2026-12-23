@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio & Field Technology Glossary: Plain-English Definitions | FLM</title>
+<meta name="description" content="A plain-English glossary of GMRS, radio, antennas, RF, Meshtastic, MeshCore, batteries, solar power and field technology terms—with links to practical guides.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fieldlabmedia.github.io/field-glossary/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radio & Field Technology Glossary | Field Lab Media">
+<meta property="og:description" content="Look up radio, antenna, mesh-network and field-power terms in plain English.">
+<meta property="og:url" content="https://fieldlabmedia.github.io/field-glossary/">
+<meta property="og:site_name" content="Field Lab Media">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Radio & Field Technology Glossary | FLM">
+<meta name="twitter:description" content="Plain-English definitions for radio, antennas, mesh networks and field power.">
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b3bfca;--accent:#48dce9;--line:#34414e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}a{color:var(--accent);text-underline-offset:3px}
+header,main,footer{max-width:1000px;margin:auto;padding:22px 24px}header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:.06em}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:var(--text);font-size:13px}
+.hero{padding:44px 0 26px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:bold}h1{font-size:clamp(36px,6vw,58px);line-height:1.1;margin:10px 0}h2{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:28px 0 12px}h3{font-size:18px;margin:0 0 6px}p,li,dd{color:var(--muted)}.lead{font-size:19px;max-width:780px}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:12px;margin:22px 0}.tools input,.tools select{width:100%;padding:13px 14px;border:1px solid #667787;border-radius:8px;background:#f4f7f8;color:#17212b;font:inherit}.count{font-size:14px;color:var(--muted);margin:8px 0 18px}
+.group{margin:30px 0}.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.term{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}.term dt{font-weight:bold;font-size:18px;color:var(--text);margin-bottom:5px}.term dd{margin:0}.term a{font-size:14px}.note{background:var(--panel);border-left:3px solid var(--accent);padding:14px 18px;margin:20px 0}.empty{display:none;background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:8px}.small{font-size:13px}footer{border-top:1px solid var(--line);font-size:13px;margin-top:40px}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.tools,.terms{grid-template-columns:1fr}.hero{padding-top:32px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","name":"Field Lab Media Radio & Field Technology Glossary","description":"Plain-English definitions of radio communications, antennas, mesh networking and field power terms.","url":"https://fieldlabmedia.github.io/field-glossary/","publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"}}</script>
+</head>
+<body>
+<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Free Tools</a><a href="/communications/">Communications</a><a href="/communications-help/">Radio Q&amp;A</a><a href="/radio-field-reference/">Radio Reference</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">PLAIN-ENGLISH FIELD REFERENCE</div><h1>Radio &amp; Field Technology <em>Glossary</em></h1>
+<p class="lead">New to radios, antennas or mesh networks? Look up a term, get the meaning without unnecessary jargon, and follow the links to a practical guide when you want to go deeper.</p>
+<div class="note"><strong>How to use this:</strong> Search a word or abbreviation, or narrow the list by subject. Definitions are educational starting points; exact specifications and operating rules depend on the device, radio service and location.</div>
+<div class="tools"><input id="term-search" type="search" placeholder="Search a term (e.g. SWR, squelch, LoRa)" aria-label="Search glossary terms"><select id="term-category" aria-label="Filter glossary by category"><option value="all">All subjects</option><option value="radio">Radio basics</option><option value="antenna">Antennas &amp; RF</option><option value="mesh">Mesh &amp; digital</option><option value="power">Power &amp; field systems</option><option value="other">Other field technology</option></select></div>
+<p class="count" id="result-count" aria-live="polite">Showing all terms.</p>
+<p class="empty" id="no-results">No matching terms. Try a shorter search or choose “All subjects.”</p>
+<section class="group" aria-labelledby="radio-title"><h2 id="radio-title">Radio basics</h2><dl class="terms">
+<div class="term" data-category="radio"><dt>Amateur (ham) radio</dt><dd>A radio service that gives licensed operators access to a range of communications modes and technical activities. Operating privileges depend on the operator's license class and the band in use. <a href="/radio-services-compared/">Compare radio services →</a></dd></div>
+<div class="term" data-category="radio"><dt>Bandwidth</dt><dd>The width of a radio signal or channel, usually expressed in hertz. A wider signal occupies more spectrum; the permitted bandwidth depends on the service and operating rules.</dd></div>
+<div class="term" data-category="radio"><dt>CB (Citizens Band)</dt><dd>A personal radio service with its own channels, equipment requirements and operating limits. CB is not interchangeable with GMRS or FRS. <a href="/radio-services-compared/">Compare services →</a></dd></div>
+<div class="term" data-category="radio"><dt>CTCSS</dt><dd>Continuous Tone-Coded Squelch System. A sub-audible tone setting that helps a receiver open its speaker only for transmissions carrying a matching tone. It does not make a conversation private or encrypt it.</dd></div>
+<div class="term" data-category="radio"><dt>DCS / DPL</dt><dd>Digital Coded Squelch, sometimes called Digital Private Line. A digital code used for receiver squelch selection. Like CTCSS, it is not encryption and does not prevent others from hearing a transmission.</dd></div>
+<div class="term" data-category="radio"><dt>Duplex</dt><dd>A communication arrangement that uses different transmit and receive frequencies so a radio can communicate through a repeater. The exact frequency relationship is service- and system-specific.</dd></div>
+<div class="term" data-category="radio"><dt>FRS</dt><dd>Family Radio Service, a U.S. personal radio service designed for short-range two-way voice using compliant equipment. It has different licensing and equipment rules from GMRS. <a href="/radio-services-compared/">Compare services →</a></dd></div>
+<div class="term" data-category="radio"><dt>GMRS</dt><dd>General Mobile Radio Service, a U.S. land-mobile radio service commonly used for personal and family voice communications. A valid FCC license is generally required; equipment and operating rules apply. <a href="/gmrs-guide/">Read the GMRS guide →</a></dd></div>
+<div class="term" data-category="radio"><dt>Repeater</dt><dd>A radio station that receives a signal and retransmits it, often from a better elevated location. Access may be open or restricted; a listing does not guarantee permission or usable coverage. <a href="/gmrs-repeater-planning/">Plan a repeater connection →</a></dd></div>
+<div class="term" data-category="radio"><dt>Simplex</dt><dd>Direct radio communication where stations transmit and receive on the same frequency, without a repeater relaying the signal. <a href="/gmrs-simplex-range-test/">Log a simplex field test →</a></dd></div>
+<div class="term" data-category="radio"><dt>Squelch</dt><dd>A receiver control that mutes background noise until the received signal reaches a selected threshold. Setting it too high can hide weak signals; setting it too low can let noise through.</dd></div>
+<div class="term" data-category="radio"><dt>Tone (privacy tone)</dt><dd>Common informal name for a CTCSS tone or DCS code. It controls which signals open a receiver's speaker; it does not provide privacy, confidentiality or encryption.</dd></div>
+</dl></section>
+<section class="group" aria-labelledby="antenna-title"><h2 id="antenna-title">Antennas &amp; radio frequency (RF)</h2><dl class="terms">
+<div class="term" data-category="antenna"><dt>Antenna gain</dt><dd>A comparison of how an antenna concentrates energy in some directions relative to a reference antenna. Gain does not create extra transmitter power and often involves trade-offs in coverage pattern. <a href="/antenna-field-guide/">Explore antenna types →</a></dd></div>
+<div class="term" data-category="antenna"><dt>Coax / coaxial cable</dt><dd>A shielded cable commonly used to carry RF between a radio and antenna. Cable type, length, frequency, connectors and installation affect signal loss. <a href="/antenna-swr-coax-guide/">Use the coax guide and calculator →</a></dd></div>
+<div class="term" data-category="antenna"><dt>dB (decibel)</dt><dd>A logarithmic way to express a ratio. In radio work, decibels are used to describe gain, loss and differences in signal or power levels.</dd></div>
+<div class="term" data-category="antenna"><dt>dBm</dt><dd>A power level expressed in decibels relative to one milliwatt. Unlike a plain dB value, dBm represents an absolute power level.</dd></div>
+<div class="term" data-category="antenna"><dt>Feed line</dt><dd>The cable and connectors that carry RF energy between the radio and antenna. Every real feed line has some loss; the amount depends on its specifications, frequency, length and condition.</dd></div>
+<div class="term" data-category="antenna"><dt>Fresnel zone</dt><dd>An oval-shaped region around the direct radio path that should be kept reasonably clear for efficient signal propagation. A path can look visually unobstructed yet still have terrain or objects intruding into this region. <a href="/radio-site-finder/">Explore terrain profiles →</a></dd></div>
+<div class="term" data-category="antenna"><dt>Line of sight (LOS)</dt><dd>A direct path between two antennas with no major obstruction. Radio links can be affected by terrain, buildings, vegetation and the Fresnel zone even when endpoints appear visible.</dd></div>
+<div class="term" data-category="antenna"><dt>Polarization</dt><dd>The orientation of an antenna's electric field, commonly vertical or horizontal. Matching polarization at both ends of a link generally helps avoid unnecessary signal loss.</dd></div>
+<div class="term" data-category="antenna"><dt>Radiation pattern</dt><dd>A description of how an antenna transmits or receives energy in different directions. An antenna is not simply “stronger everywhere”; its pattern shows where it favors or reduces signals.</dd></div>
+<div class="term" data-category="antenna"><dt>SWR / VSWR</dt><dd>Standing Wave Ratio describes the match between a transmission line and its load, often an antenna. A high SWR can indicate a mismatch or installation problem; a low reading alone does not prove an antenna is efficient or correctly tuned. <a href="/antenna-swr-coax-guide/">Understand SWR and coax →</a></dd></div>
+<div class="term" data-category="antenna"><dt>Yagi</dt><dd>A directional antenna that uses a driven element and additional parasitic elements to favor a particular direction. It must be aimed and installed with attention to polarization and safe mounting. <a href="/antenna-field-guide/">See antenna types →</a></dd></div>
+</dl></section>
+<section class="group" aria-labelledby="mesh-title"><h2 id="mesh-title">Mesh networking &amp; digital radio</h2><dl class="terms">
+<div class="term" data-category="mesh"><dt>Airtime</dt><dd>The amount of time a radio transmission occupies a channel. Shared networks have limited airtime, so message size, data rate, retries and network activity can affect performance.</dd></div>
+<div class="term" data-category="mesh"><dt>Hop</dt><dd>One step from a device or node to another in a multi-node network. More hops can extend a route but may add delay and depend on every link working.</dd></div>
+<div class="term" data-category="mesh"><dt>LoRa</dt><dd>A low-power, long-range radio modulation technology used by compatible devices. LoRa describes the radio link technology; it does not by itself define a complete messaging network or guarantee a particular range.</dd></div>
+<div class="term" data-category="mesh"><dt>Mesh network</dt><dd>A network in which participating nodes can pass information through other nodes rather than relying on only one direct connection. Actual reach depends on node placement, configuration, terrain and network design.</dd></div>
+<div class="term" data-category="mesh"><dt>Meshtastic</dt><dd>Open-source software that uses compatible LoRa radios for off-grid text messaging and related features. It requires compatible devices and configuration; it is not a guaranteed emergency service. <a href="/meshtastic-guide/">Read the Meshtastic guide →</a></dd></div>
+<div class="term" data-category="mesh"><dt>MeshCore</dt><dd>Firmware and networking software for LoRa-based mesh communications, with a different network approach and roles from Meshtastic. The two ecosystems are not directly interoperable. <a href="/meshtastic-vs-meshcore/">Compare MeshCore and Meshtastic →</a></dd></div>
+<div class="term" data-category="mesh"><dt>MQTT</dt><dd>A lightweight messaging protocol often used to exchange data through a broker over an IP network. In mesh-radio projects, MQTT bridging may connect local radio traffic to internet-connected services; it is not required for every local mesh setup.</dd></div>
+<div class="term" data-category="mesh"><dt>Node</dt><dd>A device participating in a network. In a LoRa mesh, a node may act as a user device, relay or another configured role depending on the firmware and network.</dd></div>
+<div class="term" data-category="mesh"><dt>RSSI</dt><dd>Received Signal Strength Indicator, a measure reported by a receiver for signal power. It is useful for comparing a link over time, but does not describe signal quality by itself.</dd></div>
+<div class="term" data-category="mesh"><dt>SNR</dt><dd>Signal-to-Noise Ratio, a comparison between the desired signal and background noise. A link with a weaker signal may still decode reliably when the noise level is low enough for the radio technology.</dd></div>
+</dl></section>
+<section class="group" aria-labelledby="power-title"><h2 id="power-title">Power &amp; field systems</h2><dl class="terms">
+<div class="term" data-category="power"><dt>Amp-hour (Ah)</dt><dd>A measure of electric charge capacity. It does not tell the whole energy story unless the battery voltage is also known. <a href="/portable-power/">Read the portable power guide →</a></dd></div>
+<div class="term" data-category="power"><dt>Inverter</dt><dd>A device that converts direct current (DC) from a battery into alternating current (AC). Inverters consume power themselves and have limits on continuous and surge output.</dd></div>
+<div class="term" data-category="power"><dt>State of charge (SoC)</dt><dd>An estimate of how full a battery is, usually shown as a percentage. The accuracy and usable reserve depend on the battery chemistry and its monitoring system.</dd></div>
+<div class="term" data-category="power"><dt>Watt-hour (Wh)</dt><dd>A unit of energy. Battery watt-hours are often more useful than amp-hours for comparing devices at different voltages. <a href="/portable-power/#power-calculator">Estimate battery needs →</a></dd></div>
+<div class="term" data-category="power"><dt>Solar charge controller</dt><dd>Electronics that regulate power from a solar panel into a battery. Controller type, battery chemistry, panel voltage and system design must be compatible.</dd></div>
+</dl></section>
+<section class="group" aria-labelledby="other-title"><h2 id="other-title">Other field technology</h2><dl class="terms">
+<div class="term" data-category="other"><dt>GNSS</dt><dd>Global Navigation Satellite System, the general term for satellite-based positioning systems such as GPS. A receiver's accuracy depends on the device, sky visibility, signal conditions and environment.</dd></div>
+<div class="term" data-category="other"><dt>IP rating</dt><dd>An enclosure classification describing protection against solid objects and water under specified test conditions. Check the exact rating and manufacturer instructions; it is not a blanket guarantee against every environment.</dd></div>
+<div class="term" data-category="other"><dt>Thermal imaging</dt><dd>A technology that displays differences in infrared energy as an image. It can reveal heat patterns, but it does not see through walls and does not automatically identify what caused a temperature difference. <a href="/thermal-imaging/">Read the thermal imaging guide →</a></dd></div>
+</dl></section>
+<section><h2>Keep learning</h2><p>Use the <a href="/radio-field-reference/">Radio Field Reference</a> for practical radio tables and operating reminders, the <a href="/communications-help/">Communications Help Center</a> for common questions, and the <a href="/resources/">Resource Center</a> for free planners and calculators.</p><p class="small">Definitions are simplified for learning and may omit technical edge cases. Check current FCC rules, manufacturer documentation and official project documentation before making operating or purchasing decisions. Last reviewed: December 23, 2026.</p></section>
+</main>
+<footer><p><strong>FIELD LAB MEDIA</strong> · Clear answers for real-world field problems.</p><p><a href="/">Home</a> · <a href="/review-standards/">Review standards</a> · <a href="/data-sources/">Data &amp; accuracy</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></footer>
+<script>
+(() => {
+ const search=document.getElementById('term-search');
+ const category=document.getElementById('term-category');
+ const terms=[...document.querySelectorAll('.term')];
+ const groups=[...document.querySelectorAll('.group')];
+ const count=document.getElementById('result-count');
+ const empty=document.getElementById('no-results');
+ function filter(){
+  const q=search.value.trim().toLowerCase();
+  const c=category.value;
+  let shown=0;
+  for(const term of terms){
+   const matchText=term.textContent.toLowerCase().includes(q);
+   const matchCategory=c==='all'||term.dataset.category===c;
+   const visible=matchText&&matchCategory;
+   term.hidden=!visible;
+   if(visible)shown++;
+  }
+  for(const group of groups){
+   group.hidden=!group.querySelector('.term:not([hidden])');
+  }
+  count.textContent='Showing '+shown+' of '+terms.length+' terms.';
+  empty.style.display=shown?'none':'block';
+ }
+ search.addEventListener('input',filter);
+ category.addEventListener('change',filter);
+})();
+</script>
+</body></html>
