@@ -4,7 +4,7 @@ const CACHE_NAME = "flm-field-app-v7";
 const APP_SHELL = [
   "/",
   "/data-sources/",
-  "/offline-field-maps/",
+  "/offline-field-maps/",\n  "/offline-field-library/",\n  "/offline-field-library/flm-offline-library.html",
   "/radio-site-finder/",
   "/radio-planning/",
   "/repeater-distance/",
