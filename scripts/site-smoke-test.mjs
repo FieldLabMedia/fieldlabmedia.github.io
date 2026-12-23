@@ -31,8 +31,8 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const rel = path.relative(root, file).split(path.sep).join("/");
   // Catch accidental literal escaped-newline text in rendered markup without flagging JS/CSS source.
-  const visibleMarkup = html.replace(/<script\\b[\\s\\S]*?<\\/script>/gi, "").replace(/<style\\b[\\s\\S]*?<\\/style>/gi, "");
-  if (/\\\\n/.test(visibleMarkup)) fail(`${rel}: literal escaped newline found in HTML markup`);
+  const visibleMarkup = html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "");
+  if (/\\n/.test(visibleMarkup)) fail(`${rel}: literal escaped newline found in HTML markup`);
   // Google Search Console ownership verification is a bare token file, not a page.
   if (!/<html\b/i.test(html)) continue;
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
@@ -84,7 +84,7 @@ const sitemapPath = path.join(root, "sitemap.xml");
 if (!fs.existsSync(sitemapPath)) fail("missing sitemap.xml");
 else {
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
-  if (/\\\\n/.test(sitemap)) fail("sitemap.xml: literal escaped newline found");
+  if (/\\n/.test(sitemap)) fail("sitemap.xml: literal escaped newline found");
   const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m => m[1].trim());
   const seenSitemapUrls = new Set();
   const sitemapPaths = new Set();
