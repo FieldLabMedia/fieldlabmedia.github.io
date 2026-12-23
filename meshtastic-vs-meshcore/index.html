@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meshtastic vs MeshCore: Differences, Routing &amp; Which to Choose | FLM</title>
+<meta name="description" content="Compare Meshtastic and MeshCore routing, node roles, repeaters, apps, compatibility and privacy. Choose a LoRa mesh based on your local network and use case.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fieldlabmedia.github.io/meshtastic-vs-meshcore/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meshtastic vs MeshCore: Differences and Which to Choose">
+<meta property="og:description" content="A practical, source-linked comparison of routing, node roles, repeaters, apps, compatibility and network planning.">
+<meta property="og:url" content="https://fieldlabmedia.github.io/meshtastic-vs-meshcore/">
+<meta property="og:site_name" content="Field Lab Media">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Meshtastic vs MeshCore | Field Lab Media">
+<meta name="twitter:description" content="Compare LoRa mesh routing, roles, repeaters, apps and compatibility before choosing firmware.">
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#aab6c2;--accent:#48dce9;--line:#34414e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}a{color:var(--accent)}header,main,footer{max-width:1050px;margin:auto;padding:22px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:1px;text-decoration:none}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:var(--text);font-size:13px;text-decoration:none}.hero{padding:55px 24px 35px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:bold}h1{font-size:clamp(36px,6vw,58px);line-height:1.1;margin:12px 0}h2{font-size:clamp(25px,4vw,34px);line-height:1.2;margin-top:0}h3{font-size:20px}.lead{font-size:19px;color:var(--muted);max-width:850px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}section{padding:32px 24px;border-top:1px solid var(--line)}p,li{color:var(--muted)}strong{color:var(--text)}.table-wrap{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}th{background:var(--panel);color:var(--text)}td{color:var(--muted)}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--panel)}.sources li{margin:8px 0}footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Meshtastic vs MeshCore: Differences, Routing and Which to Choose","description":"A practical comparison of Meshtastic and MeshCore routing, roles, repeaters, apps, compatibility and network planning.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.github.io/meshtastic-vs-meshcore/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.github.io/"},"datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en-US"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fieldlabmedia.github.io/"},{"@type":"ListItem","position":2,"name":"Communications","item":"https://fieldlabmedia.github.io/communications/"},{"@type":"ListItem","position":3,"name":"Meshtastic vs MeshCore","item":"https://fieldlabmedia.github.io/meshtastic-vs-meshcore/"}]}
+</script>
+</head>
+<body>
+<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/communications/">Communications</a><a href="/gmrs-guide/">GMRS</a><a href="/meshtastic-guide/">Meshtastic</a><a href="/gear/">Gear</a><a href="/resources/">Free Tools</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">LORA MESH NETWORKS · PRACTICAL COMPARISON</div>
+<h1>Meshtastic vs. MeshCore: <em>which fits your network?</em></h1>
+<p class="lead">Both projects use compatible classes of low-power LoRa radios to move short messages across a local mesh. They make different choices about who relays traffic, how paths are used and how a network is organized. The best choice is usually the one supported by the people and repeaters you can actually reach.</p>
+<p><small>Last reviewed: December 23, 2026. This is a documentation-based comparison, not a claim that Field Lab Media has conducted a controlled side-by-side field test.</small></p>
+</div>
+<section><h2>Quick comparison</h2>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Meshtastic</th><th>MeshCore</th></tr></thead><tbody>
+<tr><td>Basic model</td><td>One firmware project with configurable device roles.</td><td>Separate firmware variants for roles such as Companion, Repeater and Room Server.</td></tr>
+<tr><td>Who relays?</td><td>Managed rebroadcasting is used for channel broadcasts; behavior depends on role and configuration. Direct messages use next-hop routing after a successful exchange in current protocol versions.</td><td>Companion devices do not relay by default. Dedicated Repeater firmware is designed to forward traffic.</td></tr>
+<tr><td>Network planning</td><td>Can use participating client and router-style nodes; follow current role guidance and avoid assigning specialized roles without a reason.</td><td>Plan around dedicated repeaters and their placement, plus the local companion and room-server network.</td></tr>
+<tr><td>Messages</td><td>Supports channel broadcasts and direct messages, with acknowledgements and routing behavior documented by the project.</td><td>Supports group/channel traffic and direct messages; the project describes a hybrid approach that can learn paths for direct traffic.</td></tr>
+<tr><td>Stored messages</td><td>Do not assume an ordinary mesh node stores messages for offline users.</td><td>Room Servers can store posts so users can retrieve them later, depending on configuration and software.</td></tr>
+<tr><td>Internet connection</td><td>A local radio mesh does not require internet; an optional MQTT module can bridge selected traffic to internet-connected infrastructure.</td><td>Local radio messaging does not require internet; management and client options depend on the firmware and app being used.</td></tr>
+<tr><td>Interoperability</td><td colspan="2">Meshtastic and MeshCore are separate protocols. A device running one does not directly exchange mesh messages with a device running the other.</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Important:</strong> Features, roles and app behavior change with firmware releases. Check the current official documentation and release notes before buying hardware, flashing firmware or changing a live node.</p>
+</section>
+<section><h2>How their routing approaches differ</h2>
+<h3>Meshtastic: managed flooding and next-hop routing</h3>
+<p>Meshtastic uses managed flooding for broadcasts: eligible nodes listen for a short period and may rebroadcast a packet according to its hop limit, role and network conditions. This lets multiple nodes participate without every receiver blindly repeating every packet.</p>
+<p>Since Meshtastic 2.6, direct messages can learn a next hop after a successful exchange. The first attempt may use the broadcast-style mechanism to find a route; later direct traffic can be forwarded by the selected next-hop node rather than every node trying to relay it. Exact behavior depends on firmware and configuration.</p>
+<h3>MeshCore: companions and dedicated repeaters</h3>
+<p>MeshCore separates personal companion devices from infrastructure firmware. A Companion connects a user to the mesh but does not repeat messages by default. A Repeater is the dedicated forwarding node. A Room Server can hold posts for users to retrieve later; it is a different role from a normal companion or repeater.</p>
+<p>MeshCore describes a hybrid routing design. Direct messages can initially be flooded to discover a path, then use learned repeater paths for subsequent messages. Group traffic still needs to reach multiple recipients, so it uses a different forwarding approach.</p>
+<p>Neither design guarantees a particular range, delivery time or network capacity. Terrain, antenna installation, local node density, radio settings, airtime use, interference, power and firmware all affect results.</p>
+</section>
+<section><h2>Which one should you choose?</h2>
+<div class="panel"><h3>Start with the local network</h3><p>If people you need to contact already use one project, that is usually the strongest practical reason to choose it. A technically attractive protocol is not useful if there are no reachable nodes or compatible contacts where you operate.</p></div>
+<ul>
+<li><strong>Consider Meshtastic</strong> when the local group uses it, you want its broad device and client ecosystem, or you want a flexible network where eligible client nodes can help relay broadcasts. Follow the project's current recommendations for ordinary node roles.</li>
+<li><strong>Consider MeshCore</strong> when the local community has deployed MeshCore repeaters, you want a network organized around dedicated forwarding infrastructure, or room-server message storage is useful to your group.</li>
+<li><strong>Do not choose based only on advertised range.</strong> A higher hop count or a repeater role does not guarantee a successful link. Check actual local coverage and test the route with the hardware and antennas you plan to use.</li>
+</ul>
+</section>
+<section><h2>Can the same radio run both?</h2>
+<p>Some hardware models are supported by both projects, but support is model- and firmware-specific. Check each project's current device list and exact hardware revision before flashing. A device normally runs one firmware at a time; switching projects requires reflashing and can erase settings or stored data. Back up anything important first and follow the relevant project's instructions.</p>
+<p>Using the same frequency band does not make the protocols interoperable. Agree on one network with the people you need to reach, and configure the correct region and radio settings for your country.</p>
+</section>
+<section><h2>Privacy, security and emergency limitations</h2>
+<ul>
+<li>Read the current encryption documentation for the exact firmware and channel configuration. Do not assume a default or widely shared channel is private.</li>
+<li>Encryption does not make radio transmissions invisible. Radio activity, timing and some packet metadata may still be observable.</li>
+<li>Be deliberate about location sharing, node names and public map integrations. Do not publish private keys, passwords or administrator credentials.</li>
+<li>Neither project should be treated as guaranteed emergency communications. Test the actual network, carry an appropriate backup and use official emergency channels and services when needed.</li>
+</ul>
+</section>
+<section><h2>Plan a node deployment before buying</h2>
+<p>Record the local network in use, compatible hardware, regional frequency configuration, node role, antenna, mounting location, power source, site permission and maintenance plan. Then test messages in both directions under realistic conditions.</p>
+<p><a href="/meshtastic-node-planner/">Use the free Meshtastic Node Planner and Field Log →</a></p>
+<p><a href="/meshtastic-guide/">Read the FLM Meshtastic setup, range and security guide →</a></p>
+<p><a href="/gear/">Review field communications and mesh equipment resources →</a></p>
+</section>
+<section class="sources"><h2>Primary documentation and references</h2>
+<ul>
+<li><a href="https://meshtastic.org/docs/overview/mesh-algo/" target="_blank" rel="noopener noreferrer">Meshtastic: Mesh Broadcast Algorithm</a></li>
+<li><a href="https://meshtastic.org/docs/configuration/tips/" target="_blank" rel="noopener noreferrer">Meshtastic: Configuration Tips and Recommended Roles</a></li>
+<li><a href="https://meshtastic.org/docs/overview/encryption/" target="_blank" rel="noopener noreferrer">Meshtastic: Encryption</a></li>
+<li><a href="https://meshtastic.org/docs/overview/radio-settings/" target="_blank" rel="noopener noreferrer">Meshtastic: Radio Settings and Presets</a></li>
+<li><a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener noreferrer">MeshCore: Official source repository and project overview</a></li>
+<li><a href="https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md" target="_blank" rel="noopener noreferrer">MeshCore: Official FAQ</a></li>
+<li><a href="https://github.com/meshcore-dev/MeshCore/releases" target="_blank" rel="noopener noreferrer">MeshCore: Firmware release notes</a></li>
+<li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15" target="_blank" rel="noopener noreferrer">47 CFR Part 15: applicable unlicensed radio rules in the United States</a></li>
+</ul>
+<p>Field Lab Media distinguishes project documentation from independent testing. Verify current device support, regional radio settings and firmware behavior with the project maintainers before deployment.</p>
+</section>
+</main>
+<footer><p><strong>FIELD LAB MEDIA</strong> · Practical radio and field technology education.</p><p><a href="/">Home</a> · <a href="/communications/">Communications</a> · <a href="/review-standards/">Review standards</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p><p>© 2026 Field Lab Media.</p></footer>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314594b491c340a0819749106c25d17b"}'></script>
+</body></html>
