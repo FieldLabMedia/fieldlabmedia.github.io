@@ -28,10 +28,12 @@
 <div class="field wide"><label for="address">U.S. street address or latitude, longitude</label><input id="address" autocomplete="street-address" placeholder="Street, town, state ZIP — or 41.355, -72.231"></div>
 <div class="field"><label for="station">Station type</label><select id="station"><option value="handheld">Handheld</option><option value="mobile">Mobile</option><option value="base">Base station</option><option value="repeater">Repeater</option><option value="custom">Custom setup</option></select></div>
 <div class="field"><label for="power">Transmit power (watts)</label><input id="power" type="number" min="0.1" max="1000" step="0.1" value="5"></div>
-<div class="field"><label for="height">Antenna height above ground (ft)</label><input id="height" type="number" min="1" max="1000" step="1" value="5"></div>
+<div class="field"><label for="height">Transmit antenna height above ground (ft)</label><input id="height" type="number" min="1" max="1000" step="1" value="5"></div>
+<div class="field"><label for="rxHeight">Receiving antenna height above ground (ft)</label><input id="rxHeight" type="number" min="1" max="1000" step="1" value="5"></div>
 <div class="field"><label for="frequency">Frequency (MHz)</label><select id="frequency"><option value="462.5625" selected>GMRS 462 MHz</option><option value="467.5625">GMRS 467 MHz</option><option value="146.52">2m amateur 146.52 MHz</option><option value="446">70cm amateur 446 MHz</option><option value="915">902–928 MHz ISM</option><option value="custom">Custom frequency</option></select></div>
 <div class="field hidden" id="customFrequencyWrap"><label for="customFrequency">Custom frequency (MHz)</label><input id="customFrequency" type="number" min="1" max="100000" step="0.001" value="462.5625"></div>
-<div class="field"><label for="gain">Antenna gain (dBi)</label><input id="gain" type="number" min="-10" max="30" step="0.5" value="0"></div>
+<div class="field"><label for="gain">Transmit antenna gain (dBi)</label><input id="gain" type="number" min="-10" max="30" step="0.5" value="0"></div>
+<div class="field"><label for="rxGain">Receiving antenna gain (dBi)</label><input id="rxGain" type="number" min="-10" max="30" step="0.5" value="0"></div>
 <div class="field"><label for="loss">Feedline / connector loss (dB)</label><input id="loss" type="number" min="0" max="30" step="0.5" value="0"></div>
 <div class="field"><label for="environmentLoss">Assumed clutter / environment loss (dB)</label><input id="environmentLoss" type="number" min="0" max="40" step="1" value="15"></div>
 <div class="field"><label for="radius">Maximum planning radius</label><select id="radius"><option value="2">2 miles</option><option value="3">3 miles</option><option value="5" selected>5 miles</option><option value="8">8 miles</option><option value="10">10 miles</option></select></div>
@@ -58,11 +60,11 @@
 <div class="metric"><b id="strongMetric">—</b><span>Strong zone reach</span></div>
 <div class="metric"><b id="terrainMetric">—</b><span>Elevation at station</span></div>
 <div class="metric"><b id="samplesMetric">—</b><span>Terrain samples used</span></div>
-<div class="note warning"><strong>Planning estimate, not a coverage promise.</strong><br>Terrain is sampled at 0.5-mile intervals along 16 radial paths. The model uses free-space path loss, Earth-curvature adjustment and a simplified knife-edge diffraction estimate. The default 15 dB environment margin is an editable assumption, not a measured local loss. It does not implement Longley–Rice/ITM, actual clutter/foliage/building databases, multipath, interference, receiver-specific performance or two-way link balancing. Real results can differ substantially.</div>
+<div class="note warning"><strong>Planning estimate, not a coverage promise.</strong><br>Terrain is sampled at 0.5-mile intervals along 16 radial paths. The model uses free-space path loss, Earth-curvature adjustment and a simplified knife-edge diffraction estimate. The default 15 dB environment margin is an editable assumption, not a measured local loss. It does not implement Longley–Rice/ITM, actual clutter/foliage/building databases, multipath, interference, receiver-specific receiver sensitivity or a complete two-way link budget. Real results can differ substantially.</div>
 <div class="actions no-print"><button class="btn secondary" id="csvBtn" disabled>Export CSV</button><button class="btn secondary" id="printBtn">Print / Save PDF</button></div>
 </aside>
 </div>
-<section class="panel"><h2>How to read the map</h2><p>The colored cells are modeled estimates for a receiver at the same general ground level and with the same assumed antenna height entered for the site. Strong, usable and fringe zones are based on estimated received power thresholds, not measured signal reports. The model is intended for comparing terrain and antenna-height scenarios—not selecting emergency communications routes or guaranteeing repeater access.</p><p class="small">For GMRS, verify your equipment, channel, power and antenna setup against current FCC rules. A coverage estimate does not authorize use of a repeater; obtain the owner's permission where required.</p></section>
+<section class="panel"><h2>How to read the map</h2><p>The colored cells are modeled estimates for a remote receiver at its local ground elevation, using the receiving antenna height and gain you enter. Strong, usable and fringe zones are based on estimated received power thresholds, not measured signal reports. The model is intended for comparing terrain and antenna-height scenarios—not selecting emergency communications routes or guaranteeing repeater access.</p><p class="small">For GMRS, verify your equipment, channel, power and antenna setup against current FCC rules. A coverage estimate does not authorize use of a repeater; obtain the owner's permission where required.</p></section>
 <section class="panel"><h2>Method and data</h2><p>FLM independently calculates free-space path loss and a simplified single-dominant-obstruction diffraction loss from terrain elevations retrieved from the U.S. Geological Survey 3D Elevation Program (3DEP). Earth curvature is approximated using a 4/3 effective-Earth-radius assumption. The output is a coarse screening surface; it is not a validated propagation study or a substitute for field measurements.</p><p class="small">Base map © OpenStreetMap contributors. Elevation data/service: USGS 3DEP. Address lookup: U.S. Census Geocoder. Third-party services have their own availability, terms and privacy policies.</p></section>
 </main>
 <footer>Field Lab Media · Free communications field tools · <a href="/review-standards/">Review and accuracy standards</a> · <a href="/privacy/">Privacy</a></footer>
@@ -107,7 +109,7 @@ async function locate(){
  }catch(e){status(e.message||"Unable to locate that address.");}finally{$("locateBtn").disabled=false}
 }
 function knifeEdgeLoss(v){if(v<=-0.78)return 0;return 6.9+20*Math.log10(Math.sqrt((v-0.1)**2+1)+v-0.1)}
-function evaluatePath(profile,distanceMi,frequencyMHz,txHeightM,txEirpDbm,rxHeightM,environmentLossDb){
+function evaluatePath(profile,distanceMi,frequencyMHz,txHeightM,txEirpDbm,rxHeightM,environmentLossDb,rxGainDb){
  const endpoint=profile[profile.length-1],dKm=distanceMi*1.609344,lambda=299.792458/frequencyMHz;
  const fspl=32.44+20*Math.log10(frequencyMHz)+20*Math.log10(Math.max(.001,dKm));
  const totalM=distanceMi*1609.344,txGround=profile[0].elev,rxGround=endpoint.elev;
@@ -127,7 +129,7 @@ function evaluatePath(profile,distanceMi,frequencyMHz,txHeightM,txEirpDbm,rxHeig
   if(v>maxV)maxV=v;
  }
  const diffraction=knifeEdgeLoss(maxV);
- const rx=txEirpDbm-fspl-diffraction-environmentLossDb;
+ const rx=txEirpDbm-fspl-diffraction-environmentLossDb+rxGainDb;
  return {rx,fspl,diffraction,clearance:clearanceMin};
 }
 function colorFor(dbm){return dbm>=-90?"#269b50":dbm>=-110?"#e2cf3c":dbm>=-120?"#e88b35":"#7b8794"}
@@ -135,12 +137,12 @@ function zoneFor(dbm){return dbm>=-90?"Strong":dbm>=-110?"Usable":dbm>=-120?"Fri
 function dBmWatts(w){return 10*Math.log10(w*1000)}
 async function run(){
  if(!origin){status("Set a station location first.");return}
- const power=Number($("power").value),height=Number($("height").value),gain=Number($("gain").value),loss=Number($("loss").value),environmentLoss=Number($("environmentLoss").value),radius=Number($("radius").value);
+ const power=Number($("power").value),height=Number($("height").value),rxHeight=Number($("rxHeight").value),gain=Number($("gain").value),rxGain=Number($("rxGain").value),loss=Number($("loss").value),environmentLoss=Number($("environmentLoss").value),radius=Number($("radius").value);
  const f=$("frequency").value==="custom"?Number($("customFrequency").value):Number($("frequency").value);
- if(!(power>0&&power<=1000&&height>0&&height<=1000&&f>0&&f<=100000&&Number.isFinite(gain)&&loss>=0&&loss<=30&&environmentLoss>=0&&environmentLoss<=40)){status("Check the power, antenna height, frequency, gain and loss values.");return}
+ if(!(power>0&&power<=1000&&height>0&&height<=1000&&rxHeight>0&&rxHeight<=1000&&f>0&&f<=100000&&Number.isFinite(gain)&&Number.isFinite(rxGain)&&loss>=0&&loss<=30&&environmentLoss>=0&&environmentLoss<=40)){status("Check the power, antenna height, frequency, gain and loss values.");return}
  const version=++runVersion;coverageLayer.clearLayers();$("runBtn").disabled=true;$("csvBtn").disabled=true;lastResult=null;
  const spokes=16,step=.5,steps=Math.round(radius/step),total=spokes*steps;let completed=0;progress(0,total);status("Preparing terrain samples. This can take a few minutes depending on USGS response time.");
- const txHeightM=height*.3048,txEirp=dBmWatts(power)+gain-loss;
+ const txHeightM=height*.3048,rxHeightM=rxHeight*.3048,txEirp=dBmWatts(power)+gain-loss;
  const rays=[];
  try{
   for(let s=0;s<spokes;s++){
@@ -163,7 +165,7 @@ async function run(){
    const a=rays[s],b=rays[(s+1)%spokes];
    for(let k=1;k<=steps;k++){
     const mi=k*step,pa=a.points.slice(0,k+1),pb=b.points.slice(0,k+1);
-    const va=evaluatePath(pa,mi,f,txHeightM,txEirp,txHeightM,environmentLoss),vb=evaluatePath(pb,mi,f,txHeightM,txEirp,txHeightM,environmentLoss);
+    const va=evaluatePath(pa,mi,f,txHeightM,txEirp,rxHeightM,environmentLoss,rxGain),vb=evaluatePath(pb,mi,f,txHeightM,txEirp,rxHeightM,environmentLoss,rxGain);
     const avg=(va.rx+vb.rx)/2,coords=[
      [a.points[k-1].lat,a.points[k-1].lon],[a.points[k].lat,a.points[k].lon],
      [b.points[k].lat,b.points[k].lon],[b.points[k-1].lat,b.points[k-1].lon]
@@ -179,7 +181,7 @@ async function run(){
   $("terrainMetric").textContent=Math.round(rays[0].points[0].elev*3.28084).toLocaleString()+" ft";
   $("samplesMetric").textContent=total.toLocaleString();
   $("siteMetric").textContent=origin.lat.toFixed(4)+", "+origin.lon.toFixed(4);
-  lastResult={rows:all,config:{lat:origin.lat,lon:origin.lon,power_watts:power,antenna_height_ft:height,frequency_mhz:f,antenna_gain_dbi:gain,feedline_loss_db:loss,assumed_environment_loss_db:environmentLoss,radius_miles:radius,model:"FLM simplified free-space + knife-edge terrain screening",sample_spacing_miles:step,radial_paths:spokes}};
+  lastResult={rows:all,config:{lat:origin.lat,lon:origin.lon,power_watts:power,transmit_antenna_height_ft:height,receive_antenna_height_ft:rxHeight,frequency_mhz:f,transmit_antenna_gain_dbi:gain,receive_antenna_gain_dbi:rxGain,feedline_loss_db:loss,assumed_environment_loss_db:environmentLoss,radius_miles:radius,model:"FLM simplified free-space + knife-edge terrain screening",sample_spacing_miles:step,radial_paths:spokes}};
   $("csvBtn").disabled=false;status("Coverage screening complete. "+total+" USGS terrain points sampled across "+spokes+" radial paths. Review the limitations before relying on the estimate.");
  }catch(e){if(version===runVersion)status("Coverage calculation stopped: "+(e.message||"Unknown elevation service error")+". You can retry; sampled elevations are cached in this page.");}
  finally{if(version===runVersion)$("runBtn").disabled=false}
