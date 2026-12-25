@@ -78,7 +78,7 @@ let origin=null,marker=null,coverageLayer=L.layerGroup().addTo(map),lastResult=n
 function status(s){$("status").textContent=s}
 function progress(done,total){$("progressBar").style.width=(total?done/total*100:0)+"%";$("progressText").textContent=done+" / "+total+" terrain points sampled."}
 function setOrigin(lat,lon,label){
- runVersion++;origin={lat,lon,label:label||"Map-selected site"};lastResult=null;coverageLayer.clearLayers();if(marker)map.removeLayer(marker);
+ runVersion++;$("runBtn").disabled=false;origin={lat,lon,label:label||"Map-selected site"};lastResult=null;coverageLayer.clearLayers();if(marker)map.removeLayer(marker);
  marker=L.marker([lat,lon],{draggable:true}).addTo(map).bindPopup("<b>FLM radio site</b><br>"+lat.toFixed(5)+", "+lon.toFixed(5)).openPopup();
  marker.on("dragend",e=>{const p=e.target.getLatLng();setOrigin(p.lat,p.lng,"Manually adjusted site")});
  $("runBtn").disabled=false;$("csvBtn").disabled=true;$("mapLocation").textContent=lat.toFixed(4)+", "+lon.toFixed(4);$("siteMetric").textContent=lat.toFixed(4)+", "+lon.toFixed(4);$("status").textContent="Site set. Configure the station and calculate coverage.";map.setView([lat,lon],12);
@@ -147,9 +147,11 @@ async function run(){
    const bearing=s*360/spokes,points=[];
    for(let k=0;k<=steps;k++){const mi=k*step,p=pointAt(origin.lat,origin.lon,bearing,mi);points.push({mi,lat:p.lat,lon:p.lon,elev:null})}
    points[0].elev=await elevation(origin.lat,origin.lon);
-   for(let k=1;k<=steps;k++){
+   for(let k=1;k<=steps;k+=4){
     if(version!==runVersion)return;
-    const p=points[k];p.elev=await elevation(p.lat,p.lon);completed++;progress(completed,total);
+    const batch=points.slice(k,Math.min(k+4,steps+1));
+    await Promise.all(batch.map(async p=>{p.elev=await elevation(p.lat,p.lon)}));
+    completed+=batch.length;progress(completed,total);
     status("Sampling terrain along radial "+(s+1)+" of "+spokes+" · "+completed+" of "+total+" points. Keep this page open.");
    }
    rays.push({bearing,points});
