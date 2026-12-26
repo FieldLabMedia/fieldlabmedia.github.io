@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>GMRS Guide: Licensing, Channels & Repeaters | FLM</title>
+<title>GMRS Radio Guide: License, Channels, Range &amp; Repeaters | FLM</title>
 <style>
 :root{--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#aab6c2;--cyan:#48dce9;--line:#34414e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}
@@ -34,11 +34,11 @@ footer{border-top:1px solid var(--line);font-size:13px}
 .channel-table td::before{content:attr(data-label);font-weight:bold;color:var(--text)}
 }
 </style>
-<meta name="description" content="Learn GMRS licensing, channels, realistic radio range, repeaters, antennas, SWR and safe equipment setup with practical planning resources.">
+<meta name="description" content="GMRS radio guide for beginners: understand FCC licensing, channels, legal power, repeaters, realistic range, antennas and safe setup. Includes free planning tools.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.github.io/gmrs-guide/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GMRS Radio Guide: Handhelds, Mobile Radios, Antennas & Repeaters | FLM">
+<meta property="og:title" content="GMRS Radio Guide: License, Channels, Range & Repeaters | FLM">
 <meta property="og:description" content="Learn GMRS licensing, realistic radio range, channels, repeaters, antennas and safe equipment setup with practical planning resources.">
 <meta property="og:url" content="https://fieldlabmedia.github.io/gmrs-guide/">
 <meta property="og:site_name" content="Field Lab Media">
@@ -54,9 +54,12 @@ footer{border-top:1px solid var(--line);font-size:13px}
 <header><strong>FIELD LAB MEDIA</strong><nav aria-label="Main navigation"><a href="/">Home</a><a href="/field-topics/">Field Topics</a><a href="/gmrs-guide/">GMRS</a><a href="/meshtastic-guide/">Meshtastic</a><a href="/gear/">Gear</a><a href="/checklist/">Checklist</a></nav></header>
 <main>
 <div class="hero"><div class="eyebrow">RADIO COMMUNICATIONS GUIDE</div>
-<h1>Build a practical <em>GMRS system.</em></h1>
+<h1>GMRS radio guide: build a practical <em>system.</em></h1>
 <p>Understand handheld radios, mobile units, home-base setups, antennas and repeaters before choosing equipment.</p>
 <a class="button" href="/gear/">Explore GMRS Equipment</a>
+<a class="button" href="/gmrs-repeater-map/">Find a GMRS Repeater</a>
+<a class="button" href="/gmrs-simplex-range-test/">Test Simplex Range</a>
+<a class="button" href="/radio-coverage-mapper/">Explore Radio Coverage</a>
 </div>
 <section><div class="eyebrow">01 / GETTING STARTED</div><h2>What is <em>GMRS?</em></h2>
 <p>The General Mobile Radio Service (GMRS) is a licensed U.S. land-mobile radio service used for personal and family communications. It supports handheld radios, mobile radios, base stations and repeaters on designated frequencies.</p>
@@ -78,6 +81,17 @@ footer{border-top:1px solid var(--line);font-size:13px}
 <p>These are not interchangeable measurements: transmitter output power and effective radiated power are different. The rules also contain equipment certification, bandwidth and other technical requirements. Check the exact rule for the station type and channel before programming or transmitting.</p>
 <div class="panel"><h3>Identification, business use and prohibited messages</h3><ul><li>Transmit the FCC-assigned GMRS call sign at the end of a single transmission or series of transmissions, and at least every 15 minutes during a longer series, subject to the rule's specific exceptions.</li><li>FCC rules allow plain-language two-way communications concerning personal or business activities.</li><li>GMRS stations may not be used to transmit advertisements or offers for the sale of goods or services. Do not use GMRS airtime to advertise FLM, affiliate products or sponsorships.</li><li>GMRS repeater/base/fixed stations may connect to other networks only for remote control; the network connection cannot be used to carry GMRS messages.</li></ul></div>
 <p><strong>Primary source:</strong> Read the current <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E" target="_blank" rel="noopener noreferrer">47 CFR Part 95, Subpart E — General Mobile Radio Service</a>, especially §§ 95.1705, 95.1731–95.1751 and 95.1761–95.1767. Rules can change; verify the current text before relying on this summary.</p></section>
+
+<section id="gmrs-license"><div class="eyebrow">LICENSE / FIRST STEPS</div><h2>How to get a <em>GMRS license</em></h2>
+<p>In the United States, an eligible individual must obtain an FCC GMRS license before transmitting on GMRS. There is no examination. The license is issued to an individual and qualifying immediate family members may operate under it as described in the FCC rules.</p>
+<ol>
+<li>Create or sign in to your FCC account and obtain an FCC Registration Number (FRN) through the FCC's <a href="https://apps.fcc.gov/cores/userLogin.do" target="_blank" rel="noopener noreferrer">CORES registration system</a>.</li>
+<li>Open the FCC <a href="https://wireless2.fcc.gov/UlsEntry/licManager/login.jsp" target="_blank" rel="noopener noreferrer">Universal Licensing System (ULS)</a> and sign in with your FRN credentials.</li>
+<li>Choose the application for a new GMRS license and follow the current ULS prompts. Review the fee displayed by the FCC before submitting.</li>
+<li>Wait until the authorization is granted, then use the assigned call sign as required by the rules.</li>
+</ol>
+<p>Eligibility, family-member privileges, license term, identification and operating restrictions are governed by current FCC rules. Read <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E" target="_blank" rel="noopener noreferrer">47 CFR Part 95, Subpart E</a> and the <a href="https://www.fcc.gov/general-mobile-radio-service-gmrs" target="_blank" rel="noopener noreferrer">FCC GMRS overview</a>. Do not transmit merely because a radio is programmed with GMRS channels.</p>
+</section>
 
 <section><div class="eyebrow">02 / CHOOSING A RADIO</div><h2>Handheld, mobile or <em>base station?</em></h2>
 <div class="panel"><h3>Handheld radios</h3><p>Portable radios are convenient for walking, family activities and short-range communication. Their performance depends heavily on antenna placement, terrain, obstructions and the environment.</p><p>Example: <a href="/gear/#uv5g">Baofeng UV-5G equipment information →</a></p></div>
