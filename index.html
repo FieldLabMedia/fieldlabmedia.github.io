@@ -132,7 +132,7 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
   const count = document.getElementById("resource-search-count");
   if (!input || !grid || !count) return;
   const cards = Array.from(grid.querySelectorAll("article"));
-  const normalize = value => value.toLocaleLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "");
+  const normalize = value => value.toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
   input.addEventListener("input", () => {
     const query = normalize(input.value.trim());
     let visible = 0;
