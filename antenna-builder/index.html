@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Antenna Calculator & Builder: Dipole, Ground Plane, Yagi | Field Lab Media</title>
+<meta name="description" content="Design a starter radio antenna with a free calculator. Choose dipole, quarter-wave ground plane, 5/8-wave vertical or 3-element Yagi and get dimensions, materials and build steps.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fieldlabmedia.github.io/antenna-builder/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Antenna Calculator & Builder | Field Lab Media">
+<meta property="og:description" content="Choose an antenna and frequency, calculate starting dimensions and follow a practical build and tuning guide.">
+<meta property="og:url" content="https://fieldlabmedia.github.io/antenna-builder/">
+<meta name="theme-color" content="#10151d">
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b8c3ce;--accent:#48dce9;--line:#34414e;--warn:#f5c46b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}a{color:var(--accent)}header,main,footer{max-width:1120px;margin:auto;padding:20px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text)}.hero{padding:48px 0 28px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:bold}h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:10px 0}h1 em,h2 em{font-style:normal;color:var(--accent)}h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:8px 0 14px}h3{margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px;max-width:850px;color:var(--muted)}section{padding:30px 0;border-top:1px solid var(--line)}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:12px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:13px;font-weight:bold;margin:0 0 6px;color:var(--text)}input,select{width:100%;background:#0d141c;color:var(--text);border:1px solid #526170;border-radius:7px;padding:12px;font:inherit;min-height:46px}input:focus,select:focus,button:focus,a:focus{outline:2px solid var(--accent);outline-offset:2px}.hint{font-size:12px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:1px solid var(--accent);background:var(--accent);color:#071419;padding:11px 16px;font-weight:bold;border-radius:7px;cursor:pointer;font-size:14px}.btn.secondary{background:transparent;color:var(--accent)}.results{display:none}.results.show{display:block}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:#111c26;border:1px solid var(--line);padding:14px;border-radius:8px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:23px;color:var(--accent);display:block}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:left;padding:11px;border:1px solid var(--line);vertical-align:top}th{color:var(--text);background:#24313d}td{color:var(--muted)}.notice{border-left:4px solid var(--warn);background:#2a261d;padding:14px 16px;border-radius:5px}.notice p{margin:4px 0;color:#eadfc8}.small{font-size:13px}.faq{padding:15px 0;border-bottom:1px solid var(--line)}.faq h3{font-size:17px}.faq p{margin:6px 0}footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}@media(max-width:650px){.grid,.result-grid{grid-template-columns:1fr}header,main,footer{padding-left:17px;padding-right:17px}.hero{padding-top:32px}}
+@media print{body{background:#fff;color:#111}header,footer,.no-print,.hero{display:none!important}.panel,.metric{background:#fff;color:#111;border:1px solid #aaa}.metric strong{color:#111}p,li,td{color:#222}section{border-color:#aaa}.results{display:block!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Field Lab Media Antenna Calculator & Builder","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free educational antenna dimension calculator for dipoles, quarter-wave ground planes, 5/8-wave verticals and three-element Yagis."}
+</script>
+</head>
+<body>
+<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/communications/">Communications</a><a href="/antenna-field-guide/">Antenna Field Guide</a><a href="/gmrs-guide/">GMRS Guide</a><a href="/gear/">Gear</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">FREE FIELD TOOL · ANTENNA WORKSHOP</div><h1>Build an antenna.<br><em>Know what to cut.</em></h1><p class="lead">Choose a common antenna design, enter the frequency you want to use, and get a practical starting cut list with dimensions, materials and assembly steps. Then measure and tune the real antenna.</p><div class="actions no-print"><a class="btn" href="#calculator">Open the calculator</a><a class="btn secondary" href="/antenna-field-guide/">Explore antenna types</a></div></div>
+<section id="calculator">
+<div class="eyebrow">01 / DESIGN INPUTS</div><h2>Antenna <em>calculator</em></h2>
+<p>Choose a design and frequency range. Presets are examples only; confirm that your radio service, equipment and local rules permit the intended operation.</p>
+<div class="panel">
+<div class="grid">
+<div class="field"><label for="antennaType">Antenna design</label><select id="antennaType"><option value="dipole">Half-wave dipole</option><option value="ground">Quarter-wave ground-plane vertical</option><option value="yagi">3-element Yagi-Uda (directional)</option><option value="five8">5/8-wave vertical (radiator estimate)</option></select></div>
+<div class="field"><label for="units">Dimension units</label><select id="units"><option value="in">Inches and feet</option><option value="mm">Millimeters and meters</option></select></div>
+<div class="field"><label for="preset">Frequency preset</label><select id="preset"><option value="custom">Custom frequency range</option><option value="gmrs">GMRS (462.5625–467.7125 MHz, US)</option><option value="2m">Amateur 2 m band (144–148 MHz)</option><option value="70cm">Amateur 70 cm band (420–450 MHz)</option><option value="915">902–928 MHz ISM region (US example)</option></select></div>
+<div class="field"><label for="fmin">Low frequency (MHz)</label><input id="fmin" type="number" min="1" max="10000" step="0.001" value="462.5625"></div>
+<div class="field"><label for="fmax">High frequency (MHz)</label><input id="fmax" type="number" min="1" max="10000" step="0.001" value="467.7125"></div>
+<div class="field"><label for="elements">Ground-plane radials</label><select id="elements"><option value="4">4 radials (recommended starting layout)</option><option value="3">3 radials</option><option value="6">6 radials</option></select><div class="hint">Used only for the ground-plane design.</div></div>
+</div>
+<div class="actions"><button class="btn" id="calculate" type="button">Calculate dimensions</button><button class="btn secondary" id="reset" type="button">Reset</button></div>
+<p class="hint">Frequency is entered in MHz. The calculator uses the center of your selected range for the starting dimensions and shows the range edges for context.</p>
+</div>
+<div id="results" class="panel results" aria-live="polite">
+<div class="eyebrow">02 / YOUR STARTING CUT LIST</div><h2 id="resultTitle">Calculated dimensions</h2>
+<div class="result-grid" id="metrics"></div>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Quantity</th><th>Starting dimension</th><th>Notes</th></tr></thead><tbody id="cutlist"></tbody></table></div>
+<div class="notice"><strong>Important: calculated dimensions are starting estimates.</strong><p id="caveat"></p></div>
+<div class="actions no-print"><button class="btn" id="print" type="button">Print / save cut sheet</button></div>
+</div>
+</section>
+<section id="instructions">
+<div class="eyebrow">03 / BUILD AND TUNE</div><h2>From cut list to <em>working antenna</em></h2>
+<div class="grid">
+<article class="panel"><h3>1. Gather materials</h3><p>Use suitable conductive material, insulated supports where appropriate, weather-resistant hardware, compatible coax and connectors, and a secure nonconductive or properly bonded support system. Match materials to the design and environment.</p></article>
+<article class="panel"><h3>2. Measure carefully</h3><p>Mark each element from the calculated cut sheet. Keep opposing dipole legs equal. Keep Yagi elements straight, centered and electrically isolated from the boom when the design requires it.</p></article>
+<article class="panel"><h3>3. Assemble safely</h3><p>Build and test at ground level where possible. Keep all antennas, masts, ladders and long conductive materials well clear of overhead power lines. Never install or handle a mast near energized conductors.</p></article>
+<article class="panel"><h3>4. Measure and tune</h3><p>Use an antenna analyzer or suitable VNA with the correct calibration and measurement setup. Check the intended operating frequencies, adjust in small increments, and re-measure after each change. A low SWR alone does not prove efficiency or a good radiation pattern.</p></article>
+</div>
+</section>
+<section id="design-notes">
+<div class="eyebrow">04 / DESIGN NOTES</div><h2>What this calculator <em>does—and doesn't</em></h2>
+<ul>
+<li><strong>Dipole:</strong> uses the common 468 ÷ frequency-in-MHz formula for an approximate total half-wave wire length in feet, split into two equal legs.</li>
+<li><strong>Quarter-wave ground plane:</strong> estimates a quarter-wave radiator and quarter-wave radials. Radial angle, conductor diameter, mounting and nearby objects affect resonance and impedance.</li>
+<li><strong>Three-element Yagi:</strong> provides conservative first-pass element-length and spacing ratios based on wavelength. It is not a full electromagnetic optimizer; element diameter, boom, matching method and surroundings materially change performance.</li>
+<li><strong>5/8-wave vertical:</strong> estimates radiator length only. A 5/8-wave antenna needs an appropriate matching network and counterpoise/ground system; the cut length alone is not a complete design.</li>
+<li><strong>Frequency range:</strong> a range is not a promise of broadband performance. A single antenna may not cover both edges with acceptable match or pattern.</li>
+</ul>
+<p>For more background, see the <a href="/antenna-field-guide/">Radio Antenna Types &amp; Uses Field Guide</a>, <a href="/antenna-swr-coax-guide/">SWR &amp; Coax Guide</a> and <a href="/gmrs-antenna-buying-guide/">GMRS Antenna Buying Guide</a>.</p>
+</section>
+<section id="safety">
+<div class="eyebrow">05 / SAFETY, LEGALITY &amp; ACCURACY</div><h2>Build responsibly. <em>Transmit lawfully.</em></h2>
+<div class="notice"><strong>This is an educational starting-point calculator, not an engineering certification or authorization to transmit.</strong><p>It does not verify radio-service rules, transmitter certification, power limits, antenna restrictions, exposure compliance, structural loading, lightning protection or local permitting. Before transmitting, verify the current rules for the service and jurisdiction, your radio manufacturer's instructions and the antenna system's suitability. In the United States, GMRS operation is governed by FCC Part 95 Subpart E; do not assume an amateur-radio antenna design or radio is automatically legal for GMRS.</p></div>
+<p>Never erect or adjust an antenna near overhead power lines. Secure masts against wind and ice loading, use appropriate grounding and lightning protection, and seek qualified help for elevated or structurally demanding installations.</p>
+<p class="small">Calculation basis: common first-order wavelength and shortened-element approximations. Real dimensions vary with conductor diameter, insulation, end effects, feedline, matching network, mounting height, nearby objects and construction. Last reviewed: December 26, 2026.</p>
+</section>
+<section id="faq">
+<div class="eyebrow">COMMON QUESTIONS</div><h2>Antenna calculator <em>FAQ</em></h2>
+<div class="faq"><h3>Can I enter a frequency range instead of one frequency?</h3><p>Yes. The calculator uses the midpoint for a starting design and shows the low and high edges. It does not guarantee the antenna will perform across the entire range; verify with measurement.</p></div>
+<div class="faq"><h3>Will these dimensions guarantee a low SWR?</h3><p>No. They are starting estimates. The finished antenna must be measured in its intended installation, with its actual feedline and matching arrangement.</p></div>
+<div class="faq"><h3>Can I build a Yagi with this tool?</h3><p>It supplies a basic three-element Yagi starting layout. For demanding directional work, use a validated antenna modeling tool and verify the finished antenna with appropriate test equipment.</p></div>
+<div class="faq"><h3>Can I use this to build a GMRS antenna?</h3><p>You can explore starting dimensions, but the tool does not determine whether a specific radio, antenna or installation is authorized under GMRS rules. Check FCC requirements and equipment certification before transmitting.</p></div>
+</section>
+</main>
+<footer><strong>FIELD LAB MEDIA</strong><p><a href="/">Home</a> · <a href="/communications/">Communications</a> · <a href="/review-standards/">Testing &amp; Review Standards</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p><p>Free educational tools. Verify calculations, regulations and installation safety before use. © 2026 Field Lab Media.</p></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const presets={gmrs:[462.5625,467.7125],"2m":[144,148],"70cm":[420,450],"915":[902,928]};
+function fmt(n,d=2){return Number(n).toFixed(d)}
+function toDisplay(inches,unit){return unit==="mm"?fmt(inches*25.4,1)+" mm":fmt(inches,2)+" in"}
+function len(inches,unit){return unit==="mm"?fmt(inches*25.4,1)+" mm":fmt(inches/12,3)+" ft ("+fmt(inches,2)+" in)"}
+function addRow(part,qty,value,note){const tr=document.createElement("tr");[part,qty,value,note].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});$("cutlist").appendChild(tr)}
+function calculate(){
+ const lo=Number($("fmin").value),hi=Number($("fmax").value),type=$("antennaType").value,unit=$("units").value;
+ if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo<1||hi<lo||hi>10000){alert("Enter a valid frequency range: 1–10,000 MHz, with the high frequency at or above the low frequency.");return}
+ const mid=(lo+hi)/2,lambda=299.792458/mid*39.37007874,quarter=lambda/4,half=lambda/2;
+ const typeNames={dipole:"Half-wave dipole",ground:"Quarter-wave ground-plane vertical",yagi:"Three-element Yagi-Uda",five8:"5/8-wave vertical radiator"};
+ $("resultTitle").textContent=typeNames[type]+" · "+fmt(mid,4)+" MHz center";
+ $("metrics").replaceChildren();$("cutlist").replaceChildren();
+ const metrics=[["Center frequency",fmt(mid,4)+" MHz"],["Wavelength",len(lambda,unit)],["Low / high edge",fmt(lo,4)+" / "+fmt(hi,4)+" MHz"],["Quarter wavelength",len(quarter,unit)]];
+ metrics.forEach(([a,b])=>{const d=document.createElement("div");d.className="metric";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);$("metrics").append(d)});
+ let caveat="";
+ if(type==="dipole"){
+  const total=468/mid*12,leg=total/2;
+  addRow("Radiating wire", "2 legs",toDisplay(leg,unit),"Cut equal legs; leave adjustment allowance.");
+  addRow("Total dipole", "1",toDisplay(total,unit),"Approximate overall length, end to end.");
+  addRow("Center insulator / feedpoint","1","Design-dependent","Use a suitable feedpoint and matching arrangement for the intended impedance.");
+  caveat="The 468/f(MHz) formula estimates a shortened half-wave dipole. Insulation, wire diameter, height, nearby objects and feedline affect resonance. Start slightly long and tune symmetrically using measurement.";
+ }else if(type==="ground"){
+  const radiator=234/mid*12,radials=Number($("elements").value);
+  addRow("Vertical radiator","1",toDisplay(radiator,unit),"Quarter-wave starting length.");
+  addRow("Ground radials",String(radials),toDisplay(radiator,unit)+" each","Keep lengths equal; radial angle affects feedpoint impedance.");
+  addRow("Feedpoint / support","1","Insulated mount and suitable connector","Ensure the coax shield and radial system are connected as intended by the design.");
+  caveat="Quarter-wave dimensions are first estimates. Radial count, angle, conductor diameter, feedpoint details and installation height change the match. Measure at the antenna feedpoint and tune carefully.";
+ }else if(type==="yagi"){
+  const reflector=lambda*0.50,driven=lambda*0.475,director=lambda*0.45,s1=lambda*0.20,s2=lambda*0.15;
+  addRow("Reflector element","1",toDisplay(reflector,unit),"Longest element; rear of antenna.");
+  addRow("Driven element","1",toDisplay(driven,unit),"Feedpoint element; matching method is not included.");
+  addRow("Director element","1",toDisplay(director,unit),"Shortest element; front of antenna.");
+  addRow("Reflector-to-driven spacing","1",toDisplay(s1,unit),"Along the boom, center to center.");
+  addRow("Driven-to-director spacing","1",toDisplay(s2,unit),"Along the boom, center to center.");
+  addRow("Approximate boom length","1",toDisplay(s1+s2,unit),"Does not include mounting or end allowance.");
+  caveat="These element and spacing ratios are a rough starting geometry, not a validated optimized Yagi design. Boom conductivity, element diameter, feed method and matching network alter impedance, gain and pattern. Model and measure before relying on it.";
+ }else{
+  const radiator=585/mid*12;
+  addRow("5/8-wave radiator","1",toDisplay(radiator,unit),"Approximate radiator length only.");
+  addRow("Matching network","1","Required; not dimensioned here","Use a proven design for the frequency and impedance.");
+  addRow("Counterpoise / ground system","As designed","Not calculated","Must be designed for the installation.");
+  caveat="This is only a radiator-length estimate. A 5/8-wave vertical is not a complete working antenna without a suitable matching network and counterpoise/ground system. Do not build from this length alone.";
+ }
+ $("caveat").textContent=caveat;
+ $("results").classList.add("show");
+ $("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("calculate").addEventListener("click",calculate);
+$("print").addEventListener("click",()=>window.print());
+$("reset").addEventListener("click",()=>{$("antennaType").value="dipole";$("units").value="in";$("preset").value="custom";$("fmin").value="462.5625";$("fmax").value="467.7125";$("elements").value="4";$("results").classList.remove("show")});
+$("preset").addEventListener("change",()=>{const v=presets[$("preset").value];if(v){$("fmin").value=v[0];$("fmax").value=v[1]}});
+calculate();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I enter a frequency range instead of one frequency?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculator uses the midpoint for a starting design and shows the low and high edges. It does not guarantee antenna performance across the entire range; verify with measurement."}},{"@type":"Question","name":"Will these dimensions guarantee a low SWR?","acceptedAnswer":{"@type":"Answer","text":"No. They are starting estimates. The finished antenna must be measured in its intended installation."}},{"@type":"Question","name":"Can I build a Yagi with this tool?","acceptedAnswer":{"@type":"Answer","text":"It supplies a basic three-element Yagi starting layout, not a validated optimized antenna model."}},{"@type":"Question","name":"Can I use this to build a GMRS antenna?","acceptedAnswer":{"@type":"Answer","text":"The tool does not determine whether a specific radio, antenna or installation is authorized under GMRS rules. Check FCC requirements and equipment certification before transmitting."}}]}
+</script>
+</body></html>
