@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free SWR Troubleshooter | Field Lab Media</title>
+<meta name="description" content="Use this free SWR troubleshooting assistant to interpret a radio antenna reading, record where it was measured and follow a safe, systematic inspection checklist.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fieldlabmedia.github.io/swr-troubleshooter/">
+<meta property="og:type" content="website"><meta property="og:title" content="Free SWR Troubleshooter | Field Lab Media"><meta property="og:description" content="Interpret an SWR reading and work through a safe antenna-system troubleshooting checklist."><meta property="og:url" content="https://fieldlabmedia.github.io/swr-troubleshooter/"><meta property="og:site_name" content="Field Lab Media">
+<meta name="theme-color" content="#10151d">
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b8c3ce;--accent:#48dce9;--line:#34414e;--warn:#f5c46b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}a{color:var(--accent)}header,main,footer{max-width:1000px;margin:auto;padding:20px 24px}header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:var(--text);font-size:13px}.hero{padding:42px 0 26px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:bold}h1{font-size:clamp(36px,6vw,58px);line-height:1.1;margin:10px 0}h2{font-size:26px;line-height:1.2;margin:8px 0 14px}h3{font-size:18px;margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px;max-width:820px}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:10px;margin:16px 0}.notice{border-left:4px solid var(--warn);padding:14px 17px;background:#29261f;margin:16px 0}.notice p{color:#eadfc8;margin:4px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:13px;font-weight:bold;margin:0 0 6px}input,select{width:100%;min-height:46px;padding:11px;background:#0d141c;color:var(--text);border:1px solid #526170;border-radius:7px;font:inherit}button{background:var(--accent);color:#071419;border:1px solid var(--accent);padding:11px 16px;border-radius:7px;font-weight:bold;cursor:pointer}.result{display:none}.result.show{display:block}.result h3{color:var(--accent)}.result p{margin:8px 0}.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.check input{width:19px;min-height:19px;margin-top:4px}.check label{font-weight:normal;font-size:15px}.small{font-size:13px}footer{border-top:1px solid var(--line);margin-top:30px;font-size:13px}@media(max-width:650px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:17px;padding-right:17px}}
+@media print{body{background:#fff;color:#111}header,footer,button{display:none}p,li{color:#222}.panel{background:#fff;border:1px solid #aaa}.result{display:block!important}}
+</style>
+</head>
+<body>
+<header><strong>FIELD LAB MEDIA</strong><nav aria-label="Main navigation"><a href="/">Home</a><a href="/communications/">Communications</a><a href="/antenna-field-guide/">Antenna Guide</a><a href="/antenna-swr-coax-guide/">SWR &amp; Coax Guide</a><a href="/resources/">Free Tools</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">FREE FIELD TOOL · ANTENNA DIAGNOSTICS</div><h1>SWR <span style="color:var(--accent)">Troubleshooter</span></h1><p class="lead">Record a measurement and get a cautious next-step checklist. This tool helps organize troubleshooting; it cannot identify a failed component or certify that a radio system is safe to transmit.</p></div>
+<div class="notice"><strong>Safety first:</strong><p>Follow the radio and meter manuals. Do not transmit into an unknown, shorted, damaged or badly mismatched antenna system. Never connect or disconnect RF components while transmitting. Keep antenna work well clear of overhead power lines; stop and get qualified help if the installation presents an electrical, structural or fall hazard.</p></div>
+<section class="panel">
+<h2>1. Enter your measurement</h2>
+<div class="grid">
+<div class="field"><label for="swr">Measured SWR (example: 1.5)</label><input id="swr" type="number" min="1" max="99" step="0.1" value="1.5"></div>
+<div class="field"><label for="frequency">Test frequency (MHz)</label><input id="frequency" type="number" min="1" max="10000" step="0.001" placeholder="e.g. 462.600"></div>
+<div class="field"><label for="location">Where was the meter connected?</label><select id="location"><option value="radio">At the radio end of the coax</option><option value="antenna">At the antenna feed point</option><option value="between">Between radio and feed line / other point</option><option value="unknown">Not sure</option></select></div>
+<div class="field"><label for="change">What changed or what are you seeing?</label><select id="change"><option value="new">New installation / first measurement</option><option value="sudden">Reading suddenly changed</option><option value="frequency">Reading varies across the band</option><option value="weather">Reading changes with rain or weather</option><option value="movement">Reading changes when coax or antenna moves</option><option value="stable">Reading is stable but higher than expected</option></select></div>
+</div>
+<p class="small">Use the reading from a meter that supports your frequency, power level and connector arrangement. A meter's accuracy and calibration matter.</p>
+<div style="margin-top:16px"><button type="button" id="analyze">Interpret reading</button> <button type="button" id="print">Print field worksheet</button></div>
+</section>
+<section class="panel result" id="result" aria-live="polite">
+<h2>2. Your cautious next steps</h2><div id="interpretation"></div>
+</section>
+<section class="panel">
+<h2>3. Safe inspection checklist</h2>
+<p>Check only what can be inspected safely with the transmitter off and disconnected from power as directed by the equipment manuals. Do not climb, open energized equipment or work near utility lines.</p>
+<div class="check"><input type="checkbox" id="c1"><label for="c1">Confirm meter frequency range, power range, connector type and calibration procedure.</label></div>
+<div class="check"><input type="checkbox" id="c2"><label for="c2">Confirm the meter is oriented correctly and installed at the intended measurement point.</label></div>
+<div class="check"><input type="checkbox" id="c3"><label for="c3">With power off, inspect accessible coax, adapters and connectors for looseness, corrosion, water, crushed sections or damaged insulation.</label></div>
+<div class="check"><input type="checkbox" id="c4"><label for="c4">Check that the antenna, feed point, matching network and radials/counterpoise are assembled as the manufacturer or design specifies.</label></div>
+<div class="check"><input type="checkbox" id="c5"><label for="c5">Compare measurements at more than one frequency, recording the exact frequency and setup each time.</label></div>
+<div class="check"><input type="checkbox" id="c6"><label for="c6">Change only one variable at a time and record before/after readings.</label></div>
+<div class="check"><input type="checkbox" id="c7"><label for="c7">Stop if there is visible damage, suspected water ingress, an electrical hazard or a reading outside the radio maker's permitted operating range.</label></div>
+</section>
+<section class="panel">
+<h2>4. Understand the limits</h2>
+<ul>
+<li>SWR describes impedance matching at the measurement point. It does not directly measure antenna gain, efficiency, radiation pattern, field strength or coverage.</li>
+<li>A lossy feed line can reduce the reflected signal reaching a meter at the radio, making the indicated SWR look better than the mismatch at the antenna.</li>
+<li>A sudden change—up or down—deserves investigation. Do not assume a lower number always means the system improved.</li>
+<li>There is no universal pass/fail SWR threshold for every radio. Follow the specific radio and antenna manufacturer's limits.</li>
+<li>An antenna tuner can change the match seen by the transmitter; it does not repair damaged coax or guarantee improved antenna efficiency.</li>
+</ul>
+<p>For the full explanation, see the <a href="/antenna-swr-coax-guide/">FLM SWR, coax and installation guide</a> and the <a href="/coax-loss-calculator/">Coax Loss Calculator</a>.</p>
+</section>
+<section class="panel">
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://www.arrl.org/files/file/Technology/tis/info/pdf/q1106037.pdf" target="_blank" rel="noopener noreferrer">ARRL — Understanding SWR by Example</a>: reflected waves and why 1:1 should not become a vanity target.</li>
+<li><a href="https://www.arrl.org/feed-lines" target="_blank" rel="noopener noreferrer">ARRL — Feed Lines</a>: feed-line selection and loss.</li>
+<li><a href="https://www.arrl.org/electrical-safety" target="_blank" rel="noopener noreferrer">ARRL — Electrical Safety</a>: antenna and overhead-line hazards.</li>
+<li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E" target="_blank" rel="noopener noreferrer">eCFR — 47 CFR Part 95 Subpart E</a>: current GMRS operating rules.</li>
+</ul>
+<p class="small">Last reviewed: December 26, 2026. This is an educational aid, not a substitute for the exact equipment manual, qualified installation work or current regulations.</p>
+</section>
+</main>
+<footer><p><strong>FIELD LAB MEDIA</strong> · Independent communications and field technology education.</p><p><a href="/">Home</a> · <a href="/data-sources/">Data &amp; Accuracy</a> · <a href="/review-standards/">Review Standards</a> · <a href="/privacy/">Privacy</a></p></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+$('analyze').addEventListener('click',()=>{
+ const v=Number($('swr').value),f=$('frequency').value,loc=$('location').value,ch=$('change').value;
+ const out=$('interpretation');let heading='',body='';
+ if(!Number.isFinite(v)||v<1||v>99){out.innerHTML='<p>Enter a numeric SWR reading of 1.0 or higher. Check the meter instructions if it displays an error or out-of-range indication.</p>';$('result').classList.add('show');return;}
+ if(v<1.2){heading='Low indicated mismatch';body='This is a low reading at the meter location, but it does not prove high antenna efficiency, good coverage or a fault-free feed line. Record it as a baseline and verify performance with repeatable on-air tests where authorized.';}
+ else if(v<2){heading='Moderate indicated mismatch';body='This reading may be acceptable for some equipment, but limits vary. Check the exact radio manual before transmitting and compare the result across the intended operating frequencies.';}
+ else if(v<3){heading='Elevated indicated mismatch';body='Do not assume this is acceptable. Check the radio manufacturer’s SWR limit and avoid extended or high-power transmissions until the cause is understood. Start with the measurement setup and accessible feed-line connections.';}
+ else{heading='High indicated mismatch';body='Treat this as a stop-and-investigate result. Do not continue transmitting unless the radio manual explicitly permits the condition and you understand the cause. With power off, verify the meter setup and inspect accessible cable and connectors; get qualified help if the cause is not obvious.';}
+ if(loc==='radio')body+=' Because you measured at the radio end, feed-line loss may make the indicated value lower than the mismatch at the antenna.';
+ if(loc==='antenna')body+=' A feed-point measurement is more directly representative of the antenna input, but the meter, adapters and measurement arrangement can still affect the result.';
+ if(loc==='unknown')body+=' First identify and record the meter location; readings from different points are not automatically comparable.';
+ if(ch==='sudden')body+=' A sudden change can indicate a loose or damaged connection, water ingress, a shifted antenna, changed surroundings or a measurement fault. Compare with prior records before adjusting antenna dimensions.';
+ if(ch==='frequency')body+=' A frequency sweep can help show where the minimum occurs. A trend across frequency is more informative than a single reading; verify the meter is accurate across the band.';
+ if(ch==='weather')body+=' Weather-related changes suggest checking exposed connectors, seals, cable entry and moisture paths after the system is safely de-energized.';
+ if(ch==='movement')body+=' Stop flexing the cable or antenna while transmitting. Once power is off, inspect for damaged coax, loose connectors, poor strain relief or possible common-mode current.';
+ if(ch==='new')body+=' Confirm the design frequency, antenna assembly, feed-point connection, counterpoise/radials and the meter calibration procedure before making cuts.';
+ if(ch==='stable')body+=' Verify that the reading is within the specific equipment maker’s limit. Do not trim or modify an antenna based on one measurement alone.';
+ out.innerHTML='<h3>'+heading+'</h3><p>'+body+'</p><p><strong>Record:</strong> SWR '+v.toFixed(1)+':1'+(f?' at '+f+' MHz':'')+'; measurement point: '+$('location').selectedOptions[0].text+'.</p><p><strong>Next action:</strong> follow the checklist below, use the equipment manual, and change one variable at a time. This tool does not diagnose the failed part.</p>';
+ $('result').classList.add('show');
+});
+$('print').addEventListener('click',()=>window.print());
+})();
+</script>
+</body></html>
