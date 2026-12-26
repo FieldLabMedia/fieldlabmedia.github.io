@@ -16,6 +16,13 @@ header,main,footer{max-width:1100px;margin:auto;padding:24px}header{display:flex
 h1{font-size:clamp(42px,7vw,72px);line-height:1.08;letter-spacing:-2px;margin:14px 0}h1 em,h2 em{color:var(--cyan);font-style:normal}
 .lead{font-size:19px;color:var(--muted);max-width:720px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
 .button{display:inline-block;background:var(--cyan);color:#071419;padding:12px 19px;font-weight:bold;border:1px solid var(--cyan)}.button.secondary{background:transparent;color:var(--cyan)}
+.resource-search{margin:24px 0 20px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.resource-search label{display:block;color:var(--text);font-weight:bold;margin-bottom:8px}
+.resource-search input{display:block;width:100%;max-width:680px;padding:14px 15px;border:2px solid var(--line);border-radius:6px;background:#0d131a;color:var(--text);font:inherit;font-size:16px}
+.resource-search input:focus{outline:3px solid var(--cyan);outline-offset:2px}
+.resource-search p{font-size:13px;margin:8px 0 0}
+.resource-search #resource-search-count{color:var(--cyan);font-weight:bold}
+.resource-card-hidden{display:none!important}
 section{padding:50px 24px;border-top:1px solid var(--line)}h2{font-size:clamp(29px,4vw,43px);line-height:1.2;margin:10px 0 18px}p{color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{background:var(--panel);border:1px solid var(--line);padding:22px}
 article h3{margin:0 0 8px;color:var(--text)}article p{margin:0 0 12px}.card-link{font-weight:bold}
@@ -55,6 +62,12 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 <p>RADIO & MESH NETWORKS · AERIAL DRONES · MONITORING & SURVEILLANCE · FIELD EQUIPMENT · PREPAREDNESS</p></section>
 <section id="resources"><div class="eyebrow">START HERE</div><h2>Practical knowledge for <em>real-world setups.</em></h2>
 <p>Choose a topic to get started. Learn how the equipment works, what its limitations are, and which decisions matter before you build or buy.</p>
+<div class="resource-search" role="search" aria-label="Find a Field Lab resource">
+<label for="resource-search">Find a guide, tool or topic</label>
+<input id="resource-search" type="search" placeholder="Try “antenna”, “GMRS”, “coax”, “offline maps”…" autocomplete="off" aria-describedby="resource-search-help">
+<p id="resource-search-help">Search the resources below by topic or tool name. Clear the search to see everything.</p>
+<p id="resource-search-count" aria-live="polite">Showing all resources</p>
+</div>
 <div class="cards">
 <article><h3>Offline Field Library</h3><p>Prepare a personal offline binder for a Raspberry Pi go-box: contacts, radio records, map and document indexes, and an emergency quick plan.</p><a class="card-link" href="/offline-field-library/">Build your offline field library →</a></article>
 <article><h3>Field Communications Planning</h3><p>Start with the mission, compare GMRS, mesh, amateur radio and other options, then plan antennas, power and field testing.</p><a class="card-link" href="/communications/">Build a communications plan →</a></article>
@@ -109,6 +122,24 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 <section><div class="eyebrow">GMRS REPEATER FINDER</div><h2>Find a repeater. <em>Verify before transmitting.</em></h2><p>Use trusted community directories, check access rules and confirm settings before relying on a local GMRS repeater.</p><p><a href="/gmrs-repeater-map/">GMRS Repeater Map &amp; Directory →</a> · <a href="/gmrs-repeater-planning/">Repeater Planning Guide →</a></p></section><section><div class="eyebrow">FREE FEEDLINE TOOL</div><h2>Stop guessing about coax loss.</h2><p>Estimate how much transmitter power reaches your antenna using your actual cable datasheet.</p><p><a href="/coax-loss-calculator/">Open the Coax Loss Calculator →</a></p></section><section><div class="eyebrow">FREE ANTENNA DIAGNOSTIC</div><h2>Make sense of your SWR reading.</h2><p>Record the measurement point and symptoms, then follow a safe, systematic troubleshooting checklist. No unsupported pass/fail promises.</p><p><a href="/swr-troubleshooter/">Open the free SWR Troubleshooter →</a> · <a href="/antenna-swr-coax-guide/">Read the SWR &amp; Coax Guide →</a></p></section>
 </main><footer><strong>FIELD LAB MEDIA</strong><div><a href="https://youtube.com/@fieldlabmedia">YouTube</a><a href="https://www.instagram.com/fieldlabmedia">Instagram</a><a href="https://www.tiktok.com/@fieldlabmedia">TikTok</a><a href="https://www.facebook.com/profile.php?id=61597088775928">Facebook</a></div>
 <p><a href="/data-sources/">Data Sources &amp; Accuracy</a> · <a href="/review-standards/">Review Standards</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/trust-and-safety/">Trust &amp; Safety</a> · <a href="/content-standards/">Content &amp; Source Standards</a> · <a href="mailto:fieldlabmedia@gmail.com">Contact</a></p><p>© 2026 Field Lab Media. All rights reserved.</p></footer><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "314594b491c340a0819749106c25d17b"}'></script><!-- End Cloudflare Web Analytics --><script>
+(() => {
+  const input = document.getElementById("resource-search");
+  const grid = document.querySelector("#resources .cards");
+  const count = document.getElementById("resource-search-count");
+  if (!input || !grid || !count) return;
+  const cards = Array.from(grid.querySelectorAll("article"));
+  const normalize = value => value.toLocaleLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "");
+  input.addEventListener("input", () => {
+    const query = normalize(input.value.trim());
+    let visible = 0;
+    cards.forEach(card => {
+      const matches = !query || normalize(card.textContent).includes(query);
+      card.classList.toggle("resource-card-hidden", !matches);
+      if (matches) visible++;
+    });
+    count.textContent = query ? `Showing ${visible} of ${cards.length} resources` : "Showing all resources";
+  });
+})();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch(error => console.warn("FLM offline shell registration failed", error));
