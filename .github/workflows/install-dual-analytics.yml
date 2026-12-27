@@ -1,0 +1,62 @@
+name: Install dual Cloudflare Web Analytics
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/install-dual-analytics.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Add both hostname beacons to every HTML page
+        shell: bash
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import re
+
+          tokens = {
+              "github-pages": "314594b491c340a0819749106c25d17b",
+              "custom-domain": "34b4a13e505849ff86c6b9a0ee962009",
+          }
+
+          changed = []
+          for path in Path(".").rglob("*.html"):
+              if ".git" in path.parts:
+                  continue
+              source = path.read_text(encoding="utf-8")
+              updated = source
+              for label, token in tokens.items():
+                  marker = f'data-cf-beacon=\'{{"token": "{token}"}}\''
+                  if token not in updated:
+                      snippet = (
+                          f"<!-- Cloudflare Web Analytics: {label} -->\n"
+                          "<script type='module' "
+                          "src='https://static.cloudflareinsights.com/beacon.min.js' "
+                          f"data-cf-beacon='{{\"token\": \"{token}\"}}'></script>\n"
+                      )
+                      if re.search(r"</body\\s*>", updated, flags=re.I):
+                          updated = re.sub(r"</body\\s*>", snippet + "</body>", updated, count=1, flags=re.I)
+                      else:
+                          updated += "\n" + snippet
+              if updated != source:
+                  path.write_text(updated, encoding="utf-8")
+                  changed.append(str(path))
+          print(f"Updated {len(changed)} HTML pages")
+          print("\\n".join(changed))
+          if changed:
+              import subprocess
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "add", "*.html"], check=True)
+              subprocess.run(["git", "commit", "-m", "Install both Cloudflare analytics beacons sitewide [skip ci]"], check=True)
+              subprocess.run(["git", "push"], check=True)
+          PY
