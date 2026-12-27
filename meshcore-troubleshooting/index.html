@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeshCore Troubleshooting Guide: Pairing, Discovery &amp; Repeaters | FLM</title>
+<meta name="description" content="A source-linked MeshCore troubleshooting checklist for Bluetooth pairing, missing contacts, stale device sightings, repeater access, regional settings and firmware recovery.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fieldlabmedia.com/meshcore-troubleshooting/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MeshCore Troubleshooting: Pairing, Discovery and Repeater Checks">
+<meta property="og:description" content="Work through careful, source-linked checks for MeshCore connection, discovery, RF settings and repeater administration problems.">
+<meta property="og:url" content="https://fieldlabmedia.com/meshcore-troubleshooting/">
+<meta property="og:site_name" content="Field Lab Media">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MeshCore Troubleshooting | Field Lab Media">
+<meta name="twitter:description" content="Practical checks for MeshCore pairing, discovery, repeaters and firmware recovery.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MeshCore Troubleshooting: Pairing, Discovery and Repeater Checks","description":"A source-linked troubleshooting checklist for MeshCore connection, discovery, RF settings and repeater administration.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.com/meshcore-troubleshooting/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"datePublished":"2026-12-27","dateModified":"2026-12-27"}</script>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b8c3ce;--accent:#48dce9;--line:#34414e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}a{color:var(--accent)}header,main,footer{max-width:980px;margin:auto;padding:22px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text);text-decoration:none}.hero{padding:46px 24px 30px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:bold}h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-1.5px;margin:12px 0}h1 em,h2 em{font-style:normal;color:var(--accent)}h2{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:8px 0 14px}h3{margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px;max-width:780px}section{padding:28px 24px;border-top:1px solid var(--line)}.panel,.note{background:var(--panel);border:1px solid var(--line);padding:18px 20px;margin:14px 0}.note{border-left:3px solid var(--accent)}.button{display:inline-block;background:var(--accent);color:#071419;padding:10px 16px;font-weight:bold;margin:8px 8px 8px 0;text-decoration:none}.small{font-size:13px}footer{border-top:1px solid var(--line);font-size:13px}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resource Center</a><a href="/field-topics/">Field Topics</a><a href="/communications/">Communications</a><a href="/gear/">Gear</a><a href="/feedback/">Feedback</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">MESHCORE · FIELD SUPPORT · TROUBLESHOOTING</div><h1>MeshCore <em>Troubleshooting.</em></h1><p class="lead">A careful first-pass checklist for connection, discovery, repeater access and radio-setting problems. Start with the symptom, confirm the device role and configuration, and change one thing at a time.</p><a class="button" href="/meshcore-guide/">READ THE MESHCORE SETUP GUIDE</a> <a class="button" href="/meshcore-node-planner/">OPEN THE NODE PLANNER</a></div>
+<section><div class="note"><strong>Important:</strong> MeshCore firmware, client apps and supported hardware change over time. This guide is a diagnostic starting point, not a guarantee that a particular symptom has one cause. Check the official FAQ and release notes for your exact device and software versions before resetting or reflashing anything. Last reviewed: December 27, 2026.</div>
+<h2>Before changing <em>anything</em></h2>
+<ol>
+<li>Write down the exact device model, firmware role (Companion, Repeater or Room Server), firmware version, client app and app version.</li>
+<li>Record the symptom and when it began. Note recent firmware updates, resets, power interruptions or configuration changes.</li>
+<li>Save or export configuration where the official tool supports it. A factory reset or flash can erase settings.</li>
+<li>Change one variable at a time and retest. Avoid copying random frequency, bandwidth, spreading-factor or power values from another region or device.</li>
+</ol>
+</section>
+<section><h2>1. The app cannot connect over <em>Bluetooth</em></h2>
+<ul>
+<li><strong>Confirm the firmware role.</strong> Bluetooth connection is for supported Companion firmware. A device running Repeater or Room Server firmware is not a Bluetooth Companion; configure it through the official USB/web configuration workflow or supported remote-management method.</li>
+<li><strong>Check the connection method for the exact build.</strong> Companion connection options can vary by firmware type (for example BLE, USB or Wi-Fi).</li>
+<li><strong>If it was previously paired,</strong> check the phone's Bluetooth settings and the app's device selection. If pairing state appears corrupted, follow the official FAQ's recovery procedure for your platform and device.</li>
+<li><strong>Do not factory-reset as the first step.</strong> Export settings first and read the official reset/reflash instructions carefully.</li>
+</ul>
+<p>Official references: <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">MeshCore FAQ — troubleshooting</a> · <a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener noreferrer">MeshCore project overview and supported connection types</a>.</p>
+</section>
+<section><h2>2. A node, repeater or Room Server is <em>missing</em> from discovery</h2>
+<ul>
+<li><strong>Check device time first.</strong> The official FAQ identifies incorrect time on a client or server, and an unset T-Deck clock, as reasons expected devices may not appear in discovery/contact lists.</li>
+<li><strong>Check that the other device is actually operating.</strong> Confirm its power, firmware role and current configuration using the supported local method where possible.</li>
+<li><strong>Allow for stale sightings.</strong> A “last seen” age is not proof that a device is currently reachable. Confirm with a fresh, controlled test rather than relying on an old listing.</li>
+<li><strong>Check regional radio configuration.</strong> Confirm the devices use the intended regional preset and compatible RF settings from the official project guidance. Do not select a setting solely because another user reports it working elsewhere.</li>
+<li><strong>Then review the physical path:</strong> antenna connection and placement, power supply, nearby obstructions and whether the devices are within a plausible radio path. A map or theoretical range estimate cannot prove a working link.</li>
+</ul>
+<p>The official FAQ specifically calls out clock/time as a discovery issue: <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">read the current FAQ</a>.</p>
+</section>
+<section><h2>3. You cannot connect to or administer a <em>Repeater</em></h2>
+<ul>
+<li><strong>Use the correct management path.</strong> Repeater and Room Server devices can be configured locally over USB with the official web configuration tool. Remote administration over LoRa is a separate supported workflow.</li>
+<li><strong>Do not try to pair a Repeater as if it were a BLE Companion.</strong> The official FAQ says Repeater firmware is not a Bluetooth connection target.</li>
+<li><strong>Check authorization and access settings.</strong> Confirm the client/key or password arrangement required by that server's configuration. Never publish credentials or private keys when asking for help.</li>
+<li><strong>Check reachability separately from login.</strong> First establish whether the device is being heard/reached; then diagnose authentication or administration. These are different failure points.</li>
+<li><strong>If remote management fails,</strong> use an approved local USB/configuration path if safely accessible. Avoid climbing or working on a mast just to troubleshoot; follow safe access procedures and use qualified help where needed.</li>
+</ul>
+<p>Official configuration reference: <a href="https://config.meshcore.io/" target="_blank" rel="noopener noreferrer">MeshCore Config</a> · <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">MeshCore FAQ — server administration</a>.</p>
+</section>
+<section><h2>4. Devices are configured but messages do not <em>get through</em></h2>
+<ol>
+<li>Confirm both devices are running MeshCore-compatible firmware and are configured for the same intended network and regional RF parameters.</li>
+<li>Verify that the antenna is connected to the correct port, suitable for the band, and installed as its manufacturer specifies. Do not transmit with a damaged or disconnected antenna.</li>
+<li>Check power stability, cable losses, mounting location and nearby obstructions. Record the actual setup instead of assuming advertised range.</li>
+<li>Test with devices close enough for a controlled baseline, then change location one factor at a time. Keep a record of successful and unsuccessful tests.</li>
+<li>If the issue began after a software update, compare the exact firmware and app versions with official release notes and known project reports. Do not assume a community issue report applies to your board or build.</li>
+</ol>
+<div class="note">MeshCore and Meshtastic are separate protocols/projects. Sharing a frequency band or using similar LoRa hardware does not make their nodes directly interoperable. See the <a href="/meshtastic-vs-meshcore/">FLM comparison</a>.</div>
+</section>
+<section><h2>5. Firmware flashing or USB configuration <em>fails</em></h2>
+<ul>
+<li>Confirm the exact hardware appears in the official flasher's supported-device list before selecting firmware.</li>
+<li>Use a known data-capable USB cable and a direct computer port where possible; some cables provide power only.</li>
+<li>Close other applications that may already be using the serial port. On Linux, serial-port permissions can prevent the browser from opening the device.</li>
+<li>Read the official flasher instructions for the selected board and firmware role. Erasing flash is destructive to local configuration.</li>
+<li>Do not download firmware binaries from unofficial mirrors. Use the project's official flasher and release sources.</li>
+</ul>
+<p>Official tools: <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener noreferrer">MeshCore Flasher</a> · <a href="https://config.meshcore.io/" target="_blank" rel="noopener noreferrer">MeshCore Config</a> · <a href="https://github.com/meshcore-dev/MeshCore/releases" target="_blank" rel="noopener noreferrer">official firmware releases</a>.</p>
+</section>
+<section><h2>What to include when asking for <em>help</em></h2>
+<p>A useful support report makes it possible to reproduce the problem without exposing private information. Include:</p>
+<ul>
+<li>Exact board/device model and region/country of operation.</li>
+<li>Firmware role and full firmware version/build identifier.</li>
+<li>Client app, app version, phone/computer operating system and connection method.</li>
+<li>Relevant RF preset/settings, without posting passwords, private keys or other secrets.</li>
+<li>What you expected, what actually happened, when it started, and the steps that reproduce it.</li>
+<li>Whether the issue occurs with one device or multiple known-good devices, and what has already been tried.</li>
+</ul>
+<p>Use the project's <a href="https://github.com/meshcore-dev/MeshCore/issues" target="_blank" rel="noopener noreferrer">official issue tracker</a> for suspected firmware bugs. Search existing issues first and follow the project's reporting guidance.</p>
+</section>
+<section><h2>Sources and <em>editorial notes</em></h2>
+<ul>
+<li><a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">MeshCore official FAQ</a> — setup, roles, server administration and troubleshooting.</li>
+<li><a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener noreferrer">MeshCore official repository</a> — project overview, firmware roles and connection options.</li>
+<li><a href="https://github.com/meshcore-dev/MeshCore/releases" target="_blank" rel="noopener noreferrer">MeshCore official releases</a> — firmware release history.</li>
+<li><a href="https://flasher.meshcore.io/" target="_blank" rel="noopener noreferrer">MeshCore official flasher</a> and <a href="https://config.meshcore.io/" target="_blank" rel="noopener noreferrer">configuration tool</a>.</li>
+</ul>
+<p>Field Lab Media is an independent educational publisher and is not affiliated with MeshCore. This page summarizes public project documentation in original wording; it does not reproduce project code or claim independent device testing. Firmware and regulatory details can change, so verify current official guidance before operating or modifying equipment.</p>
+<p>Related FLM pages: <a href="/meshcore-guide/">MeshCore setup guide</a> · <a href="/meshcore-node-planner/">MeshCore Node Planner</a> · <a href="/antenna-field-guide/">Antenna Field Guide</a> · <a href="/communications-help/">Communications Help Center</a>.</p>
+</section>
+</main>
+<footer><p><strong>FIELD LAB MEDIA</strong> · Practical radio and field technology education.</p><p><a href="/">Home</a> · <a href="/resources/">Free tools</a> · <a href="/review-standards/">Review standards</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p><p>© 2026 Field Lab Media.</p></footer>
+</body></html>
