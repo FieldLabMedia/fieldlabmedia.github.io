@@ -41,6 +41,7 @@
 <tr><td>Network planning</td><td>Can use participating client and router-style nodes; follow current role guidance and avoid assigning specialized roles without a reason.</td><td>Plan around dedicated repeaters and their placement, plus the local companion and room-server network.</td></tr>
 <tr><td>Messages</td><td>Supports channel broadcasts and direct messages, with acknowledgements and routing behavior documented by the project.</td><td>Supports group/channel traffic and direct messages; the project describes a hybrid approach that can learn paths for direct traffic.</td></tr>
 <tr><td>Stored messages</td><td>Do not assume an ordinary mesh node stores messages for offline users.</td><td>Room Servers provide a separate store-and-forward message service so users can retrieve missed posts later. Current MeshCore guidance treats Room Server and Repeater as separate firmware roles; plan separate devices for those functions unless current official documentation explicitly says otherwise.</td></tr>
+<tr><td>Regional radio settings</td><td>Use the correct Meshtastic region and compatible modem preset for your location.</td><td>Use the current MeshCore regional preset and local community coordination; do not assume a Meshtastic preset or generic 915 MHz label is interchangeable.</td></tr>
 <tr><td>Internet connection</td><td>A local radio mesh does not require internet; an optional MQTT module can bridge selected traffic to internet-connected infrastructure.</td><td>Local radio messaging does not require internet; management and client options depend on the firmware and app being used.</td></tr>
 <tr><td>Interoperability</td><td colspan="2">Meshtastic and MeshCore are separate protocols. A device running one does not directly exchange mesh messages with a device running the other.</td></tr>
 </tbody></table></div>
@@ -65,7 +66,8 @@
 </section>
 <section><h2>Can the same radio run both?</h2>
 <p>Some hardware models are supported by both projects, but support is model- and firmware-specific. Check each project's current device list and exact hardware revision before flashing. A device normally runs one firmware at a time; switching projects requires reflashing and can erase settings or stored data. Back up anything important first and follow the relevant project's instructions.</p>
-<p>Using the same frequency band does not make the protocols interoperable. Agree on one network with the people you need to reach, and configure the correct region and radio settings for your country.</p>
+<p>Using the same frequency band does not make the protocols interoperable. Their radio presets may also differ even when both are described as 915 MHz systems. MeshCore’s current FAQ lists a USA/Canada recommended preset of 910.525 MHz, SF7, BW62.5, CR5; that recommendation can change, so use the current MeshCore app or flasher preset and coordinate with your local network rather than copying settings from an older guide.</p>
+<p>MeshCore’s current setup guidance says one supported Companion device can join nearby users. If there are few users nearby, two Companion devices can form a small local setup. A dedicated Repeater may help extend an established local network, but it needs a suitable, permitted site and a realistic power and maintenance plan.</p>
 </section>
 <section><h2>Privacy, security and emergency limitations</h2>
 <ul>
