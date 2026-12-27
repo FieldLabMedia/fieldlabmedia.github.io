@@ -38,7 +38,7 @@
 <div class="field"><label for="elements">Ground-plane radials</label><select id="elements"><option value="4">4 radials (recommended starting layout)</option><option value="3">3 radials</option><option value="6">6 radials</option></select><div class="hint">Used only for the ground-plane design.</div></div>
 </div>
 <div class="actions"><button class="btn" id="calculate" type="button">Calculate dimensions</button><button class="btn secondary" id="reset" type="button">Reset</button></div>
-<p class="hint">Frequency is entered in MHz. The calculator uses the center of your selected range for the starting dimensions and shows the range edges for context.</p>
+<p class="hint">Frequency is entered in MHz. The calculator uses the center of your selected range for the starting dimensions and shows the range edges and percentage span. A wider span is not a guarantee of acceptable match or performance across the range.</p>
 </div>
 <div id="results" class="panel results" aria-live="polite">
 <div class="eyebrow">02 / YOUR STARTING CUT LIST</div><h2 id="resultTitle">Calculated dimensions</h2>
@@ -101,7 +101,8 @@ function calculate(shouldScroll=true){
  const typeNames={dipole:"Half-wave dipole",ground:"Quarter-wave ground-plane vertical",yagi:"Three-element Yagi-Uda",five8:"5/8-wave vertical radiator"};
  $("resultTitle").textContent=typeNames[type]+" · "+fmt(mid,4)+" MHz center";
  $("metrics").replaceChildren();$("cutlist").replaceChildren();
- const metrics=[["Center frequency",fmt(mid,4)+" MHz"],["Wavelength",len(lambda,unit)],["Low / high edge",fmt(lo,4)+" / "+fmt(hi,4)+" MHz"],["Quarter wavelength",len(quarter,unit)]];
+ const span=hi-lo,spanPct=span/mid*100;
+ const metrics=[["Center frequency",fmt(mid,4)+" MHz"],["Wavelength",len(lambda,unit)],["Low / high edge",fmt(lo,4)+" / "+fmt(hi,4)+" MHz"],["Frequency span",fmt(span,4)+" MHz ("+fmt(spanPct,2)+"%)"],["Quarter wavelength",len(quarter,unit)]];
  metrics.forEach(([a,b])=>{const d=document.createElement("div");d.className="metric";const s=document.createElement("small");s.textContent=a;const v=document.createElement("strong");v.textContent=b;d.append(s,v);$("metrics").append(d)});
  let caveat="";
  if(type==="dipole"){
@@ -140,6 +141,7 @@ $("calculate").addEventListener("click",calculate);
 $("print").addEventListener("click",()=>window.print());
 $("reset").addEventListener("click",()=>{$("antennaType").value="dipole";$("units").value="in";$("preset").value="custom";$("fmin").value="462.5625";$("fmax").value="467.7125";$("elements").value="4";$("results").classList.remove("show")});
 $("preset").addEventListener("change",()=>{const v=presets[$("preset").value];if(v){$("fmin").value=v[0];$("fmax").value=v[1]}});
+["fmin","fmax"].forEach(id=>$(id).addEventListener("input",()=>{$("preset").value="custom"}));
 calculate(false);
 })();
 </script>
