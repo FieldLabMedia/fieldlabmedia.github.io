@@ -82,3 +82,20 @@ For each source, record:
 - Refresh schedule and stale-data threshold:
 - Reviewer, decision date, and approval status:
 - Removal/correction contact and procedure:
+
+## Initial authoritative references reviewed
+
+These are research starting points. Their existence does not, by itself, approve every field or use case for ingestion.
+
+- FCC ULS dataset and licensing statement: https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4/about_data
+- FCC public access file documentation: https://wireless.fcc.gov/uls/documentation/pa_intro24.pdf
+- FCC discussion of ULS limitations, including that it is not real-time spectrum-use data and omits license-by-rule services: https://docs.fcc.gov/public/attachments/FCC-23-63A1.pdf
+- Open Repeater API and data-rights FAQ: https://www.openrepeater.org/api-docs
+- U.S. Coast Guard VHF channel reference: https://www.navcen.uscg.gov/us-vhf-channel-information
+- NOAA/NWS Weather Radio station coverage and outage information: https://www.weather.gov/nwr/coverage/stations
+- NOAA/NWS Weather Radio frequencies and marine information: https://www.weather.gov/marine/wxradio
+- FAA current 28-day NASR subscription portal: https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/
+- 18 U.S.C. § 2511 (current U.S. Code): https://uscode.house.gov/us/usc/t18/s2511/
+- 47 U.S.C. § 605 (current U.S. Code): https://uscode.house.gov/us/usc/t47/s605/
+
+**Research caution:** The federal statutes above contain detailed definitions, exceptions, and restrictions. Do not turn a short summary of them into a blanket statement that monitoring, recording, disclosure, or use of every unencrypted transmission is lawful. Connecticut-specific scanner/vehicle rules and launch-state rules remain a separate legal-review item.
