@@ -46,24 +46,14 @@ jobs:
               if ".git" in path.parts:
                   continue
               original = path.read_text(encoding="utf-8")
-              updated = re.sub(
-                  r"<!-- Cloudflare Web Analytics: hostname-specific -->.*?</script>\\s*",
-                  "", original, flags=re.I | re.S
-              )
-              updated = re.sub(
-                  r"<!-- Cloudflare Web Analytics[^>]*-->\\s*", "", updated, flags=re.I
-              )
-              updated = re.sub(
-                  r"<script[^>]*src=['\"]https://static\\.cloudflareinsights\\.com/beacon\\.min\\.js['\"][^>]*></script>\\s*",
-                  "", updated, flags=re.I
-              )
-              updated = re.sub(r"\\n\\s*</body>", "</body>", updated, flags=re.I)
-              lower = updated.lower()
-              idx = lower.rfind("</body>")
+              updated = re.sub(r"<!-- Cloudflare Web Analytics: hostname-specific -->.*?</script>\s*", "", original, flags=re.I | re.S)
+              updated = re.sub(r"<!-- Cloudflare Web Analytics[^>]*-->\s*", "", updated, flags=re.I)
+              updated = re.sub(r"<script[^>]*src=['\"]https://static.cloudflareinsights.com/beacon.min.js['\"][^>]*></script>\s*", "", updated, flags=re.I)
+              idx = updated.lower().rfind("</body>")
               if idx >= 0:
-                  updated = updated[:idx] + snippet + "\\n" + updated[idx:]
+                  updated = updated[:idx] + snippet + "\n" + updated[idx:]
               else:
-                  updated += "\\n" + snippet
+                  updated += "\n" + snippet
               if updated != original:
                   path.write_text(updated, encoding="utf-8")
                   changed.append(str(path))
