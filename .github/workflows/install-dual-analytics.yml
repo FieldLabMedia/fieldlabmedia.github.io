@@ -16,27 +16,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Install the correct analytics beacon for each hostname
+      - name: Install hostname-specific analytics before closing body tag
         shell: bash
         run: |
           python3 <<'PY'
           from pathlib import Path
           import re
-          tokens = {
-              "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
-              "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b",
-          }
-          changed = []
-          block = re.compile(r"<!-- Cloudflare Web Analytics(?::[^>]*)? -->.*?<script[^>]*data-cf-beacon=['\"][^'\"]*['\"][^>]*></script>\s*(?:<!-- End Cloudflare Web Analytics -->)?", re.I | re.S)
-          token_pattern = re.compile(r"data-cf-beacon=['\"]\{[^'\"]*token[^'\"]*['\"]", re.I)
-          for path in Path(".").rglob("*.html"):
-              if ".git" in path.parts:
-                  continue
-              original = path.read_text(encoding="utf-8")
-              updated = block.sub("", original)
-              # Remove any previous FLM beacon variants, including the obsolete token.
-              updated = re.sub(r"<script[^>]*src=['\"]https://static\.cloudflareinsights\.com/beacon\.min\.js['\"][^>]*></script>\s*", "", updated, flags=re.I)
-              snippet = """
+          snippet = """
           <!-- Cloudflare Web Analytics: hostname-specific -->
           <script>
           (function () {
@@ -55,20 +41,38 @@ jobs:
           })();
           </script>
           """
-              if "hostname-specific" not in updated:
-                  if re.search(r"</body\\s*>", updated, re.I):
-                      updated = re.sub(r"</body\\s*>", snippet + "\\n</body>", updated, count=1, flags=re.I)
-                  else:
-                      updated += "\\n" + snippet
+          changed = []
+          for path in Path(".").rglob("*.html"):
+              if ".git" in path.parts:
+                  continue
+              original = path.read_text(encoding="utf-8")
+              updated = re.sub(
+                  r"<!-- Cloudflare Web Analytics: hostname-specific -->.*?</script>\\s*",
+                  "", original, flags=re.I | re.S
+              )
+              updated = re.sub(
+                  r"<!-- Cloudflare Web Analytics[^>]*-->\\s*", "", updated, flags=re.I
+              )
+              updated = re.sub(
+                  r"<script[^>]*src=['\"]https://static\\.cloudflareinsights\\.com/beacon\\.min\\.js['\"][^>]*></script>\\s*",
+                  "", updated, flags=re.I
+              )
+              updated = re.sub(r"\\n\\s*</body>", "</body>", updated, flags=re.I)
+              lower = updated.lower()
+              idx = lower.rfind("</body>")
+              if idx >= 0:
+                  updated = updated[:idx] + snippet + "\\n" + updated[idx:]
+              else:
+                  updated += "\\n" + snippet
               if updated != original:
                   path.write_text(updated, encoding="utf-8")
                   changed.append(str(path))
-          print(f"Updated {len(changed)} HTML files with hostname-specific tracking")
+          print(f"Installed hostname-aware analytics on {len(changed)} HTML pages")
           if changed:
               import subprocess
               subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
               subprocess.run(["git", "config", "user.email", "41898282+users.noreply.github.com"], check=True)
               subprocess.run(["git", "add", "-A"], check=True)
-              subprocess.run(["git", "commit", "-m", "Separate Cloudflare analytics by hostname [skip ci]"], check=True)
+              subprocess.run(["git", "commit", "-m", "Place hostname-specific analytics before body close [skip ci]"], check=True)
               subprocess.run(["git", "push"], check=True)
           PY
