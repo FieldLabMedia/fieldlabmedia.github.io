@@ -78,7 +78,8 @@ section{padding:32px 24px;border-top:1px solid var(--line)}.grid{display:grid;gr
       '',
       'Details and proposed terms:',
       data.get('message')
-    ].join('\n');
+    ].join('
+');
     var link='mailto:fieldlabmedia@gmail.com?subject='+encodeURIComponent('FLM '+data.get('type')+' — '+data.get('company'))+'&body='+encodeURIComponent(body);
     window.location.href=link;
   });
@@ -86,6 +87,7 @@ section{padding:32px 24px;border-top:1px solid var(--line)}.grid{display:grid;gr
 </script></section>
 <section><div class="eyebrow">CONTACT</div><h2>Tell us what you have in mind.</h2><p>Please include your company, product or program, official product page, the type of collaboration you are proposing and any relevant terms or deadlines.</p><p><a class="button" href="mailto:fieldlabmedia@gmail.com?subject=Field%20Lab%20Media%20Partnership%20Inquiry">fieldlabmedia@gmail.com</a></p><p class="small">FLM does not publish private account credentials or accept unsolicited requests for passwords, recovery codes or authentication tokens.</p></section>
 </main><footer><strong>FIELD LAB MEDIA</strong><p><a href="/">Home</a> · <a href="/field-topics/">Field Topics</a> · <a href="/gear/">Gear</a> · <a href="/review-standards/">Review Standards</a></p><p>Independent field technology education. Verify current product documentation, laws and safety requirements before use.</p></footer>
+
 
 
 <!-- Cloudflare Web Analytics: hostname-specific -->
@@ -107,4 +109,5 @@ section{padding:32px 24px;border-top:1px solid var(--line)}.grid{display:grid;gr
 </script>
 
 </body></html>
-\n
+
+
