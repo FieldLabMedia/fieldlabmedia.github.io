@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>GMRS, Radio Communications &amp; Field Tools | Field Lab Media</title>
+<title>GMRS, Meshtastic, MeshCore &amp; Radio Field Tools | FLM</title>
 <style>
 :root{--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#aab6c2;--cyan:#48dce9;--line:#34414e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}
@@ -66,8 +66,21 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer
 @media(max-width:650px){header{align-items:flex-start;flex-direction:column}.hero{padding:56px 24px}.cards{grid-template-columns:1fr}}
 
 main p a, main li a, main td a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+
+/* Homepage guided next steps */
+.next-steps{margin:8px 0 34px;padding:26px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#18242e,#121b24)}
+.next-steps h2{margin:4px 0 8px}.next-steps .section-intro{margin-bottom:18px}
+.next-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.next-step-card{display:block;padding:17px;border:1px solid #3a4c59;border-radius:12px;background:#101a23;color:var(--text);min-height:138px}
+.next-step-card strong{display:block;color:var(--cyan);font-size:16px;margin-bottom:6px}
+.next-step-card span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.next-step-card:hover{border-color:var(--cyan);text-decoration:none;transform:translateY(-2px)}
+.next-step-footer{margin:16px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:760px){.next-step-grid{grid-template-columns:1fr 1fr}.next-steps{padding:18px}}
+@media(max-width:460px){.next-step-grid{grid-template-columns:1fr}}
+
 </style>
-<meta name="description" content="Practical GMRS, amateur radio, Meshtastic and MeshCore guides, antenna resources, free radio-planning tools and independent equipment research.">
+<meta name="description" content="Practical GMRS, amateur radio, Meshtastic and MeshCore guides, antenna calculators, free field-planning tools and source-backed setup advice from Field Lab Media.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.com/">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -111,6 +124,22 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 <article class="mission-card"><span class="mission-number">02 / OFF-GRID MESSAGING</span><h3>Build a LoRa mesh network</h3><p>Compare Meshtastic and MeshCore, plan nodes and power, then test the actual path between locations.</p><a class="card-link" href="/meshtastic-vs-meshcore/">Compare the two systems →</a><a class="mission-sub" href="/meshtastic-node-planner/">Plan Meshtastic nodes</a><a class="mission-sub" href="/meshcore-node-planner/">Plan MeshCore nodes</a></article>
 <article class="mission-card"><span class="mission-number">03 / BUILD &amp; TROUBLESHOOT</span><h3>Set up my radio station</h3><p>Choose a service, check the rules, plan the antenna and feedline, and work through problems methodically.</p><a class="card-link" href="/communications/">Build a communications plan →</a><a class="mission-sub" href="/antenna-builder/">Calculate antenna dimensions</a><a class="mission-sub" href="/swr-troubleshooter/">Troubleshoot SWR</a></article>
 </div></section>
+
+<section class="next-steps" aria-labelledby="next-steps-title">
+  <div class="eyebrow">GOOD PLACES TO GO NEXT</div>
+  <h2 id="next-steps-title">Turn a quick visit into a <em>working plan.</em></h2>
+  <p class="section-intro">Choose a guide or tool based on what brought you here. Each path connects the explanation to a practical next step.</p>
+  <div class="next-step-grid">
+    <a class="next-step-card" href="/gmrs-guide/"><strong>New to GMRS?</strong><span>Start with licensing, channels, repeaters, antennas and a sensible first setup.</span></a>
+    <a class="next-step-card" href="/meshtastic-guide/"><strong>Building a LoRa mesh?</strong><span>Learn node roles, regional settings, placement, power and field testing.</span></a>
+    <a class="next-step-card" href="/meshtastic-vs-meshcore/"><strong>Choosing MeshCore or Meshtastic?</strong><span>Compare how the systems work, then open the matching node planner.</span></a>
+    <a class="next-step-card" href="/antenna-field-guide/"><strong>Improving antenna performance?</strong><span>Understand antenna types, installation, feedline loss and practical tradeoffs.</span></a>
+    <a class="next-step-card" href="/portable-power/"><strong>Planning off-grid power?</strong><span>Estimate loads, battery capacity, solar input and operating time.</span></a>
+    <a class="next-step-card" href="/drones/"><strong>Exploring field technology?</strong><span>Browse drone systems, sensors, mission planning and equipment guidance.</span></a>
+  </div>
+  <p class="next-step-footer">Need a direct answer? Visit the <a href="/communications-help/">Communications Help Center</a> or browse every guide and calculator in the <a href="/resources/">Free Resource Center</a>.</p>
+</section>
+
 <section id="resources"><div class="eyebrow">THE FIELD LAB TOOLBOX</div><h2>What are you working on <em>today?</em></h2>
 <p class="section-intro">Start with a problem, not a product. Find a clear guide, open a free calculator or build a field plan. Every tool is designed to help you make the next decision with more confidence.</p>
 <div class="resource-search" role="search" aria-label="Find a Field Lab resource">
