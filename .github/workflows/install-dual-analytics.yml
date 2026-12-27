@@ -46,6 +46,7 @@ jobs:
               if ".git" in path.parts:
                   continue
               original = path.read_text(encoding="utf-8")
+              original = original.replace("\\n", "\n")
               updated = re.sub(r"<!-- Cloudflare Web Analytics: hostname-specific -->.*?</script>\s*", "", original, flags=re.I | re.S)
               updated = re.sub(r"<!-- Cloudflare Web Analytics[^>]*-->\s*", "", updated, flags=re.I)
               updated = re.sub(r"<script[^>]*src=['\"]https://static.cloudflareinsights.com/beacon.min.js['\"][^>]*></script>\s*", "", updated, flags=re.I)
@@ -64,5 +65,6 @@ jobs:
               subprocess.run(["git", "config", "user.email", "41898282+users.noreply.github.com"], check=True)
               subprocess.run(["git", "add", "-A"], check=True)
               subprocess.run(["git", "commit", "-m", "Place hostname-specific analytics before body close [skip ci]"], check=True)
+              subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
               subprocess.run(["git", "push"], check=True)
           PY
