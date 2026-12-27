@@ -40,8 +40,7 @@ function exportKind(k,name){dl("flm-"+name+".csv",csv([defs[k].map(f=>f[1]),...d
 $("csvContacts").onclick=()=>exportKind("contacts","contacts");$("csvRadios").onclick=()=>exportKind("radios","radio-records");$("csvDocs").onclick=()=>exportKind("docs","documents-index");$("print").onclick=()=>print();
 render();const p=db.plan||{};["meeting","alternate","outOfArea","checkin","notes"].forEach(k=>{const el=$("planForm").elements[k];if(el)el.value=p[k]||"";});
 })();
-</script></body></html>
-\n
+</script>
 <!-- Cloudflare Web Analytics: hostname-specific -->
 <script>
 (function () {
@@ -59,3 +58,6 @@ render();const p=db.plan||{};["meeting","alternate","outOfArea","checkin","notes
   document.head.appendChild(beacon);
 })();
 </script>
+
+</body></html>
+\n
