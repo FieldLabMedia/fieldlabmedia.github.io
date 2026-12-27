@@ -52,6 +52,11 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1.08;letter-spacing:-2px;margin:14
 .resource-search input:focus{outline:3px solid var(--cyan);outline-offset:2px}
 .resource-search p{font-size:13px;margin:8px 0 0}
 .resource-search #resource-search-count{color:var(--cyan);font-weight:bold}
+.resource-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.resource-filters button{appearance:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#111b25;color:var(--text);font:600 12px/1.2 Arial,sans-serif;cursor:pointer}
+.resource-filters button:hover,.resource-filters button[aria-pressed="true"]{border-color:var(--cyan);background:#48dce91a;color:var(--cyan)}
+.resource-filters button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+#resource-no-results{display:none;padding:18px;background:var(--panel);border:1px dashed var(--line);border-radius:8px}
 .resource-card-hidden{display:none!important}
 section{padding:50px 24px;border-top:1px solid var(--line)}h2{font-size:clamp(29px,4vw,43px);line-height:1.2;margin:10px 0 18px}p{color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{background:var(--panel);border:1px solid var(--line);padding:22px}
@@ -103,8 +108,10 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 <div class="resource-search" role="search" aria-label="Find a Field Lab resource">
 <label for="resource-search">Find a guide, tool or topic</label>
 <input id="resource-search" type="search" placeholder="Try “antenna”, “GMRS”, “coax”, “offline maps”…" autocomplete="off" aria-describedby="resource-search-help">
-<p id="resource-search-help">Search the resources below by topic or tool name. Clear the search to see everything.</p>
+<div class="resource-filters" aria-label="Quick resource filters"><button type="button" data-query="" aria-pressed="true">All resources</button><button type="button" data-query="GMRS" aria-pressed="false">GMRS</button><button type="button" data-query="antenna" aria-pressed="false">Antennas</button><button type="button" data-query="Meshtastic" aria-pressed="false">Meshtastic</button><button type="button" data-query="MeshCore" aria-pressed="false">MeshCore</button><button type="button" data-query="terrain" aria-pressed="false">Terrain &amp; maps</button><button type="button" data-query="power" aria-pressed="false">Power</button><button type="button" data-query="offline" aria-pressed="false">Offline tools</button></div>
+<p id="resource-search-help">Search by topic or tap a category. Clear the search or choose All resources to reset.</p>
 <p id="resource-search-count" aria-live="polite">Showing all resources</p>
+<p id="resource-no-results" role="status">No matching resources yet. Try a broader term or choose All resources.</p>
 </div>
 <div class="cards">
 <article><h3>Offline Field Library</h3><p>Prepare a personal offline binder for a Raspberry Pi go-box: contacts, radio records, map and document indexes, and an emergency quick plan.</p><a class="card-link" href="/offline-field-library/">Build your offline field library →</a></article>
@@ -169,10 +176,12 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
   const input = document.getElementById("resource-search");
   const grid = document.querySelector("#resources .cards");
   const count = document.getElementById("resource-search-count");
+  const noResults = document.getElementById("resource-no-results");
+  const filters = Array.from(document.querySelectorAll(".resource-filters button[data-query]"));
   if (!input || !grid || !count) return;
   const cards = Array.from(grid.querySelectorAll("article"));
   const normalize = value => value.toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
-  input.addEventListener("input", () => {
+  const applyFilter = () => {
     const query = normalize(input.value.trim());
     let visible = 0;
     cards.forEach(card => {
@@ -181,7 +190,14 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
       if (matches) visible++;
     });
     count.textContent = query ? `Showing ${visible} of ${cards.length} resources` : "Showing all resources";
-  });
+    if (noResults) noResults.style.display = visible ? "none" : "block";
+    filters.forEach(button => button.setAttribute("aria-pressed", String(normalize(button.dataset.query) === query)));
+  };
+  input.addEventListener("input", applyFilter);
+  filters.forEach(button => button.addEventListener("click", () => {
+    input.value = button.dataset.query || "";
+    applyFilter();
+  }));
 })();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
