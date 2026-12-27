@@ -108,6 +108,23 @@
 <div class="panel"><h3>MeshCore Node Planner &amp; Field Log</h3><p>Record the Companion, Repeater or Room Server role, hardware and firmware, regional settings, antenna and site details, power plan, permissions and field-test results.</p><p><a href="/meshcore-node-planner/">Open the free MeshCore Node Planner →</a></p></div>
 <p>Related FLM resources: <a href="/meshcore-troubleshooting/">MeshCore troubleshooting checklist</a> · <a href="/antenna-field-guide/">antenna types and installation fundamentals</a> · <a href="/coax-loss-calculator/">coax loss calculator</a> · <a href="/portable-power/">portable and off-grid power planning</a> · <a href="/communications-help/">communications help center</a>.</p>
 </section>
+<section id="meshcore-faq"><h2>MeshCore questions, answered</h2>
+<div class="faq">
+<h3>Does MeshCore need the internet or cellular service?</h3>
+<p>MeshCore radio messaging can operate over a local LoRa network without cellular service or an internet connection. That does not mean every message will reach every node: compatible settings and a working radio path through reachable nodes are still required. Some companion apps or services may use internet access for separate features.</p>
+<h3>Is MeshCore compatible with Meshtastic?</h3>
+<p>No. MeshCore and Meshtastic are separate projects with different protocols. Similar LoRa hardware or use of the same regional frequency band does not make their mesh messages interoperable. See our <a href="/meshtastic-vs-meshcore/">MeshCore vs. Meshtastic comparison</a> for the practical differences.</p>
+<h3>What is the difference between a Companion, Repeater and Room Server?</h3>
+<p>A Companion is the user-facing node, commonly connected to a phone. A Repeater forwards network traffic to extend connectivity between reachable nodes. A Room Server stores posts so users can retrieve messages they missed. These roles serve different purposes; a Room Server is not a substitute for dedicated repeater infrastructure.</p>
+<h3>Can I use any LoRa board with MeshCore?</h3>
+<p>No. Hardware support depends on the exact board, radio, hardware revision and firmware release. Check the <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">official MeshCore FAQ</a> and <a href="https://github.com/meshcore-dev/MeshCore/releases" target="_blank" rel="noopener noreferrer">release notes</a> before buying or flashing a device.</p>
+<h3>Which frequency or regional preset should I choose in the United States?</h3>
+<p>Use a configuration intended for your country and verify that the device, frequency, bandwidth, transmit power, antenna and operating conditions comply with the applicable rules. Do not copy another country's preset or assume a community default is legal everywhere. In the United States, unlicensed operation must meet the relevant FCC Part 15 requirements; amateur-radio operation has separate Part 97 requirements and licensing conditions.</p>
+<h3>How do I know whether MeshCore will work where I live?</h3>
+<p>Check whether compatible users and repeaters are active in your area before buying infrastructure. Then test with another compatible node and record the devices, firmware versions, regional settings, antenna placement and conditions. A map marker, advertised coverage circle or theoretical range estimate is not proof of service at your location. The <a href="/meshcore-node-planner/">MeshCore Node Planner</a> and <a href="/meshcore-troubleshooting/">troubleshooting guide</a> can help organize a deployment and diagnose problems.</p>
+</div>
+<p class="note">These answers summarize project documentation and general U.S. regulatory distinctions. Confirm current hardware support, firmware behavior and applicable rules before transmitting.</p>
+</section>
 <section class="sources"><h2>Primary sources and further reading</h2>
 <ul>
 <li><a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">MeshCore official FAQ — getting started, device roles and server administration</a></li>
