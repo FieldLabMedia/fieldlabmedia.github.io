@@ -54,6 +54,15 @@
 <div class="profile-grid"><div class="profile"><strong>Terrain elevation profile</strong><div id="profileChart" class="small muted">Select a candidate and build a profile.</div></div><div class="profile"><strong>Path assessment</strong><div id="pathSummary" class="small muted">A path assessment will appear here. It accounts for sampled terrain and a simplified Earth-curvature model, not buildings or vegetation.</div><button class="btn secondary" id="exportReportBtn" hidden type="button">Save field report (.html)</button></div></div>
 </section>
 <section class="panel">
+<h2>3. Turn terrain findings into a <em>mesh deployment plan.</em></h2>
+<p>Use the terrain profile as an early screening step, then document the actual device, antenna, power and local network requirements. A high point is only a candidate: confirm site permission, safe access, mounting limits, weather exposure and a real-world link test before installing anything.</p>
+<div class="workflow-grid">
+<div><h3>Meshtastic</h3><p>Record the device, current firmware, regional preset, node role, antenna, power plan and test results. Meshtastic and MeshCore are separate systems; their settings and networks are not interchangeable.</p><a href="/meshtastic-node-planner/">Open the free Meshtastic Node Planner →</a></div>
+<div><h3>MeshCore</h3><p>Plan Companion, Repeater or Room Server roles against the local MeshCore network. Confirm supported hardware, firmware, regional settings and nearby operator coordination before selecting infrastructure.</p><a href="/meshcore-node-planner/">Open the free MeshCore Node Planner →</a></div>
+</div>
+<p class="small muted">For a broader radio-path estimate, compare with the <a href="/radio-coverage-mapper/">Terrain-Aware Radio Coverage Mapper</a>. It is a simplified model, not a measured signal map or guaranteed coverage boundary.</p>
+</section>
+<section class="panel">
 <h2>How to interpret <em>the results.</em></h2>
 <ul>
 <li><strong>Ground elevation:</strong> USGS 3DEP bare-earth elevation, not the height of a rooftop, tower, tree or antenna.</li>
