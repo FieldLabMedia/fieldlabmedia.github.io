@@ -12,6 +12,26 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 header,main,footer{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:20px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--text)}.logo{width:54px;height:54px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:bold}
 .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--text);font-size:13px}
+.hero{padding:68px 24px 56px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:34px;align-items:center;position:relative;overflow:hidden}
+.hero-copy{position:relative;z-index:1}.hero h1{max-width:760px}.hero .lead{max-width:690px}
+.hero-visual{background:linear-gradient(145deg,#1c303b,#111b25 68%);border:1px solid #3b6570;border-radius:18px;padding:22px;box-shadow:0 18px 50px #0006;position:relative;isolation:isolate}
+.hero-visual:before{content:"";position:absolute;inset:12px;border:1px solid #48dce933;border-radius:12px;pointer-events:none}
+.signal-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.signal-status{color:#8af0c4}.signal-art{height:174px;position:relative;display:grid;place-items:center;margin:10px 0}
+.signal-art:before,.signal-art:after{content:"";position:absolute;border:1px solid #48dce966;border-radius:50%;width:130px;height:130px;box-shadow:0 0 35px #48dce922}
+.signal-art:after{width:190px;height:190px;border-style:dashed;opacity:.65}
+.signal-core{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#48dce91a;border:2px solid var(--cyan);color:var(--cyan);font-size:23px;font-weight:800;box-shadow:0 0 35px #48dce944;z-index:1}
+.signal-line{position:absolute;width:100%;height:1px;background:linear-gradient(90deg,transparent,#48dce977,transparent);transform:rotate(-24deg)}
+.signal-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.signal-metrics div{background:#0b141caa;border:1px solid #344d5a;border-radius:8px;padding:10px}
+.signal-metrics strong{display:block;color:var(--text);font-size:13px}.signal-metrics span{font-size:10px;color:var(--muted)}
+.quick-launch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px}
+.quick-launch a{display:flex;align-items:center;gap:10px;padding:13px 14px;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--text);font-weight:bold;font-size:13px;transition:transform .18s,border-color .18s}
+.quick-launch a:hover{transform:translateY(-3px);border-color:var(--cyan);text-decoration:none}
+.quick-icon{width:32px;height:32px;display:grid;place-items:center;background:#48dce91a;border-radius:8px;color:var(--cyan);font-size:17px;flex:none}
+.section-intro{max-width:760px}.section-kicker{font-size:12px;color:var(--cyan);letter-spacing:2px;font-weight:bold}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:22px}.hero-visual{max-width:520px}.quick-launch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.quick-launch a{padding:11px 9px;font-size:12px}.signal-art{height:150px}.signal-art:after{width:165px;height:165px}}
 .hero{padding:82px 24px 70px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:bold}
 h1{font-size:clamp(42px,7vw,72px);line-height:1.08;letter-spacing:-2px;margin:14px 0}h1 em,h2 em{color:var(--cyan);font-style:normal}
 .lead{font-size:19px;color:var(--muted);max-width:720px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
@@ -53,15 +73,18 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fieldlabmedia.com/#organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},{"@type":"WebSite","@id":"https://fieldlabmedia.com/#website","name":"Field Lab Media","url":"https://fieldlabmedia.com/","publisher":{"@id":"https://fieldlabmedia.com/#organization"}},{"@type":"WebPage","@id":"https://fieldlabmedia.com/#webpage","name":"GMRS, Radio Communications & Field Tools | Field Lab Media","description":"Practical GMRS, Meshtastic, antenna and emergency communications guides, plus free radio-planning tools and field-tested equipment notes.","url":"https://fieldlabmedia.com/","isPartOf":{"@id":"https://fieldlabmedia.com/#website"},"publisher":{"@id":"https://fieldlabmedia.com/#organization"}}]}</script>
 </head><body>
 <header><a class="brand" href="/"><span class="logo">FLM</span><span><strong>FIELD LAB MEDIA</strong><small>RADIO · MAPPING · OFF-GRID FIELD TECHNOLOGY</small></span></a>
-<nav aria-label="Main navigation"><a href="/resources/">Resource Center</a><a href="/situational-awareness/">Situational Awareness</a><a href="/data-sources/">Data &amp; Accuracy</a><a href="#resources">Guides</a><a href="/field-topics/">Field Topics</a><a href="/communications/">Communications</a><a href="/meshtastic-guide/">Meshtastic</a><a href="/antenna-field-guide/">Antennas</a><a href="/gmrs-guide/">GMRS</a><a href="/communications-help/">Radio Q&amp;A</a><a href="/field-glossary/">Glossary</a><a href="/gear/">Gear</a><a href="/checklist/">Checklist</a><a href="/feedback/">Feedback</a><a href="#contact">Contact</a></nav></header>
+<nav aria-label="Main navigation"><a href="/resources/">Free Tools</a><a href="/gmrs-guide/">GMRS</a><a href="/antenna-field-guide/">Antennas</a><a href="/meshtastic-guide/">Mesh Networks</a><a href="/communications-help/">Radio Q&amp;A</a><a href="/gear/">Gear</a><a href="/feedback/">Feedback</a></nav></header>
 <main>
-<section class="hero"><div class="eyebrow">INDEPENDENT TECHNOLOGY MEDIA</div>
-<h1>Practical Radio Communications &amp; Field Technology</h1>
-<p class="lead">Start with practical GMRS, Meshtastic, antennas and emergency communications. Use free radio-planning tools, clear technical guides and honest equipment notes to build a system that fits your needs—then explore drones, field power and preparedness.</p>
-<div class="actions"><a class="button" href="#resources">EXPLORE FIELD GUIDES</a><a class="button secondary" href="/checklist/#get-checklist">GET THE FREE CHECKLIST + FIELD UPDATES</a><a class="button secondary" href="/communications-planner/">OPEN RADIO PLANNER</a><a class="button secondary" href="/gear/#buying-guide">COMPARE FIELD EQUIPMENT</a><a class="button secondary" href="https://youtube.com/@fieldlabmedia" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
-<p>RADIO & MESH NETWORKS · AERIAL DRONES · MONITORING & SURVEILLANCE · FIELD EQUIPMENT · PREPAREDNESS</p></section>
-<section id="resources"><div class="eyebrow">START HERE</div><h2>Practical knowledge for <em>real-world setups.</em></h2>
-<p>Choose a topic to get started. Learn how the equipment works, what its limitations are, and which decisions matter before you build or buy.</p>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">INDEPENDENT FIELD TECHNOLOGY · BUILT TO BE USEFUL</div>
+<h1>Know your gear.<br><em>Plan your signal.</em></h1>
+<p class="lead">Practical radio knowledge for the real world. Explore GMRS, antennas, Meshtastic and MeshCore, then use free tools to plan, calculate and troubleshoot your setup—with clear limits and sources.</p>
+<div class="actions"><a class="button" href="#resources">EXPLORE FREE TOOLS ↓</a><a class="button secondary" href="/communications/">BUILD A RADIO PLAN</a></div>
+<p>NO PAYWALLS · NO ACCOUNT REQUIRED FOR FIELD TOOLS · PRACTICAL, SOURCE-BACKED GUIDANCE</p></div>
+<div class="hero-visual" aria-label="Field Lab Media communications dashboard illustration"><div class="signal-head"><span>FIELD LINK / SYSTEM VIEW</span><span class="signal-status">● READY TO EXPLORE</span></div><div class="signal-art"><div class="signal-line"></div><div class="signal-core">FLM</div></div><div class="signal-metrics"><div><strong>GMRS</strong><span>VOICE LINKS</span></div><div><strong>LoRa</strong><span>MESH NETWORKS</span></div><div><strong>RF</strong><span>ANTENNA SYSTEMS</span></div></div></div>
+</section>
+<div class="quick-launch" aria-label="Popular starting points"><a href="/antenna-builder/"><span class="quick-icon">⌁</span><span>Antenna Builder</span></a><a href="/radio-site-finder/"><span class="quick-icon">⌖</span><span>Radio Site Finder</span></a><a href="/meshcore-node-planner/"><span class="quick-icon">▦</span><span>MeshCore Planner</span></a><a href="/gmrs-repeater-planning/"><span class="quick-icon">↗</span><span>GMRS Repeater Plan</span></a></div>
+<section id="resources"><div class="eyebrow">THE FIELD LAB TOOLBOX</div><h2>What are you working on <em>today?</em></h2>
+<p class="section-intro">Start with a problem, not a product. Find a clear guide, open a free calculator or build a field plan. Every tool is designed to help you make the next decision with more confidence.</p>
 <div class="resource-search" role="search" aria-label="Find a Field Lab resource">
 <label for="resource-search">Find a guide, tool or topic</label>
 <input id="resource-search" type="search" placeholder="Try “antenna”, “GMRS”, “coax”, “offline maps”…" autocomplete="off" aria-describedby="resource-search-help">
