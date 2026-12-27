@@ -30,8 +30,21 @@
 <p>In the meantime, our separate radio-planning tools remain available. Their elevation profiles are estimates for radio-path screening, not survey or engineering products.</p>
 <div class="links"><a href="/radio-site-finder/">Radio Site Finder</a><a href="/radio-planning/">Radio Planning Center</a><a href="/data-sources/">Data Sources &amp; Accuracy</a><a href="/content-standards/">Content &amp; Source Standards</a><a href="/">Home</a></div>
 </section></main></body></html>
-<!-- Cloudflare Web Analytics: github-pages -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "314594b491c340a0819749106c25d17b"}'></script>
-
-<!-- Cloudflare Web Analytics: custom-domain -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "34b4a13e505849ff86c6b9a0ee962009"}'></script>
+\n
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>

@@ -123,8 +123,21 @@
 </ul><p>Last reviewed: December 22, 2026. This reference is maintained as a living page; check the primary rules before relying on regulatory details.</p></section>
 </main><footer><p>Field Lab Media · Practical communications, field technology and independent equipment education.</p><p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/resources/">Resource Center</a></p></footer>
 </body></html>
-<!-- Cloudflare Web Analytics: github-pages -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "314594b491c340a0819749106c25d17b"}'></script>
-
-<!-- Cloudflare Web Analytics: custom-domain -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "34b4a13e505849ff86c6b9a0ee962009"}'></script>
+\n
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>

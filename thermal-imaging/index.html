@@ -103,8 +103,24 @@ header,main,footer{max-width:960px;margin:auto;padding:22px 24px}header{display:
 </section>
 </main>
 <footer><p><strong>FIELD LAB MEDIA</strong> · Independent technology education</p><p><a href="/">Home</a> · <a href="/field-topics/">Field Topics</a> · <a href="/review-standards/">Review standards</a> · <a href="mailto:fieldlabmedia@gmail.com">Contact</a></p><p>Educational information only. Verify current rules, product documentation and local guidance before acting.</p></footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314594b491c340a0819749106c25d17b"}'></script><!-- End Cloudflare Web Analytics -->
+
 </body>
 </html>
-<!-- Cloudflare Web Analytics: custom-domain -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "34b4a13e505849ff86c6b9a0ee962009"}'></script>
+\n
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>
