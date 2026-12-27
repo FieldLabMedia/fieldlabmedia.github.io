@@ -12,6 +12,13 @@ table{width:100%;border-collapse:collapse;margin:18px 0;background:var(--panel)}
 footer{border-top:1px solid var(--line);font-size:13px}.small{font-size:13px}
 @media(max-width:650px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}table{font-size:14px}}
 @media print{body{background:#fff;color:#111;font:11pt/1.45 Arial,sans-serif}header,footer,.no-print{display:none!important}main{max-width:none;padding:0}.hero,section{padding:12px 0;border-color:#bbb}p,li,td{color:#222}.panel,.note,table{background:#fff;border:1px solid #bbb;break-inside:avoid}h1,h2,h3,th{color:#111}a{color:#111;text-decoration:underline}.eyebrow{color:#333}}
+
+.goal-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 8px}
+.goal-paths a{display:block;padding:16px 18px;border:1px solid var(--line);background:var(--panel);border-radius:8px}
+.goal-paths strong{display:block;color:var(--text);margin-bottom:5px}
+.goal-paths span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:650px){.goal-paths{grid-template-columns:1fr}}
+
 </style>
 <meta name="description" content="Explore free GMRS, antenna, Meshtastic and MeshCore guides, radio calculators, SWR diagnostics, terrain planning and offline field tools from Field Lab Media.">
 <meta name="robots" content="index,follow">
@@ -37,6 +44,21 @@ footer{border-top:1px solid var(--line);font-size:13px}.small{font-size:13px}
 <header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resource Center</a><a href="/field-topics/">Field Topics</a><a href="/communications/">Communications</a><a href="/gear/">Gear</a><a href="/checklist/">Checklist</a><a href="/situational-awareness/">Situational Awareness</a><a href="/feedback/">Feedback</a></nav></header>
 <main>
 <div class="hero"><div class="eyebrow">FREE TOOLS · FIELD NOTES · PRACTICAL PLANNING</div><h1>The Field Lab <em>Resource Center.</em></h1><p class="lead">Useful planning tools for building, checking and maintaining real-world technology setups. Start with the job you need to do, record your assumptions, and verify equipment before relying on it.</p><a class="button no-print" href="#worksheets">EXPLORE FREE WORKSHEETS</a> <a class="button alt no-print" href="/field-topics/">EXPLORE FIELD TOPICS</a></div>
+
+<section aria-labelledby="goal-path-title">
+<div class="eyebrow">CHOOSE BY GOAL</div>
+<h2 id="goal-path-title">Where do you want to <em>start?</em></h2>
+<p>Use one of these guided routes if you are not sure which resource to open first.</p>
+<div class="goal-paths">
+<a href="/gmrs-guide/"><strong>Set up a GMRS radio</strong><span>Licensing, channels, repeaters, antennas and practical first steps.</span></a>
+<a href="/meshtastic-guide/"><strong>Build a Meshtastic network</strong><span>Node roles, regional settings, placement, power and field tests.</span></a>
+<a href="/meshtastic-vs-meshcore/"><strong>Choose a mesh system</strong><span>Compare Meshtastic and MeshCore before planning nodes.</span></a>
+<a href="/antenna-field-guide/"><strong>Understand antennas</strong><span>Compare antenna types, placement and feedline considerations.</span></a>
+<a href="/portable-power/"><strong>Plan off-grid power</strong><span>Estimate battery capacity, loads, solar input and runtime.</span></a>
+<a href="/communications-help/"><strong>Get a radio question answered</strong><span>Browse practical answers and follow links to deeper guides.</span></a>
+</div>
+</section>
+
 <section id="worksheets"><div class="eyebrow">FREE TOOLS · PLANNERS · WORKSHEETS</div><h2>Find the right <em>field tool.</em></h2><p>Search the free calculators, planners and printable references below. Most tools run in your browser; no account or payment is required. Use your browser’s Print command and choose “Save as PDF” when you want a copy.</p>
 <div class="panel" style="margin:18px 0"><label for="resourceSearch" style="display:block;font-weight:bold;margin-bottom:8px">Search tools and topics</label><input id="resourceSearch" type="search" autocomplete="off" placeholder="Try GMRS, antenna, SWR, coax, Meshtastic, MeshCore, terrain, battery…" style="width:100%;max-width:620px;padding:13px;border:1px solid var(--line);border-radius:4px;background:#0d131a;color:var(--text);font:inherit"><p id="resourceCount" class="small" role="status" aria-live="polite" style="margin:8px 0 0">Showing all tools and resources.</p></div>
 <div class="grid" id="resourceGrid">
