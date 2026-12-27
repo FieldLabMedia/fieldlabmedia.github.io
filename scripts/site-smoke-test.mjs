@@ -50,8 +50,8 @@ for (const file of htmlFiles) {
     const raw = decode(m[1]).trim();
     if (!raw || /^(?:https?:|mailto:|tel:|javascript:|data:|blob:|\/\/)/i.test(raw)) continue;
     let u;
-    try { u = new URL(raw, "https://fieldlabmedia.github.io/" + rel); } catch { fail(`${rel}: invalid local URL ${raw}`); continue; }
-    if (u.origin !== "https://fieldlabmedia.github.io") continue;
+    try { u = new URL(raw, "https://fieldlabmedia.com/" + rel); } catch { fail(`${rel}: invalid local URL ${raw}`); continue; }
+    if (u.origin !== "https://fieldlabmedia.com") continue;
     const target = routeToFile(u.pathname);
     if (!fs.existsSync(target)) { fail(`${rel}: missing local target ${raw}`); continue; }
     if (u.hash && target.endsWith(".html")) {
@@ -91,7 +91,7 @@ else {
   for (const rawUrl of sitemapUrls) {
     let u;
     try { u = new URL(rawUrl); } catch { fail(`invalid sitemap URL: ${rawUrl}`); continue; }
-    if (u.origin !== "https://fieldlabmedia.github.io") fail(`sitemap URL uses unexpected host or protocol: ${rawUrl}`);
+    if (u.origin !== "https://fieldlabmedia.com") fail(`sitemap URL uses unexpected host or protocol: ${rawUrl}`);
     if (seenSitemapUrls.has(rawUrl)) fail(`duplicate sitemap URL: ${rawUrl}`);
     seenSitemapUrls.add(rawUrl);
     sitemapPaths.add(u.pathname);
