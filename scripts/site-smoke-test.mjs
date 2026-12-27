@@ -44,6 +44,12 @@ for (const file of htmlFiles) {
   if (canonical) {
     if (canonicalOwners.has(canonical)) fail(`duplicate canonical ${canonical}: ${canonicalOwners.get(canonical)} and ${rel}`);
     canonicalOwners.set(canonical, rel);
+    const robots = html.match(/<meta\s+name=["\']robots["\']\s+content=["\']([^"\']*)["\']/i)?.[1] || "";
+    if (!/noindex/i.test(robots)) {
+      const expectedPath = rel === "index.html" ? "/" : "/" + (rel.endsWith("/index.html") ? rel.slice(0, -11) : rel) + "/";
+      const expectedCanonical = "https://fieldlabmedia.com" + expectedPath;
+      if (canonical !== expectedCanonical) fail(`${rel}: canonical should match the public page URL (${expectedCanonical}), found ${canonical}`);
+    }
   }
   const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(m => m[1]));
   for (const m of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
@@ -108,6 +114,16 @@ else {
     if (!sitemapPaths.has(expectedPath)) fail(`${rel}: indexable page missing from sitemap (${expectedPath})`);
   }
 }
+const robotsPath = path.join(root, "robots.txt");
+if (!fs.existsSync(robotsPath)) fail("missing robots.txt");
+else {
+  const robots = fs.readFileSync(robotsPath, "utf8");
+  if (!/User-agent:\s*\*/i.test(robots)) fail("robots.txt: missing a general User-agent: * rule");
+  if (!/Sitemap:\s*https:\/\/fieldlabmedia\.com\/sitemap\.xml/i.test(robots)) {
+    fail("robots.txt: missing the canonical HTTPS sitemap URL");
+  }
+}
+
 const swPath = path.join(root, "sw.js");
 if (fs.existsSync(swPath)) {
   const sw = fs.readFileSync(swPath, "utf8");
