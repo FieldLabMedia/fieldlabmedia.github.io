@@ -1,0 +1,2 @@
+# Optional local speech-to-text dependency; install only when ready to transcribe.
+faster-whisper>=1.0,<2.0
