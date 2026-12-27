@@ -81,7 +81,7 @@
 <div class="faq"><h3>Can I build a Yagi with this tool?</h3><p>It supplies a basic three-element Yagi starting layout. For demanding directional work, use a validated antenna modeling tool and verify the finished antenna with appropriate test equipment.</p></div>
 <div class="faq"><h3>Can I use this to build a GMRS antenna?</h3><p>You can explore starting dimensions, but the tool does not determine whether a specific radio, antenna or installation is authorized under GMRS rules. Check FCC requirements and equipment certification before transmitting.</p></div>
 </section>
-<section id="coax-tool"><div class="eyebrow">NEXT / FEEDLINE WORKSHOP</div><h2>How much signal does your coax lose?</h2><p>Calculate cable attenuation, connector allowance and estimated power delivered to the antenna using your cable datasheet.</p><p><a href="/coax-loss-calculator/">Open the free Coax Loss Calculator →</a></p></section>
+<section id="coax-tool"><div class="eyebrow">NEXT / FEEDLINE WORKSHOP</div><h2>How much signal does your coax lose?</h2><p>Calculate cable attenuation, connector allowance and estimated power delivered to the antenna using your cable datasheet.</p><p><a href="/coax-loss-calculator/">Open the free Coax Loss Calculator →</a></p><p>After checking the feedline, use the <a href="/swr-troubleshooter/">SWR Troubleshooter</a> to work through a high or changing reading, and see the <a href="/gmrs-beam-antenna/">GMRS Beam Antenna Guide</a> for directional antenna considerations.</p></section>
 
 <section id="references"><div class="eyebrow">REFERENCES &amp; VERIFICATION</div><h2>Sources behind the starting estimates</h2><ul><li><a href="https://www.arrl.org/single-band-dipoles" target="_blank" rel="noopener">ARRL: Single-Band Dipoles</a> — explains the common 468 ÷ frequency-in-MHz starting formula and the need to trim and tune the finished wire.</li><li><a href="https://www.arrl.org/files/file/Antenna%20Modeling%20for%20Beginners%20Supplemental%20Files/Antennas%20101%20-%202013%20-%20The%20Basics.pdf" target="_blank" rel="noopener">ARRL: Antennas 101</a> — discusses wavelength, conductor diameter and installation effects on electrical length.</li><li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E" target="_blank" rel="noopener">47 CFR Part 95, Subpart E</a> — GMRS operating and equipment requirements. This calculator does not establish authorization or equipment compliance.</li><li><a href="https://www.fcc.gov/general-mobile-radio-service-gmrs" target="_blank" rel="noopener">FCC: General Mobile Radio Service</a> — official GMRS service overview.</li></ul><p class="hint">The dipole formula is a published rule of thumb, not a precision model. Ground-plane dimensions are first-pass estimates. The Yagi ratios are explicitly illustrative and are not a validated optimized design; do not treat them as guaranteed performance dimensions. The 5/8-wave output is radiator length only. Verify the completed antenna with appropriate instruments and a sound measurement setup.</p><p class="hint">Last reviewed: December 26, 2026. Rules, device approvals and engineering references can change; verify before transmitting or installing.</p></section>
 </main>
@@ -94,7 +94,7 @@ function fmt(n,d=2){return Number(n).toFixed(d)}
 function toDisplay(inches,unit){return unit==="mm"?fmt(inches*25.4,1)+" mm":fmt(inches,2)+" in"}
 function len(inches,unit){return unit==="mm"?fmt(inches*25.4,1)+" mm":fmt(inches/12,3)+" ft ("+fmt(inches,2)+" in)"}
 function addRow(part,qty,value,note){const tr=document.createElement("tr");[part,qty,value,note].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});$("cutlist").appendChild(tr)}
-function calculate(){
+function calculate(shouldScroll=true){
  const lo=Number($("fmin").value),hi=Number($("fmax").value),type=$("antennaType").value,unit=$("units").value;
  if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo<1||hi<lo||hi>10000){alert("Enter a valid frequency range: 1–10,000 MHz, with the high frequency at or above the low frequency.");return}
  const mid=(lo+hi)/2,lambda=299.792458/mid*39.37007874,quarter=lambda/4,half=lambda/2;
@@ -134,13 +134,13 @@ function calculate(){
  }
  $("caveat").textContent=caveat;
  $("results").classList.add("show");
- $("results").scrollIntoView({behavior:"smooth",block:"start"});
+ if(shouldScroll) $("results").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("calculate").addEventListener("click",calculate);
 $("print").addEventListener("click",()=>window.print());
 $("reset").addEventListener("click",()=>{$("antennaType").value="dipole";$("units").value="in";$("preset").value="custom";$("fmin").value="462.5625";$("fmax").value="467.7125";$("elements").value="4";$("results").classList.remove("show")});
 $("preset").addEventListener("change",()=>{const v=presets[$("preset").value];if(v){$("fmin").value=v[0];$("fmax").value=v[1]}});
-calculate();
+calculate(false);
 })();
 </script>
 <script type="application/ld+json">
