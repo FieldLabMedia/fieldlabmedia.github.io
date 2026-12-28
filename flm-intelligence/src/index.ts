@@ -132,7 +132,7 @@ function corsHeaders(request: Request, allowed: Set<string>): Headers {
   const origin = request.headers.get("Origin");
   if (origin && allowed.has(origin)) {
     headers.set("Access-Control-Allow-Origin", origin);
-    headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+    headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
     headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
   }
   return headers;
