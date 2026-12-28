@@ -259,6 +259,32 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 .room-youtube{animation:youtubeBeacon 2.4s ease-in-out infinite!important}
 .room-youtube .glyph{filter:drop-shadow(0 0 8px #ff303d);animation:youtubeIcon 1.8s ease-in-out infinite}
 
+
+/* Mobile usability repair: preserve the room scene and move controls into a clean, thumb-friendly dock. */
+@media(max-width:700px){
+ html,body{min-height:100%;overflow-x:hidden}
+ .room-page{height:auto;min-height:100svh;max-width:none;overflow:visible;padding:0 0 18px}
+ .room-page:before{position:fixed;background-position:center center;background-size:cover}
+ .room-page:after{position:fixed}
+ .room-brand{top:14px;left:14px;font-size:13px;z-index:5}
+ .room-tag{top:16px;right:14px;font-size:8px;z-index:5}
+ .room-hint{top:64px;left:50%;width:calc(100% - 28px);font-size:10px;white-space:normal;text-align:center;line-height:1.4}
+ .room-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;position:absolute;left:14px;right:14px;bottom:54px;margin:0!important}
+ .room-hotspot,.room-youtube,.room-live,.room-vods,.room-social,.room-contact,.room-chair-hotspot,.room-rig-hotspot,.room-shorts-hotspot,.room-headset-hotspot,.room-home{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%;min-height:48px;justify-content:flex-start;padding:9px 10px;font-size:9px;letter-spacing:.03em}
+ .room-youtube{grid-column:1/-1;min-height:52px}
+ .room-home{grid-column:1/-1;justify-content:center}
+ .room-hotspot small{font-size:8px}
+ .room-footer{position:absolute;bottom:12px;left:8px;right:8px;font-size:7px}
+ .room-panel{position:fixed;z-index:20;max-height:calc(100svh - 40px);overflow:auto}
+}
+@media(min-width:701px){
+ .room-hotspot{max-width:220px}
+ .room-youtube{right:12%;top:22%}
+ .room-live{left:7%}
+ .room-vods{right:8%}
+ .room-home{bottom:18%}
+}
+
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
