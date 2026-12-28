@@ -21,6 +21,14 @@ section,.item{background:var(--panel);border:1px solid var(--line);border-radius
 .tag{font-size:.8rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
 small{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted)}
+
+/* Tactical equipment-bay ambient graphic; purely decorative. */
+header{position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:28px;top:50%;width:104px;height:104px;transform:translateY(-50%);border:1px solid #45d5e855;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 0 25%,#45d5e822 26% 27%,transparent 28% 53%,#45d5e822 54% 55%,transparent 56%),linear-gradient(90deg,transparent 49.5%,#45d5e833 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#45d5e833 50%,transparent 50.5%);box-shadow:0 0 24px #45d5e822;animation:flm-gear-pulse 5s ease-in-out infinite}
+@keyframes flm-gear-pulse{50%{opacity:.45;filter:drop-shadow(0 0 8px #45d5e8)}}
+@media(max-width:620px){header:after{width:62px;height:62px;right:12px;opacity:.28}}
+@media(prefers-reduced-motion:reduce){header:after{animation:none}}
+
 </style>
 
 <meta name="description" content="Compare GMRS radios, antennas, Meshtastic and LoRa gear. Check compatibility, accessories and full setup costs before choosing your field kit.">
