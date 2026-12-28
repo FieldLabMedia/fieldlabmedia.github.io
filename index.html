@@ -285,6 +285,46 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 @keyframes flmOperatorShift{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
 @keyframes flmKeys{50%{filter:brightness(1.8);box-shadow:0 0 10px #58dce9}}
 @media(prefers-reduced-motion:reduce){.flm-command-center,.flm-command-center:after,.flm-cc-panel:before,.flm-cc-screen,.flm-cc-screen:before,.flm-cc-readouts span,.flm-cc-person,.flm-cc-keyboard{animation:none!important}}
+
+/* Mobile layout repair: keep the homepage hero and command center inside the viewport. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+@media(max-width:650px){
+  header,main,footer{width:100%;max-width:100%;padding-left:16px;padding-right:16px}
+  header{align-items:center;text-align:center}
+  .brand{justify-content:center;width:100%}
+  nav{width:100%;justify-content:center;gap:9px 13px}
+  .hero{
+    width:100%;min-width:0;
+    grid-template-columns:minmax(0,1fr);
+    padding:38px 0 30px;
+    gap:20px;
+    text-align:center;
+    overflow:visible;
+  }
+  .hero-copy,.hero-visual{width:100%;min-width:0;max-width:100%;margin-left:auto;margin-right:auto}
+  .hero h1{
+    width:100%;max-width:100%;margin:12px auto;
+    font-size:clamp(32px,8.4vw,42px);
+    line-height:1.12;letter-spacing:-1.2px;
+    text-align:center;overflow-wrap:break-word;
+  }
+  .hero .lead{
+    width:100%;max-width:38rem;margin:0 auto;
+    font-size:16px;line-height:1.6;text-align:center;
+    overflow-wrap:anywhere;
+  }
+  .hero .eyebrow{text-align:center}
+  .hero .actions{justify-content:center}
+  .signal-head{gap:8px;flex-wrap:wrap}
+  .signal-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flm-command-center,.flm-cc-grid,.flm-cc-column,.flm-cc-panel,
+  .flm-cc-screen,.flm-cc-intro,.section-intro{min-width:0;max-width:100%}
+  .flm-command-center{width:100%;overflow:hidden}
+  .flm-cc-title,.flm-cc-intro,.flm-cc-panel p,
+  .flm-command-center p{overflow-wrap:anywhere;word-break:normal}
+  .flm-cc-title{text-align:center}
+}
+
 </style>
 <meta name="description" content="Practical GMRS, amateur radio, Meshtastic and MeshCore guides, antenna calculators and free field-planning tools from Field Lab Media.">
 <meta name="robots" content="index,follow">
