@@ -241,6 +241,16 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
  .ambient-game-scene,.ambient-ui i,.ambient-ui b,.ambient-ui em,.ambient-rgb{animation:none!important}
 }
 
+
+/* Interim cleanup: remove the synthetic monitor graphics layered over the room photo.
+   Keep the real room artwork and clickable destinations; do not fake a video with CSS. */
+.room-ambient-displays{display:none!important}
+.room-page:before{animation:none!important;filter:none!important}
+.room-youtube,.room-monitor{animation:none!important}
+@media(max-width:700px){
+  .room-ambient-displays{display:none!important}
+}
+
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
