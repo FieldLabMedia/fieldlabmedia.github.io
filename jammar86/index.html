@@ -167,6 +167,33 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 @keyframes operatorBreath{0%,100%{filter:drop-shadow(0 4px 14px #000b)}50%{filter:drop-shadow(0 4px 20px #c35cff55)}}
 @keyframes studioLight{from{filter:saturate(.92) brightness(.9)}to{filter:saturate(1.08) brightness(1.05)}}
 
+
+/* Living studio: animated RGB strips and independently changing screen graphics. */
+.room-ambient-displays{position:absolute;z-index:0;inset:16% 7% auto;height:31%;pointer-events:none}
+.ambient-monitor{position:absolute;top:12%;width:24%;height:48%;overflow:hidden;border:5px solid #242039;border-radius:7px;background:#07121f;box-shadow:0 0 0 1px #a85bd177,0 0 20px #a94bff66,inset 0 0 18px #48e4e055}
+.ambient-monitor-left{left:2%;transform:perspective(250px) rotateY(13deg)}
+.ambient-monitor-center{left:38%;top:0;width:25%;height:66%;transform:perspective(250px) rotateY(0)}
+.ambient-monitor-right{right:2%;transform:perspective(250px) rotateY(-13deg)}
+.ambient-monitor:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 30%,#48e4e044 50%,transparent 66%),repeating-linear-gradient(0deg,transparent 0 13px,#b8f7ff20 14px 15px);background-size:200% 100%,100% 100%;animation:ambientScan 5s linear infinite}
+.ambient-monitor-left:after,.ambient-monitor-right:after{content:"";position:absolute;left:10%;right:10%;bottom:13%;height:25%;border-top:2px solid #48e4e0;border-bottom:1px solid #c35cff;background:repeating-linear-gradient(90deg,#48e4e055 0 3px,transparent 3px 8px);animation:ambientBars 2.7s ease-in-out infinite alternate}
+.ambient-game-scene{position:absolute;inset:17% 8% 22%;background:linear-gradient(180deg,transparent 45%,#0b0e1d 46%),linear-gradient(135deg,#32104e,#133c50 48%,#090d18);animation:gameScene 7s ease-in-out infinite alternate}
+.ambient-ui{position:absolute;inset:7px;display:block}
+.ambient-ui i{display:inline-block;width:5px;height:5px;margin-right:4px;border-radius:50%;background:#ff6edb;box-shadow:0 0 8px #ff6edb;animation:ambientDots 1.8s infinite alternate}
+.ambient-ui i:nth-child(2){background:#48e4e0;box-shadow:0 0 8px #48e4e0;animation-delay:.5s}
+.ambient-ui i:nth-child(3){background:#9cf3c5;box-shadow:0 0 8px #9cf3c5;animation-delay:1s}
+.ambient-ui b{position:absolute;left:8%;right:8%;bottom:8%;height:2px;background:linear-gradient(90deg,#48e4e0 0 34%,#c35cff 34% 68%,#ff6edb 68%);box-shadow:0 0 8px #48e4e0;animation:ambientProgress 3.4s ease-in-out infinite alternate}
+.ambient-ui em{position:absolute;right:8%;top:22%;width:24%;height:24%;border:1px solid #48e4e0;border-radius:50%;box-shadow:0 0 14px #48e4e0;animation:ambientPulse 3s ease-in-out infinite}
+.ambient-rgb{position:absolute;left:0;right:0;height:4px;border-radius:50%;filter:blur(5px);background:#c35cff;box-shadow:0 0 18px 6px #c35cff;animation:rgbCycle 9s linear infinite}
+.ambient-rgb-one{top:76%}.ambient-rgb-two{top:91%;animation-delay:-4.5s}
+@keyframes ambientScan{to{background-position:-200% 0,0 0}}
+@keyframes ambientBars{to{transform:scaleY(.55);filter:hue-rotate(100deg)}}
+@keyframes gameScene{to{filter:hue-rotate(55deg) brightness(1.25);background-position:20px 0}}
+@keyframes ambientDots{to{opacity:.25;transform:scale(.65)}}
+@keyframes ambientProgress{to{transform:scaleX(.45);transform-origin:left;filter:hue-rotate(100deg)}}
+@keyframes ambientPulse{50%{transform:scale(.65);opacity:.45}}
+@keyframes rgbCycle{0%{background:#c35cff;box-shadow:0 0 18px 6px #c35cff}33%{background:#48e4e0;box-shadow:0 0 18px 6px #48e4e0}66%{background:#ff5b9d;box-shadow:0 0 18px 6px #ff5b9d}100%{background:#c35cff;box-shadow:0 0 18px 6px #c35cff}}
+@media(max-width:700px){.room-ambient-displays{inset:24% 7% auto;height:18%;opacity:.85}.ambient-monitor{border-width:3px}.ambient-monitor-center{width:27%;left:36%}}
+@media(prefers-reduced-motion:reduce){.ambient-monitor:before,.ambient-monitor:after,.ambient-game-scene,.ambient-ui i,.ambient-ui b,.ambient-ui em,.ambient-rgb{animation:none!important}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
@@ -179,6 +206,12 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 </head>
 <body><main class="room-page" aria-label="Interactive JAMMAR86 gaming room">
 <div class="room-brand">JAMMAR<span>86</span> CREATOR STUDIO</div>
+<div class="room-ambient-displays" aria-hidden="true">
+  <div class="ambient-monitor ambient-monitor-left"><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
+  <div class="ambient-monitor ambient-monitor-center"><span class="ambient-game-scene"></span><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
+  <div class="ambient-monitor ambient-monitor-right"><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
+  <span class="ambient-rgb ambient-rgb-one"></span><span class="ambient-rgb ambient-rgb-two"></span>
+</div>
 <div class="room-operator" role="img" aria-label="Stylized JAMMAR86 avatar seated in a gaming chair, wearing a headset and working at the streaming desk"><span class="operator-chair-back"></span><span class="operator-head"></span><span class="operator-hair"></span><span class="operator-headset"></span><span class="operator-body"></span><span class="operator-arm"></span><span class="operator-arm right"></span><span class="operator-hand"></span><span class="operator-hand right"></span><span class="operator-keyboard"></span></div><div class="room-operator-label">ON THE DESK · JAMMAR86</div>
 <div class="room-tag">FIELD LAB MEDIA PRESENTS</div><div class="room-hint">WELCOME TO THE ROOM · EXPLORE THE HOTSPOTS</div>
 <div class="room-controls" aria-label="JAMMAR86 room destinations">
