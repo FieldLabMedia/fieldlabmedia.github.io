@@ -17,7 +17,7 @@ The repository containing this prototype is public. The code is visible, but sec
 
 - Cloudflare Agents SDK Durable Objects for separate public and private agents.
 - Workers AI inference through the account's `AI` binding.
-- Independent daily request caps (default: five requests per agent per day).
+- One account-wide daily request cap (default: eight AI calls total across all agents).
 - Short message limits and bounded private conversation history.
 - Explicit separation between public knowledge and internal operating instructions.
 - Health endpoint at `/health`.
