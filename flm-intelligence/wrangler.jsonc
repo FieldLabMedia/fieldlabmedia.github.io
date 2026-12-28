@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flm-intelligence",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "PublicAssistant", "class_name": "PublicAssistantAgent" },
+      { "name": "OperationsAgent", "class_name": "FLMOperationsAgent" }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PublicAssistantAgent", "FLMOperationsAgent"]
+    }
+  ],
+  "vars": {
+    "FLM_MODEL": "@cf/meta/llama-3.1-8b-instruct",
+    "PUBLIC_DAILY_LIMIT": "5",
+    "OPS_DAILY_LIMIT": "5"
+  }
+}
