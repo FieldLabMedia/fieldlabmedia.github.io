@@ -41,7 +41,8 @@ a{color:inherit}
 .room-rig-hotspot{top:33%;right:34%}
 .room-home{bottom:16%;left:50%;transform:translateX(-50%);justify-content:center;min-width:190px}
 .room-home:hover{transform:translate(-50%,-3px)}
-.room-backdrop[hidden]{display:none!important}.room-backdrop{position:fixed;inset:0;z-index:19;width:100%;height:100%;padding:0;border:0;background:#000b;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);cursor:default}\n.room-panel[hidden]{display:none!important}
+.room-backdrop[hidden]{display:none!important}.room-backdrop{position:fixed;inset:0;z-index:19;width:100%;height:100%;padding:0;border:0;background:#000b;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);cursor:default}
+.room-panel[hidden]{display:none!important}
 .room-panel{position:fixed;z-index:20;top:50%;left:50%;transform:translate(-50%,-50%);width:min(540px,calc(100vw - 32px));max-height:min(78svh,680px);overflow:auto;padding:28px;border:1px solid #9e70bd;border-radius:16px;background:linear-gradient(145deg,#211633f7,#0d0b17f8);box-shadow:0 24px 90px #000d;color:var(--text)}
 .room-panel h2{margin:4px 0 12px;font-size:clamp(24px,5vw,34px);line-height:1.12}
 .room-panel p{color:var(--muted)}
@@ -115,14 +116,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
 <div class="room-panel" id="social-panel" role="dialog" aria-modal="true" aria-labelledby="social-title" hidden><button class="room-panel-close" data-room-close type="button">Close ✕</button><h2 id="social-title">Connect with JAMMAR86</h2><p>Choose a platform and join the community.</p><div class="room-panel-links"><a href="https://kick.com/jammar86" target="_blank" rel="noopener">Kick</a><a href="https://www.twitch.tv/jammar86" target="_blank" rel="noopener">Twitch</a><a href="https://www.youtube.com/@jammar86" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@jam_mar86" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/jammar86" target="_blank" rel="noopener">X</a></div></div>
 <div class="room-panel" id="contact-panel" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden><button class="room-panel-close" data-room-close type="button">Close ✕</button><h2 id="contact-title">Contact &amp; Collaborate</h2><p>For gaming collaborations, creator opportunities and sponsorships, contact Field Lab Media.</p><div class="room-panel-links"><a href="mailto:fieldlabmedia@gmail.com?subject=JAMMAR86%20Collaboration">Email the team</a><a href="https://fieldlabmedia.com/partners/">FLM Partnerships</a></div></div>
 </div>
+<button class="room-backdrop" type="button" aria-label="Close open panel" hidden></button>
 <div class="room-footer">JAMMAR86 · GAMING · STREAMS · COMMUNITY · BY FIELD LAB MEDIA</div></main>
 <script>(function(){
 
  const panels=[...document.querySelectorAll('.room-panel')];
- const triggers=[...document.querySelectorAll('[data-room-panel]')];\n const backdrop=document.querySelector('.room-backdrop');
+ const triggers=[...document.querySelectorAll('[data-room-panel]')];
+ const backdrop=document.querySelector('.room-backdrop');
  let lastTrigger=null;
  function closePanels(){
-   panels.forEach(panel=>{panel.hidden=true;});\n   if(backdrop)backdrop.hidden=true;
+   panels.forEach(panel=>{panel.hidden=true;});
+   if(backdrop)backdrop.hidden=true;
    triggers.forEach(trigger=>trigger.setAttribute('aria-expanded','false'));
    if(lastTrigger){lastTrigger.focus();lastTrigger=null;}
  }
@@ -133,11 +137,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
    if(!panel)return;
    lastTrigger=trigger;
    panel.hidden=false;
+   if(backdrop)backdrop.hidden=false;
    trigger.setAttribute('aria-expanded','true');
    const closeButton=panel.querySelector('[data-room-close]');
    if(closeButton)closeButton.focus();
  }));
- document.querySelectorAll('[data-room-close]').forEach(button=>button.addEventListener('click',closePanels));\n if(backdrop)backdrop.addEventListener('click',closePanels);
+ document.querySelectorAll('[data-room-close]').forEach(button=>button.addEventListener('click',closePanels));
+ if(backdrop)backdrop.addEventListener('click',closePanels);
  panels.forEach(panel=>panel.addEventListener('click',event=>{if(event.target===panel)closePanels();}));
  document.addEventListener('keydown',event=>{
    const activePanel=panels.find(panel=>!panel.hidden);
