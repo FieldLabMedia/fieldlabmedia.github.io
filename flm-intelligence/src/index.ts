@@ -150,7 +150,12 @@ async function readBody(request: Request): Promise<{ message: string; agent: str
   return { message, agent };
 }
 
-async function getPrivateAgent(env: Env, agentName: string): Promise<FLMTeamAgent> {
+type PrivateAgentRPC = {
+  ask(message: string): Promise<string>;
+  history(): Promise<ChatMessage[]>;
+};
+
+async function getPrivateAgent(env: Env, agentName: string): Promise<PrivateAgentRPC> {
   switch (agentName) {
     case "research": return getAgentByName(env.ResearchAgent, "private-research");
     case "studio": return getAgentByName(env.StudioAgent, "private-studio");
