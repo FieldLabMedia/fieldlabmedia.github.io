@@ -141,6 +141,18 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
 @media(max-width:560px){.flm-command-center{min-height:0;padding:16px;margin:18px auto;border-radius:15px}.flm-cc-grid{grid-template-columns:1fr}.flm-cc-center,.flm-cc-column:last-child{grid-column:auto;grid-row:auto}.flm-cc-column:last-child{display:flex}.flm-cc-screen{min-height:220px}.flm-cc-big-actions{grid-template-columns:1fr 1fr}.flm-cc-title{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.flm-cc-sweep,.flm-cc-arm{animation:none!important}}
 
+
+/* Guided first-visit path: turn the command-center atmosphere into a clear next step */
+.flm-cc-mission-path{margin-top:14px;padding:15px;border:1px solid #326574;border-radius:13px;background:linear-gradient(145deg,#122936ef,#0b1722f2)}
+.flm-cc-mission-path h3{margin:0 0 6px;color:#8beaf0;font-size:13px;letter-spacing:1.3px}
+.flm-cc-mission-path>p{margin:0 0 12px;color:#b5cbd3;font-size:12px}
+.flm-cc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.flm-cc-step{display:flex;gap:10px;align-items:flex-start;min-width:0;padding:11px;border:1px solid #315866;border-radius:9px;background:#091722;color:#eaf8fb}
+.flm-cc-step:hover{border-color:#48dce9;text-decoration:none;background:#102735}
+.flm-cc-step-number{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;background:#48dce91c;border:1px solid #48dce977;color:#8beaf0;font-size:11px;font-weight:800}
+.flm-cc-step strong{display:block;font-size:12px;line-height:1.35}
+.flm-cc-step small{display:block;margin-top:4px;color:#a9c2cc;font-size:10px;line-height:1.4}
+@media(max-width:560px){.flm-cc-steps{grid-template-columns:1fr}.flm-cc-step{align-items:center}}
 </style>
 <meta name="description" content="Practical GMRS, amateur radio, Meshtastic and MeshCore guides, antenna calculators and free field-planning tools from Field Lab Media.">
 <meta name="robots" content="index,follow">
@@ -202,6 +214,15 @@ main p a, main li a, main td a { text-decoration:underline; text-decoration-thic
     <div class="flm-cc-column">
       <div class="flm-cc-panel"><h3>NETWORK OPERATIONS</h3><p>Build and understand resilient off-grid networks.</p><div class="flm-cc-links"><a href="/meshtastic-guide/">Meshtastic resources <span>↗</span></a><a href="/meshcore-guide/">MeshCore resources <span>↗</span></a><a href="/meshcore-node-planner/">MeshCore node planner <span>↗</span></a></div></div>
       <div class="flm-cc-panel"><h3>OPERATOR STATION 02</h3><div class="flm-cc-operator" aria-hidden="true"><div class="flm-cc-person"><span class="flm-cc-head"></span><span class="flm-cc-body"></span><span class="flm-cc-arm"></span></div><span class="flm-cc-keyboard"></span></div><div class="flm-cc-operator-caption">FIELD OPERATOR · NETWORK BRIEFING</div></div>
+    </div>
+  </div>
+  <div class="flm-cc-mission-path" aria-labelledby="flm-cc-start-title">
+    <h3 id="flm-cc-start-title">FIRST FIELD MISSION / START HERE</h3>
+    <p>New to radio field setups? Follow this short route from the basics to a practical plan.</p>
+    <div class="flm-cc-steps">
+      <a class="flm-cc-step" href="/gmrs-guide/"><span class="flm-cc-step-number">01</span><span><strong>Learn the basics</strong><small>Understand GMRS and the equipment.</small></span></a>
+      <a class="flm-cc-step" href="/antenna-builder/"><span class="flm-cc-step-number">02</span><span><strong>Build your antenna plan</strong><small>Explore antenna options and setup details.</small></span></a>
+      <a class="flm-cc-step" href="/communications-planner/"><span class="flm-cc-step-number">03</span><span><strong>Plan your system</strong><small>Turn what you learned into a field plan.</small></span></a>
     </div>
   </div>
   <div class="flm-cc-foot"><span>HEADQUARTERS DIRECTORY · ALL RESOURCES REMAIN PUBLIC</span><span><a href="/resources/">OPEN FULL TOOL DIRECTORY ↗</a> · <a href="/premium-guides/">DOCUMENT ARCHIVE ↗</a> · <a href="/jammar86/">JAMMAR86 ↗</a></span></div>
