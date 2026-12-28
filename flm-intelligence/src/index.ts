@@ -1,7 +1,7 @@
 import { Agent, getAgentByName } from "agents";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
-type UsageState = { day: string; requests: number };
+type UsageState = { day: string; requests: number; publicRequests: number };
 type OperationsState = { history: ChatMessage[] };
 
 interface Env {
@@ -22,6 +22,7 @@ interface Env {
   CLOUDFLARE_ACCOUNT_ID?: string;
   FLM_MODEL?: string;
   DAILY_AI_CALL_LIMIT?: string;
+  PUBLIC_DAILY_AI_CALL_LIMIT?: string;
 }
 
 const MODEL_FALLBACK = "@cf/meta/llama-3.1-8b-instruct";
@@ -74,14 +75,18 @@ async function generateAnswer(env: Env, systemPrompt: string, messages: ChatMess
 
 /** One account-wide daily guard shared by public and private agents. */
 export class UsageGuardAgent extends Agent<Env, UsageState> {
-  initialState: UsageState = { day: "", requests: 0 };
+  initialState: UsageState = { day: "", requests: 0, publicRequests: 0 };
 
-  async reserve(): Promise<void> {
+  async reserve(bucket: "public" | "private"): Promise<void> {
     const day = currentDay();
-    const used = this.state.day === day ? this.state.requests : 0;
-    const limit = configuredLimit(this.env.DAILY_AI_CALL_LIMIT, 8);
-    if (used >= limit) throw new Error("FLM's daily prototype AI allowance has been reached. Requests will resume after the daily reset.");
-    this.setState({ day, requests: used + 1 });
+    const sameDay = this.state.day === day;
+    const used = sameDay ? this.state.requests : 0;
+    const publicUsed = sameDay ? this.state.publicRequests : 0;
+    const totalLimit = configuredLimit(this.env.DAILY_AI_CALL_LIMIT, 8);
+    const publicLimit = configuredLimit(this.env.PUBLIC_DAILY_AI_CALL_LIMIT, 2);
+    if (used >= totalLimit) throw new Error("FLM's daily prototype AI allowance has been reached. Requests will resume after the daily reset.");
+    if (bucket === "public" && publicUsed >= publicLimit) throw new Error("The public assistant's daily allowance has been reached. Please try again tomorrow.");
+    this.setState({ day, requests: used + 1, publicRequests: publicUsed + (bucket === "public" ? 1 : 0) });
   }
 }
 
@@ -92,7 +97,7 @@ export class PublicAssistantAgent extends Agent<Env, {}> {
   async ask(message: string): Promise<string> {
     const prompt = validatePrompt(message);
     const budget = await getAgentByName(this.env.UsageGuard, "account-daily-budget");
-    await budget.reserve();
+    await budget.reserve("public");
     return generateAnswer(this.env, PUBLIC_SYSTEM_PROMPT, [{ role: "user", content: prompt }], 400);
   }
 }
@@ -109,7 +114,7 @@ abstract class FLMTeamAgent extends Agent<Env, OperationsState> {
   async ask(message: string): Promise<string> {
     const prompt = validatePrompt(message);
     const budget = await getAgentByName(this.env.UsageGuard, "account-daily-budget");
-    await budget.reserve();
+    await budget.reserve("private");
     const history = this.state.history.slice(-8);
     const nextMessages: ChatMessage[] = [...history, { role: "user", content: prompt }];
     this.setState({ history: nextMessages });
