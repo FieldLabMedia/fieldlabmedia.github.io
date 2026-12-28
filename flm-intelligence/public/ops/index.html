@@ -94,9 +94,9 @@
    renderHistory(data.history||[]);
   }catch(error){output.textContent=error.message;}
  };
- connect.addEventListener("click",()=>{token=tokenInput.value.trim();send.disabled=!token;if(token){output.textContent="Private token held in memory. Loading team conversation…";loadHistory();loadGitHubStatus();loadAnalytics();}else{output.textContent="Enter the access token first."; }});
+ connect.addEventListener("click",()=>{token=tokenInput.value.trim();tokenInput.value="";send.disabled=!token;if(token){output.textContent="Private token held in memory. Loading team conversation…";loadHistory();loadGitHubStatus();loadAnalytics();}else{output.textContent="Enter the access token first."; }});
  disconnect.addEventListener("click",()=>{token="";tokenInput.value="";send.disabled=true;output.textContent="Disconnected. Token cleared from page memory.";githubOutput.textContent="Disconnected.";analyticsOutput.textContent="Disconnected.";});
- agentSelect.addEventListener("change",loadHistory);
+ agentSelect.addEventListener("change",()=>{send.textContent="ASK "+agentSelect.options[agentSelect.selectedIndex].text.toUpperCase();loadHistory();});
  form.addEventListener("submit",async event=>{
   event.preventDefault();if(!token)return;const message=prompt.value.trim();if(!message)return;send.disabled=true;output.textContent="Working…";
   try{const response=await fetch("/api/ops/ask",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({message,agent:agentSelect.value})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Private request failed.");prompt.value="";await loadHistory();}catch(error){output.textContent=error.message;}finally{send.disabled=!token;}
