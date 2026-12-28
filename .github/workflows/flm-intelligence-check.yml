@@ -1,0 +1,32 @@
+name: FLM Intelligence checks
+
+on:
+  push:
+    branches:
+      - flm-intelligence-prototype
+    paths:
+      - "flm-intelligence/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "flm-intelligence/**"
+  workflow_dispatch:
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: flm-intelligence
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: TypeScript check
+        run: npm run typecheck
