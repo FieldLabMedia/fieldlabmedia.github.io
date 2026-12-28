@@ -198,7 +198,7 @@ export default {
         return json(request, PUBLIC_ORIGINS, { ok: true, answer });
       } catch (error) {
         const message = error instanceof Error ? error.message : "The assistant could not complete that request.";
-        const status = message.includes("daily prototype AI allowance") ? 429 : 400;
+        const status = (message.includes("daily prototype AI allowance") || message.includes("public assistant's daily allowance")) ? 429 : 400;
         return json(request, PUBLIC_ORIGINS, { ok: false, error: message }, status);
       }
     }
