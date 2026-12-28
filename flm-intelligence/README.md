@@ -30,7 +30,7 @@ This is a foundation, not a finished autonomous team. The internal agent does no
 
 ## Setup
 
-A GitHub Actions workflow runs a TypeScript check on pushes to this prototype branch. A successful check is required before deployment.
+GitHub Actions runs TypeScript checks and a Wrangler configuration/bundle dry run on pushes to this prototype branch. Both must pass before deployment.
 
 1. Install dependencies: `npm install`.
 2. Review `wrangler.jsonc` and the model selection before enabling inference.
