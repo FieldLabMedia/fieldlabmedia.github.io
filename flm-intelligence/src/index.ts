@@ -22,6 +22,7 @@ interface Env {
   FLM_MODEL?: string;
   PUBLIC_DAILY_LIMIT?: string;
   OPS_DAILY_LIMIT?: string;
+  ASSETS: Fetcher;
 }
 
 const MODEL_FALLBACK = "@cf/meta/llama-3.1-8b-instruct";
@@ -119,7 +120,7 @@ export class FLMOperationsAgent extends Agent<Env, OperationsState> {
   }
 }
 
-const PUBLIC_ORIGINS = new Set(["https://fieldlabmedia.com", "https://www.fieldlabmedia.com"]);
+const PUBLIC_ORIGINS = new Set(["https://fieldlabmedia.com", "https://www.fieldlabmedia.com", "https://assistant.fieldlabmedia.com"]);
 const PRIVATE_ORIGINS = new Set(["https://ops.fieldlabmedia.com"]);
 
 function corsHeaders(request: Request, allowed: Set<string>): Headers {
@@ -194,6 +195,6 @@ export default {
       }
     }
 
-    return json(request, PUBLIC_ORIGINS, { ok: false, error: "Not found." }, 404);
+    return env.ASSETS.fetch(request);
   },
 };
