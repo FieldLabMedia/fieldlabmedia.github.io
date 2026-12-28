@@ -53,9 +53,9 @@
   try{
    const response=await fetch("/api/ops/github-status",{headers:{"Authorization":"Bearer "+token}});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"GitHub status unavailable.");
-   const workflows=(data.workflows||[]).map(run=>`WORKFLOW · ${run.name} · ${run.branch} · ${run.status}/${run.conclusion||"—"}`).join("\\n");
-   const prs=(data.pullRequests||[]).map(pr=>`PR #${pr.number} · ${pr.title}${pr.draft?" (draft)":""} · ${pr.url}`).join("\\n");
-   githubOutput.textContent=`Repository: ${data.repository}\\nChecked: ${data.checkedAt}\\n\\nRECENT WORKFLOWS\\n${workflows||"No workflow runs returned."}\\n\\nOPEN PULL REQUESTS\\n${prs||"No open pull requests."}`;
+   const workflows=(data.workflows||[]).map(run=>`WORKFLOW · ${run.name} · ${run.branch} · ${run.status}/${run.conclusion||"—"}`).join("\n");
+   const prs=(data.pullRequests||[]).map(pr=>`PR #${pr.number} · ${pr.title}${pr.draft?" (draft)":""} · ${pr.url}`).join("\n");
+   githubOutput.textContent=`Repository: ${data.repository}\nChecked: ${data.checkedAt}\n\nRECENT WORKFLOWS\n${workflows||"No workflow runs returned."}\n\nOPEN PULL REQUESTS\n${prs||"No open pull requests."}`;
   }catch(error){githubOutput.textContent=error.message;}
   finally{githubButton.disabled=false;}
  };
