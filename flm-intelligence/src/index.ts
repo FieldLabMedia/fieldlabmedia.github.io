@@ -85,6 +85,10 @@ export class UsageGuardAgent extends Agent<Env, UsageState> {
 export class PublicAssistantAgent extends Agent<Env, {}> {
   initialState = {};
 
+  async history(): Promise<ChatMessage[]> {
+    return this.state.history;
+  }
+
   async ask(message: string): Promise<string> {
     const prompt = validatePrompt(message);
     const budget = await getAgentByName(this.env.UsageGuard, "account-daily-budget");
@@ -146,15 +150,19 @@ async function readBody(request: Request): Promise<{ message: string; agent: str
   return { message, agent };
 }
 
-async function askPrivateAgent(env: Env, agentName: string, message: string): Promise<string> {
+async function getPrivateAgent(env: Env, agentName: string): Promise<FLMTeamAgent> {
   switch (agentName) {
-    case "research": return (await getAgentByName(env.ResearchAgent, "private-research")).ask(message);
-    case "studio": return (await getAgentByName(env.StudioAgent, "private-studio")).ask(message);
-    case "growth": return (await getAgentByName(env.GrowthAgent, "private-growth")).ask(message);
-    case "business": return (await getAgentByName(env.BusinessAgent, "private-business")).ask(message);
-    case "security": return (await getAgentByName(env.SecurityAgent, "private-security")).ask(message);
-    default: return (await getAgentByName(env.OperationsAgent, "private-operations")).ask(message);
+    case "research": return getAgentByName(env.ResearchAgent, "private-research");
+    case "studio": return getAgentByName(env.StudioAgent, "private-studio");
+    case "growth": return getAgentByName(env.GrowthAgent, "private-growth");
+    case "business": return getAgentByName(env.BusinessAgent, "private-business");
+    case "security": return getAgentByName(env.SecurityAgent, "private-security");
+    default: return getAgentByName(env.OperationsAgent, "private-operations");
   }
+}
+
+async function askPrivateAgent(env: Env, agentName: string, message: string): Promise<string> {
+  return (await getPrivateAgent(env, agentName)).ask(message);
 }
 
 export default {
@@ -178,6 +186,28 @@ export default {
         const message = error instanceof Error ? error.message : "The assistant could not complete that request.";
         const status = message.includes("daily prototype AI allowance") ? 429 : 400;
         return json(request, PUBLIC_ORIGINS, { ok: false, error: message }, status);
+      }
+    }
+
+    if (url.pathname === "/api/ops/history" && request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders(request, PRIVATE_ORIGINS) });
+    }
+    if (url.pathname === "/api/ops/history" && request.method === "POST") {
+      if (!env.FLM_OPS_TOKEN) return json(request, PRIVATE_ORIGINS, { ok: false, error: "Private operations access is not configured." }, 503);
+      if (request.headers.get("Authorization") !== `Bearer ${env.FLM_OPS_TOKEN}`) {
+        return json(request, PRIVATE_ORIGINS, { ok: false, error: "Unauthorized." }, 401);
+      }
+      try {
+        const body = await request.json() as { agent?: unknown };
+        const agentName = typeof body?.agent === "string" ? body.agent : "operations";
+        if (!["operations", "research", "studio", "growth", "business", "security"].includes(agentName)) {
+          throw new Error("Unknown FLM agent.");
+        }
+        const history = await (await getPrivateAgent(env, agentName)).history();
+        return json(request, PRIVATE_ORIGINS, { ok: true, agent: agentName, history });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Conversation history could not be loaded.";
+        return json(request, PRIVATE_ORIGINS, { ok: false, error: message }, 400);
       }
     }
 
