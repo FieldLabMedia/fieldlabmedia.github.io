@@ -16,6 +16,14 @@
 @media(max-width:900px){.map-layout{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}#map{height:520px}}
 @media(max-width:520px){header{align-items:flex-start;flex-direction:column;padding:14px}.hero{padding:24px 2px 12px}.controls{grid-template-columns:1fr 1fr}.controls .wide{grid-column:1/-1}#map{height:440px}.panel{padding:12px}.map-layout{gap:4px}}
 @media print{body{background:#fff;color:#111}header,footer,.no-print,.controls,.actions{display:none!important}main{max-width:none;padding:0}.panel{background:#fff;color:#111;border:1px solid #bbb;break-inside:avoid}#map{height:650px}.hero{padding:8px}p,.small,.metric span{color:#333}h1,h2,.metric b{color:#111}}
+
+/* FLM operations-console accent: decorative radar only; map data remains the real tool output. */
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:28px;top:18px;width:142px;height:142px;border:1px solid #48dce944;border-radius:50%;pointer-events:none;opacity:.7;background:radial-gradient(circle at center,transparent 0 28%,#48dce922 29% 30%,transparent 31% 57%,#48dce922 58% 59%,transparent 60%),linear-gradient(90deg,transparent 49.7%,#48dce933 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#48dce933 50%,transparent 50.3%),conic-gradient(from 0deg,transparent 0 300deg,#48dce944 340deg,#48dce900 360deg);animation:flm-mapper-radar 16s linear infinite}
+@keyframes flm-mapper-radar{to{transform:rotate(360deg)}}
+@media(max-width:620px){.hero:after{width:90px;height:90px;right:8px;top:8px;opacity:.38}}
+@media(prefers-reduced-motion:reduce){.hero:after{animation:none}}
+
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
