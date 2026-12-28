@@ -15,18 +15,18 @@
 </head>
 <body>
 <main>
-<div class="top"><div class="brand"><span class="logo">FLM</span><span><span class="eyebrow">FIELD LAB MEDIA</span><br><strong>PRIVATE INTELLIGENCE / OPERATIONS</strong></span></div><span class="status-pill">PROTOTYPE · PRIVATE API LOCKED</span></div>
-<section class="hero"><div class="eyebrow">INTERNAL CONTROL CENTER</div><h1>FLM Intelligence</h1><p class="muted">One private workspace for the FLM team. Choose a specialist, give it an assignment, and return to that agent's saved conversation whenever you need it.</p></section>
+<div class="top"><div class="brand"><span class="logo">FLM</span><span><span class="eyebrow">FIELD LAB MEDIA</span><br><strong>PRIVATE INTELLIGENCE / OPERATIONS</strong></span></div><span class="status-pill">NOT DEPLOYED · PRIVATE</span></div>
+<section class="hero"><div class="eyebrow">INTERNAL CONTROL CENTER</div><h1>FLM Intelligence</h1><p class="muted">One private workspace for the FLM team. Choose a specialist, give it an assignment, and return to that agent's saved conversation whenever you need it. These agents are coded but not online yet.</p></section>
 <section class="grid" aria-label="Agent team status">
-<article class="card"><h2>Operations</h2><span class="tag">READY IN PROTOTYPE</span><p class="muted">Private planning and task briefs.</p></article>
-<article class="card"><h2>Research</h2><span class="tag">READY IN PROTOTYPE</span><p class="muted">Technical sources and claim checks.</p></article>
-<article class="card"><h2>Studio</h2><span class="tag">READY IN PROTOTYPE</span><p class="muted">Guides, articles and media packages.</p></article>
-<article class="card"><h2>Growth</h2><span class="tag planned">NEXT BUILD</span><p class="muted">Traffic, SEO and conversion analysis.</p></article>
-<article class="card"><h2>Business</h2><span class="tag planned">NEXT BUILD</span><p class="muted">Products, partners and revenue.</p></article>
-<article class="card"><h2>Security</h2><span class="tag planned">NEXT BUILD</span><p class="muted">Site health and configuration checks.</p></article>
+<article class="card"><h2>Operations</h2><span class="tag">BUILT · NOT DEPLOYED</span><p class="muted">Coordinates priorities and specialist assignments.</p></article>
+<article class="card"><h2>Research</h2><span class="tag">BUILT · NOT DEPLOYED</span><p class="muted">Research plans and technical claim checks.</p></article>
+<article class="card"><h2>Studio</h2><span class="tag">BUILT · NOT DEPLOYED</span><p class="muted">Guides, articles and media packages.</p></article>
+<article class="card"><h2>Growth</h2><span class="tag">BUILT · NOT DEPLOYED</span><p class="muted">SEO, audience and conversion planning.</p></article>
+<article class="card"><h2>Business</h2><span class="tag">BUILT · NOT DEPLOYED</span><p class="muted">Products, partnerships and revenue planning.</p></article>
+<article class="card"><h2>Security</h2><span class="tag">BUILT · NOT DEPLOYED</span><p class="muted">Security, privacy and reliability reviews.</p></article>
 </section>
 <section class="console">
-<h2>Team Communications</h2><p class="muted">Each specialist has a separate saved conversation. Select an agent to review its history or send a new assignment. Your access token stays in this page's memory only and is discarded when the page reloads. Do not use this page until Cloudflare Access is enabled on the private hostname.</p>
+<h2>Team Communications</h2><p class="muted">Each specialist has a separate saved conversation. Select an agent to review its history or send a new assignment once the Worker is deployed. Your access token stays in this page's memory only and is discarded when the page reloads. Do not use this page until Cloudflare Access is enabled on the private hostname.</p>
 <div class="warning">Security gate: production access must be protected by a Cloudflare Access policy for the authorized FLM operator before deployment. This token prompt is an additional gate, not a replacement for Access.</div>
 <div class="auth"><input id="token" type="password" autocomplete="off" placeholder="Private access token" aria-label="Private access token"><button id="connect" type="button">CONNECT</button><button id="disconnect" class="secondary" type="button">DISCONNECT</button></div>
 <label for="agent">Choose a team member · saved conversation loads below</label><select id="agent" aria-label="Choose an FLM agent"><option value="operations">Operations</option><option value="research">Research</option><option value="studio">Studio</option><option value="growth">Growth</option><option value="business">Business</option><option value="security">Security</option></select><form id="form" class="composer"><textarea id="prompt" maxlength="1600" placeholder="Ask for an FLM weekly priorities brief…" required></textarea><button id="send" type="submit" disabled>ASK OPERATIONS</button></form>
