@@ -13,12 +13,10 @@
       { "name": "OperationsAgent", "class_name": "FLMOperationsAgent" }
     ]
   },
-  "migrations": [
-    {
-      "tag": "v1",
-      "new_sqlite_classes": ["PublicAssistantAgent", "FLMOperationsAgent"]
-    }
-  ],
+  "exports": {
+    "PublicAssistantAgent": { "type": "durable-object", "storage": "sqlite" },
+    "FLMOperationsAgent": { "type": "durable-object", "storage": "sqlite" }
+  },
   "vars": {
     "FLM_MODEL": "@cf/meta/llama-3.1-8b-instruct",
     "PUBLIC_DAILY_LIMIT": "5",
