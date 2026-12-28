@@ -3,49 +3,39 @@
   "name": "flm-intelligence",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-28",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
+  "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
-  "observability": {
-    "enabled": true
-  },
-  "ai": {
-    "binding": "AI"
-  },
-  "durable_objects": {
-    "bindings": [
-      {
-        "name": "PublicAssistant",
-        "class_name": "PublicAssistantAgent"
-      },
-      {
-        "name": "OperationsAgent",
-        "class_name": "FLMOperationsAgent"
-      }
-    ]
-  },
-  "exports": {
-    "PublicAssistantAgent": {
-      "type": "durable-object",
-      "storage": "sqlite"
-    },
-    "FLMOperationsAgent": {
-      "type": "durable-object",
-      "storage": "sqlite"
-    }
-  },
-  "vars": {
-    "FLM_MODEL": "@cf/meta/llama-3.1-8b-instruct",
-    "PUBLIC_DAILY_LIMIT": "5",
-    "OPS_DAILY_LIMIT": "5"
-  },
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": [
-      "/api/*",
-      "/health"
+    "run_worker_first": ["/api/*", "/health"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "UsageGuard", "class_name": "UsageGuardAgent" },
+      { "name": "PublicAssistant", "class_name": "PublicAssistantAgent" },
+      { "name": "OperationsAgent", "class_name": "FLMOperationsAgent" },
+      { "name": "ResearchAgent", "class_name": "FLMResearchAgent" },
+      { "name": "StudioAgent", "class_name": "FLMStudioAgent" },
+      { "name": "GrowthAgent", "class_name": "FLMGrowthAgent" },
+      { "name": "BusinessAgent", "class_name": "FLMBusinessAgent" },
+      { "name": "SecurityAgent", "class_name": "FLMSecurityAgent" }
     ]
+  },
+  "exports": {
+    "UsageGuardAgent": { "type": "durable-object", "storage": "sqlite" },
+    "PublicAssistantAgent": { "type": "durable-object", "storage": "sqlite" },
+    "FLMOperationsAgent": { "type": "durable-object", "storage": "sqlite" },
+    "FLMResearchAgent": { "type": "durable-object", "storage": "sqlite" },
+    "FLMStudioAgent": { "type": "durable-object", "storage": "sqlite" },
+    "FLMGrowthAgent": { "type": "durable-object", "storage": "sqlite" },
+    "FLMBusinessAgent": { "type": "durable-object", "storage": "sqlite" },
+    "FLMSecurityAgent": { "type": "durable-object", "storage": "sqlite" }
+  },
+  "vars": {
+    "FLM_MODEL": "@cf/meta/llama-3.1-8b-instruct",
+    "DAILY_AI_CALL_LIMIT": "8"
   }
 }
