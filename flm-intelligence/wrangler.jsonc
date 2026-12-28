@@ -3,23 +3,49 @@
   "name": "flm-intelligence",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-28",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "upload_source_maps": true,
-  "observability": { "enabled": true },
-  "ai": { "binding": "AI" },
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
   "durable_objects": {
     "bindings": [
-      { "name": "PublicAssistant", "class_name": "PublicAssistantAgent" },
-      { "name": "OperationsAgent", "class_name": "FLMOperationsAgent" }
+      {
+        "name": "PublicAssistant",
+        "class_name": "PublicAssistantAgent"
+      },
+      {
+        "name": "OperationsAgent",
+        "class_name": "FLMOperationsAgent"
+      }
     ]
   },
   "exports": {
-    "PublicAssistantAgent": { "type": "durable-object", "storage": "sqlite" },
-    "FLMOperationsAgent": { "type": "durable-object", "storage": "sqlite" }
+    "PublicAssistantAgent": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    },
+    "FLMOperationsAgent": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
   },
   "vars": {
     "FLM_MODEL": "@cf/meta/llama-3.1-8b-instruct",
     "PUBLIC_DAILY_LIMIT": "5",
     "OPS_DAILY_LIMIT": "5"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/health"
+    ]
   }
 }
