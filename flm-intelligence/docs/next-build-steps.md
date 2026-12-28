@@ -1,7 +1,7 @@
 # FLM Intelligence — build sequence
 
 ## Phase 1: foundation
-- [x] Separate public and private agent classes.
+- [x] Separate public and private agent classes.\n- [x] Scaffold Operations, Research, Studio, Growth, Business, and Security specialists.\n- [x] Add one shared daily AI-call budget guard.\n- [x] Build first public assistant and private operations UI shells.
 - [x] Private endpoint requires a secret.
 - [x] Public visitor prompts are not stored.
 - [x] Daily request caps and bounded message sizes.
