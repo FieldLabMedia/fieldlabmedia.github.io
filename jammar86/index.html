@@ -19,6 +19,37 @@ a{color:var(--cyan);text-underline-offset:3px}a:hover{color:#fff}header,main,foo
 section{padding:34px 0;border-top:1px solid var(--line)}h2{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 14px}h2 em{font-style:normal;color:var(--purple)}p,li{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:20px}.card h3{margin:0 0 8px}.card p{margin:0 0 12px}.label{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:bold}.notice{border-left:3px solid var(--purple);background:#241735;padding:14px 18px;border-radius:0 8px 8px 0}.pill{display:inline-block;padding:5px 9px;border:1px solid #664486;border-radius:99px;font-size:11px;color:#e5c7ff;margin:3px}
 footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer a{margin-right:14px}
 @media(max-width:760px){.hero-inner{grid-template-columns:1fr}.bolt{display:none}.socials{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+
+/* JAMMAR86 creator-station artwork — decorative animation, no fake live status. */
+.stream-visual{position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;border:1px solid #70429a;border-radius:18px;background:radial-gradient(ellipse at 50% 42%,#54217b99,transparent 48%),linear-gradient(145deg,#111522,#21102f 58%,#092c37);box-shadow:inset 0 0 45px #b84aff16,0 18px 55px #0007}
+.stream-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49%,#d77cff0b 50%,transparent 51%),repeating-linear-gradient(0deg,transparent 0 23px,#b84aff0a 24px 25px);pointer-events:none}
+.stream-topline{position:absolute;top:17px;left:18px;right:18px;display:flex;justify-content:space-between;gap:8px;color:#d9b8f4;font-size:9px;font-weight:bold;letter-spacing:1.5px}
+.stream-topline i{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#48e4e0;box-shadow:0 0 10px #48e4e0;animation:j86-status 2s ease-in-out infinite}
+.stream-monitor{position:relative;width:min(78%,330px);margin-top:18px;z-index:2;filter:drop-shadow(0 12px 22px #0009)}
+.monitor-screen{height:172px;position:relative;overflow:hidden;border:5px solid #514064;border-radius:12px;background:linear-gradient(145deg,#0c202b,#17102b 60%,#32154b);box-shadow:0 0 0 1px #d58cff55,inset 0 0 30px #48e4e033}
+.screen-grid{position:absolute;inset:0;background:linear-gradient(#48e4e014 1px,transparent 1px),linear-gradient(90deg,#48e4e014 1px,transparent 1px);background-size:22px 22px;transform:perspective(160px) rotateX(18deg) scale(1.3);transform-origin:bottom}
+.screen-glow{position:absolute;width:115px;height:115px;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#c35cff44,transparent 68%);animation:j86-glow 4s ease-in-out infinite}
+.screen-crosshair{position:absolute;left:50%;top:48%;width:58px;height:58px;transform:translate(-50%,-50%);border:1px solid #48e4e099;border-radius:50%;box-shadow:0 0 20px #48e4e033}
+.screen-crosshair:before,.screen-crosshair:after{content:"";position:absolute;background:#48e4e077}.screen-crosshair:before{width:76px;height:1px;left:-10px;top:28px}.screen-crosshair:after{height:76px;width:1px;top:-10px;left:28px}
+.screen-crosshair span{position:absolute;width:5px;height:5px;top:7px;right:8px;border-radius:50%;background:#ff5b4d;box-shadow:0 0 10px #ff5b4d}
+.screen-crosshair b{position:absolute;inset:17px;border:1px dashed #c35cff;border-radius:50%;animation:j86-spin 9s linear infinite}
+.screen-label,.screen-coordinates{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;color:#b9e9ed;font-size:8px;letter-spacing:1.4px}.screen-label{top:10px}.screen-label strong{color:#ff8c86}.screen-coordinates{bottom:9px;color:#c5a2df}
+.screen-wave{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);height:30px;display:flex;align-items:center;gap:4px}
+.screen-wave i{display:block;width:4px;height:10px;border-radius:4px;background:linear-gradient(#48e4e0,#c35cff);animation:j86-wave .9s ease-in-out infinite alternate}
+.screen-wave i:nth-child(2n){animation-delay:.25s}.screen-wave i:nth-child(3n){animation-delay:.5s}.screen-wave i:nth-child(4n){animation-delay:.7s}
+.monitor-neck{width:36px;height:17px;margin:auto;background:linear-gradient(90deg,#453552,#79608a,#453552);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.monitor-base{width:100px;height:8px;margin:auto;border-radius:50%;background:#6e557d;box-shadow:0 3px 10px #0008}
+.stream-controller{position:absolute;z-index:3;bottom:55px;right:8%;width:95px;height:52px;border:1px solid #b87ad6;border-radius:18px 18px 24px 24px;background:linear-gradient(145deg,#514064,#21182f);transform:rotate(-13deg);box-shadow:0 8px 18px #0008}
+.stream-controller:before,.stream-controller:after{content:"";position:absolute;bottom:-9px;width:22px;height:23px;background:#352442;border-radius:0 0 12px 12px}.stream-controller:before{left:8px;transform:rotate(12deg)}.stream-controller:after{right:8px;transform:rotate(-12deg)}
+.dpad{position:absolute;left:17px;top:17px;width:19px;height:6px;border-radius:2px;background:#c9b5d8}.dpad:after{content:"";position:absolute;left:6px;top:-6px;width:7px;height:18px;border-radius:2px;background:#c9b5d8}
+.controller-center{position:absolute;left:47px;top:23px;width:9px;height:5px;border-radius:4px;background:#21182d}
+.controller-buttons{position:absolute;right:12px;top:12px;display:grid;grid-template-columns:repeat(2,7px);gap:5px}.controller-buttons i{width:7px;height:7px;border-radius:50%;background:#48e4e0;box-shadow:0 0 6px #48e4e088}
+.stream-orbit{position:absolute;width:280px;height:170px;border:1px solid #c35cff2a;border-radius:50%;transform:rotate(-24deg);pointer-events:none}.stream-orbit-two{width:340px;height:210px;transform:rotate(28deg);border-color:#48e4e022}
+.stream-caption{z-index:2;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:7px;text-align:center}.stream-caption strong{font-size:10px;letter-spacing:2px;color:#fff}.stream-caption span{font-size:8px;letter-spacing:1.5px;color:#c9afd9}
+@keyframes j86-spin{to{transform:rotate(360deg)}}@keyframes j86-wave{to{height:27px}}@keyframes j86-glow{50%{opacity:.45;transform:translate(-50%,-50%) scale(1.35)}}@keyframes j86-status{50%{opacity:.4}}
+@media(max-width:760px){.stream-visual{min-height:290px}.stream-controller{right:4%;transform:scale(.8) rotate(-13deg);transform-origin:bottom right}}
+@media(prefers-reduced-motion:reduce){.stream-visual *{animation:none!important}}
+
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
@@ -32,7 +63,19 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer
 <body>
 <header><a class="brand" href="/">FIELD LAB MEDIA <span>× JAMMAR86</span></a><nav aria-label="JAMMAR86 navigation"><a href="/">FLM Home</a><a href="#live">Watch</a><a href="#highlights">Highlights</a><a href="#automation">Clip system</a><a href="#about">About</a><a href="#collaborate">Contact &amp; Collaborate</a></nav></header>
 <main>
-<section class="hero" aria-labelledby="jammar-title"><div class="hero-inner"><div><div class="eyebrow">FIELD LAB MEDIA PRESENTS · CREATOR CHANNEL</div><h1 id="jammar-title">JAMMAR<span>86</span></h1><p class="tagline">LIVE. LOUD. UNFILTERED.</p><p class="lead">Gaming, live reactions, chaos and the best moments pulled from the streams. Find the live channels, catch up on VODs and follow the highlights. Follow TikTok at @jam_mar86.</p><div class="actions"><a class="btn" href="https://www.youtube.com/@jammar86" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE</a><a class="btn alt" href="#socials">ALL CHANNELS</a></div></div><div class="bolt" aria-hidden="true">ϟ</div></div></section>
+<section class="hero" aria-labelledby="jammar-title"><div class="hero-inner"><div><div class="eyebrow">FIELD LAB MEDIA PRESENTS · CREATOR CHANNEL</div><h1 id="jammar-title">JAMMAR<span>86</span></h1><p class="tagline">LIVE. LOUD. UNFILTERED.</p><p class="lead">Gaming, live reactions, chaos and the best moments pulled from the streams. Find the live channels, catch up on VODs and follow the highlights. Follow TikTok at @jam_mar86.</p><div class="actions"><a class="btn" href="https://www.youtube.com/@jammar86" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE</a><a class="btn alt" href="#socials">ALL CHANNELS</a></div></div><div class="stream-visual" role="img" aria-label="Animated gaming and streaming station illustration">
+<div class="stream-topline"><span><i></i> CREATOR STATION</span><span>J86 // LIVE FEED</span></div>
+<div class="stream-monitor"><div class="monitor-screen">
+<div class="screen-grid"></div><div class="screen-glow"></div>
+<div class="screen-crosshair"><span></span><b></b></div>
+<div class="screen-label">GAME FEED <strong>● REC</strong></div>
+<div class="screen-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="screen-coordinates">JAMMAR86 // STREAM SIGNAL</div>
+</div><div class="monitor-neck"></div><div class="monitor-base"></div></div>
+<div class="stream-controller" aria-hidden="true"><span class="dpad"></span><span class="controller-center"></span><span class="controller-buttons"><i></i><i></i></span></div>
+<div class="stream-orbit stream-orbit-one"></div><div class="stream-orbit stream-orbit-two"></div>
+<div class="stream-caption"><strong>READY WHEN YOU ARE</strong><span>VODS · HIGHLIGHTS · COMMUNITY</span></div>
+</div></div></section>
 <div id="socials" class="socials" aria-label="JAMMAR86 social channels">
 <a class="social" href="https://kick.com/jammar86" target="_blank" rel="noopener noreferrer">KICK<small>@jammar86</small></a>
 <a class="social" href="https://x.com/jammar86" target="_blank" rel="noopener noreferrer">X / TWITTER<small>@jammar86</small></a>
