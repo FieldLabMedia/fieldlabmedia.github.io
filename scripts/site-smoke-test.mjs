@@ -127,6 +127,8 @@ else {
 const swPath = path.join(root, "sw.js");
 if (fs.existsSync(swPath)) {
   const sw = fs.readFileSync(swPath, "utf8");
+  try { new vm.Script(sw, { filename: "sw.js" }); }
+  catch (e) { fail(`sw.js: JavaScript syntax error: ${e.message}`); }
   const shell = sw.match(/const APP_SHELL = \[([\s\S]*?)\];/)?.[1] || "";
   for (const m of shell.matchAll(/["']([^"']+)["']/g)) {
     const target = routeToFile(m[1]);
