@@ -292,8 +292,24 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 @media(prefers-reduced-motion:reduce){.radar-echo{animation:none!important}}
 
 
-/* Do not float a radar over the room: it belongs inside the monitor artwork. */
-.room-radar{display:none!important}
+
+
+/* Radar belongs INSIDE the center gameplay monitor, never across the room. */
+.room-radar{
+ position:absolute;z-index:2;left:49.5%;top:44.5%;
+ width:clamp(82px,10.5vw,150px);aspect-ratio:1;
+ transform:translate(-50%,-50%);border:1px solid #68f5ee88;border-radius:50%;
+ overflow:hidden;pointer-events:none;opacity:.78;mix-blend-mode:screen;
+ box-shadow:0 0 12px #48e4e044,inset 0 0 12px #48e4e033;
+ background:radial-gradient(circle,transparent 0 24%,#48e4e033 24.5% 25%,transparent 25.5% 49%,#48e4e033 49.5% 50%,transparent 50.5%);
+}
+.room-radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,transparent 49.5%,#68f5ee66 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#68f5ee66 50%,transparent 50.5%)}
+.room-radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 78%,#48e4e000 79%,#48e4e088 100%);animation:inScreenRadar 4.8s linear infinite}
+.room-radar-sweep:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#d5fffc;box-shadow:0 0 8px #48e4e0;transform:translate(-50%,-50%)}
+@keyframes inScreenRadar{to{transform:rotate(360deg)}}
+@media(max-width:700px){.room-radar{left:50%;top:34%;width:clamp(58px,17vw,100px)}}
+@media(prefers-reduced-motion:reduce){.room-radar-sweep{animation:none}}
+
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
@@ -306,7 +322,7 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 </head>
 <body><main class="room-page" aria-label="Interactive JAMMAR86 gaming room">
 <div class="room-brand">JAMMAR<span>86</span> CREATOR STUDIO</div>
-<!-- Radar effect held until it can be integrated into the actual background monitor artwork. -->
+<div class="room-radar" aria-hidden="true"><span class="room-radar-sweep"></span></div>
 <div class="room-ambient-displays" aria-hidden="true">
   <div class="ambient-monitor ambient-monitor-left"><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
   <div class="ambient-monitor ambient-monitor-center"><span class="ambient-game-scene"></span><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
