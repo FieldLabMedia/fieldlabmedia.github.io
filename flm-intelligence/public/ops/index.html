@@ -40,7 +40,7 @@
  const agentSelect=document.getElementById("agent");
  const tokenInput=document.getElementById("token"), connect=document.getElementById("connect"), disconnect=document.getElementById("disconnect"), form=document.getElementById("form"), prompt=document.getElementById("prompt"), send=document.getElementById("send"), output=document.getElementById("output");
  const renderHistory=(history)=>{
-  output.textContent=history.length?history.map(item=>(item.role==="user"?"YOU":"FLM TEAM")+"\\n"+item.content).join("\\n\\n────────────────────────\\n\\n"):"No messages saved for this agent yet. Send the first assignment below.";
+  output.textContent=history.length?history.map(item=>(item.role==="user"?"YOU":"FLM TEAM")+"\n"+item.content).join("\n\n────────────────────────\n\n"):"No messages saved for this agent yet. Send the first assignment below.";
  };
  const loadHistory=async()=>{
   if(!token)return;
