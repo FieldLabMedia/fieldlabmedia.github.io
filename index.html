@@ -423,6 +423,27 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .skip-link:focus{transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+/* Accessible motion control: honor reduced-motion preferences, with an explicit opt-in for this display. */
+.flm-motion-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 11px;border:1px solid #5bdde9;border-radius:8px;background:#0b2531;color:#bafaff;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.3px;cursor:pointer}
+.flm-motion-toggle:hover{background:#123d4b}
+.flm-motion-toggle[hidden]{display:none}
+.station-node{animation:flmMeshNodePulse 2.6s ease-in-out infinite}
+.station-node.n2{animation-delay:.8s}.station-node.n3{animation-delay:1.6s}
+.station-orbit{animation:flmOrbitDrift 4.5s ease-in-out infinite alternate}
+@keyframes flmMeshNodePulse{0%,100%{opacity:.4;transform:scale(.72)}50%{opacity:1;transform:scale(1.45)}}
+@keyframes flmOrbitDrift{from{transform:rotate(-34deg) translateX(-7px)}to{transform:rotate(8deg) translateX(7px)}}
+html.flm-motion-enabled .radar-sweep{animation:flm-radar-rotate 12s linear infinite!important;opacity:1!important}
+html.flm-motion-enabled .radar-contact{animation:flm-contact-pulse 3.8s ease-in-out infinite!important}
+html.flm-motion-enabled .flm-cc-sweep{animation:flmSweep 5.5s linear infinite!important}
+html.flm-motion-enabled .flm-cc-arm{animation:flmType 1.7s ease-in-out infinite alternate!important}
+html.flm-motion-enabled .flm-cc-readouts span:after{animation:flm-readout-pulse 4s ease-in-out infinite alternate!important}
+html.flm-motion-enabled .flm-command-center:after{animation:flm-room-light-pass 18s ease-in-out infinite!important}
+html.flm-motion-enabled .flm-station-readout:after{animation:flmStationSpin 24s linear infinite!important}
+html.flm-motion-enabled .station-orbit{animation:flmOrbitDrift 4.5s ease-in-out infinite alternate!important}
+html.flm-motion-enabled .station-node{animation:flmMeshNodePulse 2.6s ease-in-out infinite!important}
+html.flm-motion-enabled .station-node.n2{animation-delay:.8s!important}
+html.flm-motion-enabled .station-node.n3{animation-delay:1.6s!important}
+
 </style>
 <meta name="description" content="Practical GMRS, amateur radio, Meshtastic and MeshCore guides, antenna calculators and free field-planning tools from Field Lab Media.">
 <meta name="robots" content="index,follow">
@@ -474,7 +495,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   <a class="flm-j86-room-preview" href="/jammar86/" aria-label="Enter the JAMMAR86 gaming and streaming room"><span class="flm-j86-preview-top"><b>JAMMAR86 / CREATOR STUDIO</b><i>STUDIO ACCESS</i></span><span class="flm-j86-preview-screens"><i class="preview-screen preview-screen-main"><b>LIVE</b><small>GAMEPLAY · STREAMS · VODS</small></i><i class="preview-screen preview-screen-side"><b>CHAT</b><small>COMMUNITY FEED</small></i></span><span class="flm-j86-preview-console">CREATOR NETWORK <b>↗ ENTER STUDIO</b></span></a>
 </section>
 <section class="flm-command-center" id="flm-command-center" aria-labelledby="flm-cc-title">
-  <div class="flm-cc-top"><span class="flm-cc-kicker">FIELD LAB MEDIA / HEADQUARTERS</span><span class="flm-cc-status">● OPERATIONS ONLINE · PUBLIC ACCESS</span></div>
+  <div class="flm-cc-top"><span class="flm-cc-kicker">FIELD LAB MEDIA / HEADQUARTERS</span><span class="flm-cc-status">● OPERATIONS ONLINE · PUBLIC ACCESS</span><button class="flm-motion-toggle" id="flm-motion-toggle" type="button" aria-pressed="false" hidden>Enable display motion</button></div>
   <h2 class="flm-cc-title" id="flm-cc-title">Welcome to the command center.</h2>
   <p class="flm-cc-intro">Explore communications, field intelligence, network operations and equipment. Every station opens a real guide or working tool—no information is hidden behind the experience.</p>
   <div class="flm-cc-grid">
@@ -625,6 +646,17 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     input.value = button.dataset.query || "";
     applyFilter();
   }));
+})();
+(() => {
+  const preference = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  const button = document.getElementById("flm-motion-toggle");
+  if (!preference || !preference.matches || !button) return;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const enabled = document.documentElement.classList.toggle("flm-motion-enabled");
+    button.textContent = enabled ? "Pause display motion" : "Enable display motion";
+    button.setAttribute("aria-pressed", String(enabled));
+  });
 })();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
