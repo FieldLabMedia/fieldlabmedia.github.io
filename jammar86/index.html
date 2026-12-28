@@ -198,13 +198,13 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 /* Full-scene creator composition: the operator faces the screens, not the visitor. */
 .room-operator,.room-operator-label{display:none!important}
 .room-ambient-displays{display:none}
-.room-creator-scene{position:absolute;z-index:1;left:50%;top:5%;transform:translateX(-50%);width:min(100%,1500px);height:88%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 12px 30px #0009)}
+.room-creator-scene{display:none!important}
 .room-page{background:#080711}
 .room-page:before{background-size:cover;background-position:center}
 .room-hotspot{z-index:4}
 @media(max-width:700px){
  .room-page:before{background-size:auto 58%;background-position:center 0}
- .room-creator-scene{position:absolute;top:105px;left:50%;width:100%;height:clamp(270px,75vw,360px);object-fit:contain;object-position:center top;transform:translateX(-50%);opacity:1}
+ .room-creator-scene{display:none!important}
  .room-controls{margin-top:clamp(290px,82vw,365px)}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -230,7 +230,7 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
   <div class="ambient-monitor ambient-monitor-right"><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
   <span class="ambient-rgb ambient-rgb-one"></span><span class="ambient-rgb ambient-rgb-two"></span>
 </div>
-<img class="room-creator-scene" src="/assets/jammar86-operator-studio.svg" alt="Rear view of a creator seated in a gaming chair, wearing a headset and facing multiple monitors at the streaming desk" loading="eager" />
+<!-- Main room artwork is supplied by the full-screen photographic room background; removed the rejected cartoon overlay. -->
 <div class="room-tag">FIELD LAB MEDIA PRESENTS</div><div class="room-hint">WELCOME TO THE ROOM · EXPLORE THE HOTSPOTS</div>
 <div class="room-controls" aria-label="JAMMAR86 room destinations">
 <a class="room-hotspot room-youtube" href="https://www.youtube.com/@jammar86" target="_blank" rel="noopener noreferrer"><span class="glyph">▶</span><span>JAMMAR86 YOUTUBE<small>SUBSCRIBE · WATCH</small></span></a>
