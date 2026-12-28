@@ -416,6 +416,13 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 @media(max-width:700px){.flm-jammar-entry{grid-template-columns:1fr;gap:16px}.flm-j86-room-preview{min-height:205px}.flm-cc-grid{grid-template-columns:1fr}.flm-cc-center,.flm-cc-column:last-child{grid-column:auto;grid-row:auto}}
 @media(prefers-reduced-motion:reduce){.station-orbit,.flm-station-readout:after{animation:none!important}}
 
+
+/* Keyboard access: visible focus and a skip path past the navigation. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #8df2f5;outline-offset:3px}
+.skip-link{position:fixed;z-index:1000;top:10px;left:10px;transform:translateY(-160%);padding:10px 14px;border:2px solid var(--cyan);border-radius:8px;background:#07131b;color:#fff;font-weight:700}
+.skip-link:focus{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 <meta name="description" content="Practical GMRS, amateur radio, Meshtastic and MeshCore guides, antenna calculators and free field-planning tools from Field Lab Media.">
 <meta name="robots" content="index,follow">
@@ -445,9 +452,10 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   gtag('config', 'G-KRLBBT4F0T');
 </script>
 </head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header><a class="brand" href="/"><span class="logo">FLM</span><span><strong>FIELD LAB MEDIA</strong><small>RADIO · MAPPING · OFF-GRID FIELD TECHNOLOGY</small></span></a>
 <nav aria-label="Main navigation"><a href="/jammar86/">JAMMAR86</a><a href="/resources/">Free Tools</a><a href="/gmrs-guide/">GMRS</a><a href="/amateur-radio/">Amateur Radio</a><a href="/antenna-field-guide/">Antennas</a><a href="/meshtastic-guide/">Meshtastic</a><a href="/meshcore-guide/">MeshCore</a><a href="/communications-help/">Radio Q&amp;A</a><a href="/gear/">Gear</a><a href="/premium-guides/">Premium Guides</a><a href="/feedback/">Feedback</a></nav></header>
-<main>
+<main id="main-content">
 <section class="hero"><div class="hero-copy"><div class="eyebrow">INDEPENDENT FIELD TECHNOLOGY · BUILT TO BE USEFUL</div>
 <h1>GMRS &amp; radio communications.<br><em>Practical field tools and guides.</em></h1>
 <p class="lead">Practical radio knowledge for the real world. Explore GMRS, antennas, Meshtastic and MeshCore, then use free tools to plan, calculate and troubleshoot your setup—with clear limits and sources.</p>
