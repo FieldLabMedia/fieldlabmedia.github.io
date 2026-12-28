@@ -276,6 +276,21 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 }
 @media(prefers-reduced-motion:reduce){.room-youtube,.room-youtube .glyph,.room-radar-sweep{animation:none!important}}
 
+
+/* Radar has a real user control: pause/resume the sweep; echoes are decorative only. */
+.room-radar{z-index:2}
+.radar-echo{position:absolute;width:5px;height:5px;border-radius:50%;background:#9bfff7;box-shadow:0 0 9px 3px #48e4e088;opacity:.75}
+.radar-echo-one{left:67%;top:28%;animation:radarEcho 3.8s ease-in-out infinite}
+.radar-echo-two{left:28%;top:62%;animation:radarEcho 4.6s ease-in-out infinite .8s}
+.radar-echo-three{left:73%;top:72%;animation:radarEcho 5.1s ease-in-out infinite 1.4s}
+.radar-toggle{position:absolute;right:8px;bottom:8px;z-index:2;width:27px;height:27px;border:1px solid #83eee6;border-radius:50%;background:#091b24dd;color:#cffffa;font-weight:bold;cursor:pointer;box-shadow:0 0 10px #48e4e055}
+.radar-toggle:focus-visible{outline:2px solid white;outline-offset:3px}
+.radar-caption{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);width:max-content;max-width:180px;color:#a9e9e5;font:700 7px/1.2 Arial;letter-spacing:1.2px;text-shadow:0 1px 4px #000}
+.room-radar.is-paused .room-radar-sweep,.room-radar.is-paused .radar-echo{animation-play-state:paused}
+@keyframes radarEcho{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+@media(max-width:700px){.radar-caption{font-size:6px;bottom:-17px}.radar-toggle{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.radar-echo{animation:none!important}}
+
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
@@ -288,7 +303,7 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 </head>
 <body><main class="room-page" aria-label="Interactive JAMMAR86 gaming room">
 <div class="room-brand">JAMMAR<span>86</span> CREATOR STUDIO</div>
-<div class="room-radar" aria-hidden="true"><span class="room-radar-sweep"></span><span class="room-radar-cross"></span></div>
+<div class="room-radar" role="group" aria-label="Decorative radar display"><span class="room-radar-sweep" aria-hidden="true"></span><span class="room-radar-cross" aria-hidden="true"></span><i class="radar-echo radar-echo-one" aria-hidden="true"></i><i class="radar-echo radar-echo-two" aria-hidden="true"></i><i class="radar-echo radar-echo-three" aria-hidden="true"></i><button class="radar-toggle" type="button" aria-pressed="false" aria-label="Pause radar sweep">Ⅱ</button><span class="radar-caption">SCANNING DISPLAY · VISUAL EFFECT</span></div>
 <div class="room-ambient-displays" aria-hidden="true">
   <div class="ambient-monitor ambient-monitor-left"><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
   <div class="ambient-monitor ambient-monitor-center"><span class="ambient-game-scene"></span><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
@@ -313,6 +328,18 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 </div>
 <div class="room-footer">JAMMAR86 · GAMING · STREAMS · COMMUNITY · BY FIELD LAB MEDIA</div></main>
 <script>(function(){
+
+ const radar=document.querySelector('.room-radar');
+ const radarToggle=document.querySelector('.radar-toggle');
+ if(radar&&radarToggle){
+   radarToggle.addEventListener('click',()=>{
+     const paused=radar.classList.toggle('is-paused');
+     radarToggle.setAttribute('aria-pressed',String(paused));
+     radarToggle.setAttribute('aria-label',paused?'Resume radar sweep':'Pause radar sweep');
+     radarToggle.textContent=paused?'▶':'Ⅱ';
+   });
+ }
+
  const panels=[...document.querySelectorAll('.room-panel')];
  const triggers=[...document.querySelectorAll('[data-room-panel]')];
  let lastTrigger=null;
