@@ -236,10 +236,10 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 <a class="room-hotspot room-youtube" href="https://www.youtube.com/@jammar86" target="_blank" rel="noopener noreferrer"><span class="glyph">▶</span><span>JAMMAR86 YOUTUBE<small>SUBSCRIBE · WATCH</small></span></a>
 <a class="room-hotspot room-live" href="https://www.twitch.tv/jammar86" target="_blank" rel="noopener noreferrer"><span class="glyph">🟣</span><span>LIVE STREAM<small>OPEN TWITCH</small></span></a>
 <a class="room-hotspot room-vods" href="https://www.youtube.com/@jammar86/videos" target="_blank" rel="noopener noreferrer"><span class="glyph">▣</span><span>VODS &amp; SHORTS<small>WATCH LATEST</small></span></a>
-<button class="room-hotspot room-social" data-room-panel="social-panel" type="button"><span class="glyph">🎮</span><span>COMMUNITY<small>ALL CHANNELS</small></span></button>
-<button class="room-hotspot room-contact" data-room-panel="contact-panel" type="button"><span class="glyph">✉</span><span>CONTACT STATION<small>COLLABORATE</small></span></button>
-<button class="room-hotspot room-chair-hotspot" data-room-panel="profile-panel" type="button"><span class="glyph">🪑</span><span>CREATOR CHAIR<small>MEET JAMMAR86</small></span></button>
-<button class="room-hotspot room-rig-hotspot" data-room-panel="setup-panel" type="button"><span class="glyph">🖥️</span><span>GAMING RIG<small>THE SETUP</small></span></button>
+<button class="room-hotspot room-social" data-room-panel="social-panel" aria-controls="social-panel" aria-expanded="false" type="button"><span class="glyph">🎮</span><span>COMMUNITY<small>ALL CHANNELS</small></span></button>
+<button class="room-hotspot room-contact" data-room-panel="contact-panel" aria-controls="contact-panel" aria-expanded="false" type="button"><span class="glyph">✉</span><span>CONTACT STATION<small>COLLABORATE</small></span></button>
+<button class="room-hotspot room-chair-hotspot" data-room-panel="profile-panel" aria-controls="profile-panel" aria-expanded="false" type="button"><span class="glyph">🪑</span><span>CREATOR CHAIR<small>MEET JAMMAR86</small></span></button>
+<button class="room-hotspot room-rig-hotspot" data-room-panel="setup-panel" aria-controls="setup-panel" aria-expanded="false" type="button"><span class="glyph">🖥️</span><span>GAMING RIG<small>THE SETUP</small></span></button>
 <a class="room-hotspot room-home" href="https://fieldlabmedia.com/">⌂ FIELD LAB MEDIA</a>
 <div class="room-panel" id="profile-panel" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden><button class="room-panel-close" data-room-close type="button">Close ✕</button><h2 id="profile-title">The Creator Behind the Chair</h2><p>Welcome to the JAMMAR86 creator hub. Catch the streams, explore the clips and follow the next drop.</p></div>
 <div class="room-panel" id="setup-panel" role="dialog" aria-modal="true" aria-labelledby="setup-title" hidden><button class="room-panel-close" data-room-close type="button">Close ✕</button><h2 id="setup-title">The Gaming Rig</h2><p>This station connects visitors to the equipment and field-technology side of Field Lab Media. The creator’s exact gaming hardware list will be added when the setup details are confirmed.</p><div class="room-panel-links"><a href="https://fieldlabmedia.com/gear/">Explore the FLM Gear Bay</a><a href="https://fieldlabmedia.com/partners/">Equipment and partner information</a></div></div>
@@ -247,7 +247,32 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 <div class="room-panel" id="contact-panel" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden><button class="room-panel-close" data-room-close type="button">Close ✕</button><h2 id="contact-title">Contact &amp; Collaborate</h2><p>For gaming collaborations, creator opportunities and sponsorships, contact Field Lab Media.</p><div class="room-panel-links"><a href="mailto:fieldlabmedia@gmail.com?subject=JAMMAR86%20Collaboration">Email the team</a><a href="https://fieldlabmedia.com/partners/">FLM Partnerships</a></div></div>
 </div>
 <div class="room-footer">JAMMAR86 · GAMING · STREAMS · COMMUNITY · BY FIELD LAB MEDIA</div></main>
-<script>(function(){const ps=[...document.querySelectorAll('.room-panel')];const close=()=>ps.forEach(p=>p.hidden=true);document.querySelectorAll('[data-room-panel]').forEach(b=>b.addEventListener('click',()=>{close();document.getElementById(b.dataset.roomPanel).hidden=false}));document.querySelectorAll('[data-room-close]').forEach(b=>b.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();</script><script>
+<script>(function(){
+ const panels=[...document.querySelectorAll('.room-panel')];
+ const triggers=[...document.querySelectorAll('[data-room-panel]')];
+ let lastTrigger=null;
+ function closePanels(){
+   panels.forEach(panel=>{panel.hidden=true;});
+   triggers.forEach(trigger=>trigger.setAttribute('aria-expanded','false'));
+   if(lastTrigger){lastTrigger.focus();lastTrigger=null;}
+ }
+ triggers.forEach(trigger=>trigger.addEventListener('click',()=>{
+   panels.forEach(panel=>panel.hidden=true);
+   triggers.forEach(item=>item.setAttribute('aria-expanded','false'));
+   const panel=document.getElementById(trigger.dataset.roomPanel);
+   if(!panel)return;
+   lastTrigger=trigger;
+   panel.hidden=false;
+   trigger.setAttribute('aria-expanded','true');
+   const closeButton=panel.querySelector('[data-room-close]');
+   if(closeButton)closeButton.focus();
+ }));
+ document.querySelectorAll('[data-room-close]').forEach(button=>button.addEventListener('click',closePanels));
+ panels.forEach(panel=>panel.addEventListener('click',event=>{if(event.target===panel)closePanels();}));
+ document.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&panels.some(panel=>!panel.hidden))closePanels();
+ });
+})();</script><script>
 (function(){var host=window.location.hostname.toLowerCase();var tokens={"fieldlabmedia.com":"34b4a13e505849ff86c6b9a0ee962009","fieldlabmedia.github.io":"314594b491c340a0819749106c25d17b"};var token=tokens[host];if(!token)return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.dataset.cfBeacon=JSON.stringify({token:token});document.head.appendChild(s)})();
 </script>
 </body></html>
