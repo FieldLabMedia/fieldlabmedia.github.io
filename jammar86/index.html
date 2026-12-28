@@ -291,6 +291,9 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 @media(max-width:700px){.radar-caption{font-size:6px;bottom:-17px}.radar-toggle{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){.radar-echo{animation:none!important}}
 
+
+/* Do not float a radar over the room: it belongs inside the monitor artwork. */
+.room-radar{display:none!important}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
@@ -303,7 +306,7 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 </head>
 <body><main class="room-page" aria-label="Interactive JAMMAR86 gaming room">
 <div class="room-brand">JAMMAR<span>86</span> CREATOR STUDIO</div>
-<div class="room-radar" role="group" aria-label="Decorative radar display"><span class="room-radar-sweep" aria-hidden="true"></span><span class="room-radar-cross" aria-hidden="true"></span><i class="radar-echo radar-echo-one" aria-hidden="true"></i><i class="radar-echo radar-echo-two" aria-hidden="true"></i><i class="radar-echo radar-echo-three" aria-hidden="true"></i><button class="radar-toggle" type="button" aria-pressed="false" aria-label="Pause radar sweep">Ⅱ</button><span class="radar-caption">SCANNING DISPLAY · VISUAL EFFECT</span></div>
+<!-- Radar effect held until it can be integrated into the actual background monitor artwork. -->
 <div class="room-ambient-displays" aria-hidden="true">
   <div class="ambient-monitor ambient-monitor-left"><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
   <div class="ambient-monitor ambient-monitor-center"><span class="ambient-game-scene"></span><span class="ambient-ui"><i></i><i></i><i></i><b></b><em></em></span></div>
