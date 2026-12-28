@@ -101,6 +101,24 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 @keyframes roomSignal{0%,100%{box-shadow:0 0 16px #b94cff45}50%{box-shadow:0 0 28px #54e8ff8a}}
 @keyframes roomPanelIn{from{opacity:0;transform:translate(-50%,-47%)}to{opacity:1;transform:translate(-50%,-50%)}}
 @media(prefers-reduced-motion:reduce){.room-page:after,.room-youtube,.room-monitor,.room-panel{animation:none}}
+
+/* Creator avatar seated at the streaming desk */
+.room-operator{position:absolute;z-index:1;left:17%;bottom:42px;width:128px;height:205px;pointer-events:none;filter:drop-shadow(0 4px 16px #000b)}
+.room-operator .operator-head{position:absolute;left:47px;top:13px;width:35px;height:42px;border-radius:48% 48% 44% 44%;background:linear-gradient(100deg,#805d4f,#d0a184 52%,#765348);box-shadow:inset -5px 0 0 #4e3940}
+.room-operator .operator-hair{position:absolute;left:44px;top:7px;width:41px;height:19px;border-radius:20px 20px 7px 7px;background:linear-gradient(90deg,#17151d,#39303a 55%,#15131a)}
+.room-operator .operator-headset{position:absolute;left:42px;top:15px;width:45px;height:35px;border:4px solid #21182e;border-bottom:0;border-radius:23px 23px 0 0}
+.room-operator .operator-headset:after{content:"";position:absolute;right:-5px;top:22px;width:8px;height:13px;border-radius:4px;background:#48e4e0;box-shadow:0 0 9px #48e4e0}
+.room-operator .operator-body{position:absolute;left:24px;top:52px;width:83px;height:91px;border-radius:34px 34px 12px 12px;background:linear-gradient(100deg,#111827,#39465c 48%,#141a2a);border:1px solid #a77bc455}
+.room-operator .operator-arm{position:absolute;left:18px;top:89px;width:57px;height:17px;border-radius:12px;background:linear-gradient(#45516a,#202a3d);transform:rotate(23deg);transform-origin:right center}
+.room-operator .operator-arm.right{left:66px;transform:rotate(-23deg);transform-origin:left center}
+.room-operator .operator-hand{position:absolute;left:7px;top:115px;width:19px;height:10px;border-radius:7px;background:#bd9278;transform:rotate(8deg)}
+.room-operator .operator-hand.right{left:101px;transform:rotate(-8deg)}
+.room-operator .operator-chair-back{position:absolute;left:16px;top:51px;width:98px;height:130px;border:3px solid #8d61a6;border-radius:35px 35px 16px 16px;background:linear-gradient(90deg,#21162e,#49315f 48%,#171323);z-index:-1;box-shadow:0 0 22px #a84cff33}
+.room-operator .operator-chair-back:after{content:"";position:absolute;left:18px;right:18px;top:18px;height:80px;border:1px solid #c35cff44;border-radius:20px;background:linear-gradient(145deg,#251a36,#111522)}
+.room-operator .operator-keyboard{position:absolute;left:25px;bottom:2px;width:79px;height:10px;border:1px solid #bd8cdb;border-radius:4px;background:repeating-linear-gradient(90deg,#c79ce0 0 4px,#342342 5px 8px);box-shadow:0 0 12px #c35cff55}
+.room-operator-label{position:absolute;z-index:2;left:17%;bottom:22px;transform:translateX(-5%);font-size:9px;letter-spacing:1.5px;color:#f0d8ff;text-shadow:0 2px 8px #000;pointer-events:none}
+@media(max-width:700px){.room-operator{left:50%;transform:translateX(-50%) scale(.76);transform-origin:bottom center;bottom:42px}.room-operator-label{left:50%;transform:translateX(-50%);bottom:20px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.room-operator *{animation:none!important}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
@@ -112,7 +130,9 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 </script>
 </head>
 <body><main class="room-page" aria-label="Interactive JAMMAR86 gaming room">
-<div class="room-brand">JAMMAR<span>86</span> CREATOR STUDIO</div><div class="room-tag">FIELD LAB MEDIA PRESENTS</div><div class="room-hint">WELCOME TO THE ROOM · EXPLORE THE HOTSPOTS</div>
+<div class="room-brand">JAMMAR<span>86</span> CREATOR STUDIO</div>
+<div class="room-operator" role="img" aria-label="Stylized JAMMAR86 avatar seated in a gaming chair, wearing a headset and working at the streaming desk"><span class="operator-chair-back"></span><span class="operator-head"></span><span class="operator-hair"></span><span class="operator-headset"></span><span class="operator-body"></span><span class="operator-arm"></span><span class="operator-arm right"></span><span class="operator-hand"></span><span class="operator-hand right"></span><span class="operator-keyboard"></span></div><div class="room-operator-label">ON THE DESK · JAMMAR86</div>
+<div class="room-tag">FIELD LAB MEDIA PRESENTS</div><div class="room-hint">WELCOME TO THE ROOM · EXPLORE THE HOTSPOTS</div>
 <a class="room-hotspot room-youtube" href="https://www.youtube.com/@jammar86" target="_blank" rel="noopener noreferrer"><span class="glyph">▶</span><span>JAMMAR86 YOUTUBE<small>SUBSCRIBE · WATCH</small></span></a>
 <a class="room-hotspot room-live" href="https://www.twitch.tv/jammar86" target="_blank" rel="noopener noreferrer"><span class="glyph">🟣</span><span>LIVE STREAM<small>OPEN TWITCH</small></span></a>
 <a class="room-hotspot room-vods" href="https://www.youtube.com/@jammar86/videos" target="_blank" rel="noopener noreferrer"><span class="glyph">▣</span><span>VODS &amp; SHORTS<small>WATCH LATEST</small></span></a>
