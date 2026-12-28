@@ -8,6 +8,94 @@
 <link rel="canonical" href="https://fieldlabmedia.com/gmrs-repeater-programming/">
 <meta property="og:type" content="website"><meta property="og:title" content="GMRS Repeater Programming Worksheet | FLM"><meta property="og:description" content="Record GMRS repeater frequency pairs, separate TX and RX tones, access details and field notes in a free printable worksheet."><meta property="og:url" content="https://fieldlabmedia.com/gmrs-repeater-programming/"><meta property="og:site_name" content="Field Lab Media">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="GMRS Repeater Programming Worksheet | FLM"><meta name="twitter:description" content="A free, printable worksheet for accurately recording GMRS repeater settings.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"GMRS Repeater Programming Worksheet","url":"https://fieldlabmedia.com/gmrs-repeater-programming/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"A browser-based worksheet for recording GMRS repeater frequency pairs, separate transmit and receive tones, access details and field notes."}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b8c3ce;--accent:#48dce9;--line:#34414e;--warn:#f2c879}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}a{color:var(--accent);text-underline-offset:3px}header,main,footer{max-width:960px;margin:auto;padding:20px 24px}header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{font-weight:bold;color:var(--text);text-decoration:none;letter-spacing:2px}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text)}.hero{padding:38px 0 22px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:bold}h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:10px 0}h2{font-size:25px;line-height:1.2;margin:8px 0 12px}h3{margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px}.panel,.notice{background:var(--panel);border:1px solid var(--line);padding:18px;margin:16px 0}.notice{border-left:3px solid var(--warn)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-weight:bold;font-size:14px}.field input,.field select,.field textarea{width:100%;min-width:0;padding:11px;border:1px solid #607080;border-radius:4px;background:#0d131a;color:var(--text);font:inherit}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--accent);outline-offset:2px}.muted{font-size:13px;color:var(--muted)}.freq{font-size:clamp(22px,4vw,30px);font-weight:bold;letter-spacing:.3px;color:var(--accent);font-variant-numeric:tabular-nums}.freqbox{background:#0d131a;border:1px solid var(--line);padding:14px;margin:10px 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.button{border:1px solid var(--accent);background:var(--accent);color:#071419;padding:11px 16px;font:inherit;font-weight:bold;cursor:pointer}.button.secondary{background:transparent;color:var(--accent)}.result{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.small{font-size:13px}footer{border-top:1px solid var(--line);font-size:13px}@media(max-width:650px){header{flex-direction:column}.grid{grid-template-columns:1fr}}@media print{body{background:#fff;color:#111;font:11pt/1.4 Arial,sans-serif}header,footer,.no-print{display:none!important}main{max-width:none;padding:0}.hero{padding:8px 0}.panel,.notice,.freqbox{background:#fff;color:#111;border:1px solid #aaa;break-inside:avoid}p,li,.muted{color:#222}.freq{color:#111}.field input,.field select,.field textarea{background:#fff;color:#111;border:1px solid #777}.grid{grid-template-columns:1fr 1fr}a{color:#111;text-decoration:underline}}
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KRLBBT4F0T');
+</script>
+</head>
+<body>
+<header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/communications/">Communications</a><a href="/gmrs-guide/">GMRS guide</a><a href="/gmrs-repeater-map/">Repeater map</a><a href="/resources/">Free tools</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">FREE FIELD WORKSHEET · GMRS</div><h1>GMRS Repeater <span style="color:var(--accent)">Programming Sheet</span></h1><p class="lead">Record the repeater's published channel pair, the tones it actually requires, and its access rules before programming your radio. Then print or save a clean field copy.</p></div>
+<div class="notice"><strong>Important:</strong> This worksheet does not discover repeater settings or grant permission to use a repeater. Confirm the current listing and access requirements with the repeater owner or operator. A tone is not an access credential, and hearing a repeater does not mean you are authorized to use it.</div>
+<section class="panel">
+<h2>1. Repeater details</h2>
+<div class="grid">
+<div class="field"><label for="repeater">Repeater name / callsign</label><input id="repeater" placeholder="Example: local club repeater"></div>
+<div class="field"><label for="location">Location / coverage area</label><input id="location" placeholder="Town, region or site name"></div>
+<div class="field"><label for="source">Listing or owner source</label><input id="source" placeholder="URL, directory entry or contact"></div>
+<div class="field"><label for="access">Access status</label><select id="access"><option value="Confirm with owner">Confirm with owner</option><option value="Open — owner listing confirms">Open — owner listing confirms</option><option value="Closed / members only">Closed / members only</option><option value="Permission granted — details recorded">Permission granted — details recorded</option><option value="Not currently available">Not currently available</option></select></div>
+</div>
+</section>
+<section class="panel">
+<h2>2. Select the published GMRS repeater pair</h2>
+<p>Choose by the repeater's published <strong>462 MHz output</strong>. The worksheet calculates the corresponding 467 MHz input for your mobile or handheld radio.</p>
+<div class="field"><label for="channel">Repeater output frequency (MHz)</label><select id="channel">
+<option value="462.5500">462.5500 MHz</option><option value="462.5750">462.5750 MHz</option><option value="462.6000">462.6000 MHz</option><option value="462.6250">462.6250 MHz</option><option value="462.6500">462.6500 MHz</option><option value="462.6750">462.6750 MHz</option><option value="462.7000">462.7000 MHz</option><option value="462.7250">462.7250 MHz</option>
+</select></div>
+<div class="grid">
+<div class="freqbox"><div class="muted">YOUR RADIO TRANSMITS · REPEATER INPUT</div><div class="freq" id="radioTx">467.5500 MHz</div></div>
+<div class="freqbox"><div class="muted">YOUR RADIO RECEIVES · REPEATER OUTPUT</div><div class="freq" id="radioRx">462.5500 MHz</div></div>
+</div>
+<p class="muted">The paired frequencies are 5 MHz apart. These are the eight GMRS main-channel repeater pairs in 47 CFR § 95.1763. Radio manufacturers may assign different memory-channel numbers; program by frequency, not by an assumed channel label.</p>
+</section>
+<section class="panel">
+<h2>3. Enter the tones exactly as published</h2>
+<p>Transmit and receive tones can differ. Do not assume the same CTCSS/DCS setting is used in both directions. Choose “None” when the owner specifies carrier squelch/no tone.</p>
+<div class="grid">
+<div class="field"><label for="txTone">Your radio TX tone → repeater</label><input id="txTone" placeholder="Example: CTCSS 141.3 Hz or DCS 023N"></div>
+<div class="field"><label for="rxTone">Your radio RX tone ← repeater</label><input id="rxTone" placeholder="Example: CTCSS 100.0 Hz, DCS, or None"></div>
+<div class="field"><label for="mode">Radio mode / bandwidth as specified</label><select id="mode"><option>Use radio and repeater manufacturer's specified setting</option><option>Other — verify with owner</option></select></div>
+<div class="field"><label for="radio">Radio make / model</label><input id="radio" placeholder="Your exact radio model"></div>
+</div>
+</section>
+<section class="panel">
+<h2>4. Field notes and verification</h2>
+<div class="grid">
+<div class="field"><label for="owner">Owner contact / permission notes</label><textarea id="owner" rows="3" placeholder="Who confirmed access and when?"></textarea></div>
+<div class="field"><label for="notes">Programming / test notes</label><textarea id="notes" rows="3" placeholder="Radio memory name, successful receive check, test notes…"></textarea></div>
+</div>
+<div class="result"><h3>Programming summary</h3><p><strong id="summaryName">Repeater not named</strong></p><p id="summaryPair">Radio TX: 467.5500 MHz · Radio RX: 462.5500 MHz</p><p id="summaryTones">TX tone: not entered · RX tone: not entered</p><p id="summaryAccess">Access: Confirm with owner</p></div>
+<div class="actions no-print"><button class="button" type="button" id="print">Print / Save as PDF</button><button class="button secondary" type="button" id="clear">Clear worksheet</button></div>
+</section>
+<section class="panel">
+<h2>Before you transmit</h2>
+<ul><li>Confirm the repeater is active and that you have permission to use it.</li><li>Verify transmit and receive frequencies, tones, bandwidth and any special operating instructions against the current owner listing.</li><li>Check your radio's exact model documentation and applicable FCC equipment and operating requirements.</li><li>Start with a receive check where practical; follow the repeater owner's procedure and avoid unnecessary test transmissions.</li><li>Do not transmit on frequencies or services for which your equipment or operator is not authorized.</li></ul>
+<p>GMRS operation in the United States requires an appropriate FCC GMRS license. Review the <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E/section-95.1763">current GMRS channel rules, 47 CFR § 95.1763</a>, and the <a href="https://www.fcc.gov/general-mobile-radio-service-gmrs">FCC GMRS information page</a>.</p>
+<p>Continue with the <a href="/gmrs-repeater-planning/">GMRS Repeater Planning Guide</a>, <a href="/gmrs-repeater-map/">GMRS Repeater Map guide</a>, and <a href="/gmrs-guide/">complete GMRS guide</a>.</p>
+</section>
+</main>
+<footer><strong>FIELD LAB MEDIA</strong><p>Free educational worksheet. Settings must be confirmed with the repeater owner and current official rules. This is not an authorization to transmit.</p><p><a href="/">Home</a> · <a href="/communications/">Communications hub</a> · <a href="/review-standards/">Review standards</a></p></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fields=["repeater","location","source","access","channel","txTone","rxTone","mode","radio","owner","notes"];
+function update(){
+ const out=Number($("channel").value), input=(out+5).toFixed(4);
+ $("radioTx").textContent=input+" MHz";$("radioRx").textContent=out.toFixed(4)+" MHz";
+ $("summaryName").textContent=$("repeater").value.trim()||"Repeater not named";
+ $("summaryPair").textContent="Radio TX: "+input+" MHz · Radio RX: "+out.toFixed(4)+" MHz";
+ $("summaryTones").textContent="TX tone: "+($("txTone").value.trim()||"not entered")+" · RX tone: "+($("rxTone").value.trim()||"not entered");
+ $("summaryAccess").textContent="Access: "+$("access").value;
+}
+fields.forEach(id=>$(id).addEventListener("input",update));
+$("channel").addEventListener("change",update);$("access").addEventListener("change",update);
+$("print").addEventListener("click",()=>window.print());
+$("clear").addEventListener("click",()=>{fields.forEach(id=>{if(id==="access")$(id).value="Confirm with owner";else if(id==="channel")$(id).value="462.5500";else if(id==="mode")$(id).selectedIndex=0;else $(id).value="";});update();});
+update();
+})();
+</script>
 
 
 <!-- Cloudflare Web Analytics: hostname-specific -->
