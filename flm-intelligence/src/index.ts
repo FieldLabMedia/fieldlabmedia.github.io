@@ -16,6 +16,8 @@ interface Env {
   SecurityAgent: DurableObjectNamespace<FLMSecurityAgent>;
   ASSETS: Fetcher;
   FLM_OPS_TOKEN?: string;
+  GITHUB_READ_TOKEN?: string;
+  GITHUB_REPOSITORY?: string;
   FLM_MODEL?: string;
   DAILY_AI_CALL_LIMIT?: string;
 }
@@ -191,6 +193,49 @@ export default {
         const message = error instanceof Error ? error.message : "The assistant could not complete that request.";
         const status = message.includes("daily prototype AI allowance") ? 429 : 400;
         return json(request, PUBLIC_ORIGINS, { ok: false, error: message }, status);
+      }
+    }
+
+    if (url.pathname === "/api/ops/github-status" && request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders(request, PRIVATE_ORIGINS) });
+    }
+    if (url.pathname === "/api/ops/github-status" && request.method === "GET") {
+      if (!env.FLM_OPS_TOKEN || request.headers.get("Authorization") !== `Bearer ${env.FLM_OPS_TOKEN}`) {
+        return json(request, PRIVATE_ORIGINS, { ok: false, error: "Unauthorized." }, 401);
+      }
+      if (!env.GITHUB_READ_TOKEN || !env.GITHUB_REPOSITORY) {
+        return json(request, PRIVATE_ORIGINS, { ok: false, error: "Read-only GitHub integration is not configured yet." }, 503);
+      }
+      try {
+        const headers = {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${env.GITHUB_READ_TOKEN}`,
+          "X-GitHub-Api-Version": "2022-11-28",
+        };
+        const base = `https://api.github.com/repos/${env.GITHUB_REPOSITORY}`;
+        const [runsResponse, pullsResponse] = await Promise.all([
+          fetch(`${base}/actions/runs?per_page=5`, { headers }),
+          fetch(`${base}/pulls?state=open&per_page=5`, { headers }),
+        ]);
+        if (!runsResponse.ok || !pullsResponse.ok) {
+          return json(request, PRIVATE_ORIGINS, { ok: false, error: "GitHub read request failed. Check the token's read-only repository permissions." }, 502);
+        }
+        const runs = await runsResponse.json() as { workflow_runs?: Array<Record<string, unknown>> };
+        const pulls = await pullsResponse.json() as Array<Record<string, unknown>>;
+        return json(request, PRIVATE_ORIGINS, {
+          ok: true,
+          repository: env.GITHUB_REPOSITORY,
+          checkedAt: new Date().toISOString(),
+          workflows: (runs.workflow_runs || []).map(run => ({
+            name: run.name, branch: run.head_branch, sha: run.head_sha,
+            status: run.status, conclusion: run.conclusion, updatedAt: run.updated_at, url: run.html_url,
+          })),
+          pullRequests: pulls.map(pr => ({
+            number: pr.number, title: pr.title, state: pr.state, draft: pr.draft, url: pr.html_url,
+          })),
+        });
+      } catch {
+        return json(request, PRIVATE_ORIGINS, { ok: false, error: "GitHub status could not be retrieved." }, 502);
       }
     }
 
