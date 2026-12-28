@@ -29,6 +29,12 @@
 <h2>Team Communications</h2><p class="muted">Each specialist has a separate saved conversation. Select an agent to review its history or send a new assignment once the Worker is deployed. Your access token stays in this page's memory only and is discarded when the page reloads. Do not use this page until Cloudflare Access is enabled on the private hostname.</p>
 <div class="warning">Security gate: production access must be protected by a Cloudflare Access policy for the authorized FLM operator before deployment. This token prompt is an additional gate, not a replacement for Access.</div>
 <div class="auth"><input id="token" type="password" autocomplete="off" placeholder="Private access token" aria-label="Private access token"><button id="connect" type="button">CONNECT</button><button id="disconnect" class="secondary" type="button">DISCONNECT</button></div>
+<section class="github-box" aria-label="FLM web analytics">
+<h3>Audience intelligence · Cloudflare Web Analytics</h3>
+<p class="muted">Read-only seven-day overview for the Web Analytics sites in the FLM Cloudflare account: hosts, top pages and visitor countries.</p>
+<button id="analytics-refresh" class="secondary" type="button">REFRESH ANALYTICS</button>
+<div id="analytics-result" class="github-result" role="status">Connect with your private token to retrieve analytics after the read-only integration is configured.</div>
+</section>
 <section class="github-box" aria-label="GitHub status">
 <h3>Website engineering · GitHub status</h3>
 <p class="muted">Read-only view of recent workflow runs and open pull requests. No repository changes can be made from this panel.</p>
@@ -45,6 +51,22 @@
  let token="";
  const agentSelect=document.getElementById("agent");
  const tokenInput=document.getElementById("token"), connect=document.getElementById("connect"), disconnect=document.getElementById("disconnect"), form=document.getElementById("form"), prompt=document.getElementById("prompt"), send=document.getElementById("send"), output=document.getElementById("output");
+ const analyticsButton=document.getElementById("analytics-refresh");
+ const analyticsOutput=document.getElementById("analytics-result");
+ const loadAnalytics=async()=>{
+  if(!token){analyticsOutput.textContent="Connect first.";return;}
+  analyticsButton.disabled=true;analyticsOutput.textContent="Loading seven-day analytics…";
+  try{
+   const response=await fetch("/api/ops/analytics",{headers:{"Authorization":"Bearer "+token}});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"Analytics unavailable.");
+   const hosts=(data.hosts||[]).map(item=>`HOST · ${item.dimensions?.requestHost||"unknown"} · ${item.sum?.visits??0} visits · ${item.count??0} page views`).join("\\n");
+   const pages=(data.topPages||[]).map(item=>`PAGE · ${item.dimensions?.requestHost||""}${item.dimensions?.requestPath||"/"} · ${item.count??0} views`).join("\\n");
+   const countries=(data.countries||[]).map(item=>`COUNTRY · ${item.dimensions?.countryName||"unknown"} · ${item.count??0} views`).join("\\n");
+   analyticsOutput.textContent=`PERIOD ${data.period.start} to ${data.period.end} (UTC)\\n\\nBY WEBSITE\\n${hosts||"No host data returned."}\\n\\nTOP PAGES\\n${pages||"No page data returned."}\\n\\nCOUNTRIES\\n${countries||"No country data returned."}`;
+  }catch(error){analyticsOutput.textContent=error.message;}
+  finally{analyticsButton.disabled=false;}
+ };
+ analyticsButton.addEventListener("click",loadAnalytics);
  const githubButton=document.getElementById("github-refresh");
  const githubOutput=document.getElementById("github-result");
  const loadGitHubStatus=async()=>{
@@ -72,8 +94,8 @@
    renderHistory(data.history||[]);
   }catch(error){output.textContent=error.message;}
  };
- connect.addEventListener("click",()=>{token=tokenInput.value.trim();send.disabled=!token;if(token){output.textContent="Private token held in memory. Loading team conversation…";loadHistory();loadGitHubStatus();}else{output.textContent="Enter the access token first."; }});
- disconnect.addEventListener("click",()=>{token="";tokenInput.value="";send.disabled=true;output.textContent="Disconnected. Token cleared from page memory.";githubOutput.textContent="Disconnected.";});
+ connect.addEventListener("click",()=>{token=tokenInput.value.trim();send.disabled=!token;if(token){output.textContent="Private token held in memory. Loading team conversation…";loadHistory();loadGitHubStatus();loadAnalytics();}else{output.textContent="Enter the access token first."; }});
+ disconnect.addEventListener("click",()=>{token="";tokenInput.value="";send.disabled=true;output.textContent="Disconnected. Token cleared from page memory.";githubOutput.textContent="Disconnected.";analyticsOutput.textContent="Disconnected.";});
  agentSelect.addEventListener("change",loadHistory);
  form.addEventListener("submit",async event=>{
   event.preventDefault();if(!token)return;const message=prompt.value.trim();if(!message)return;send.disabled=true;output.textContent="Working…";
