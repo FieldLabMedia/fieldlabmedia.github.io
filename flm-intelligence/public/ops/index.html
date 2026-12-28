@@ -59,10 +59,10 @@
   try{
    const response=await fetch("/api/ops/analytics",{headers:{"Authorization":"Bearer "+token}});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"Analytics unavailable.");
-   const hosts=(data.hosts||[]).map(item=>`HOST · ${item.dimensions?.requestHost||"unknown"} · ${item.sum?.visits??0} visits · ${item.count??0} page views`).join("\\n");
-   const pages=(data.topPages||[]).map(item=>`PAGE · ${item.dimensions?.requestHost||""}${item.dimensions?.requestPath||"/"} · ${item.count??0} views`).join("\\n");
-   const countries=(data.countries||[]).map(item=>`COUNTRY · ${item.dimensions?.countryName||"unknown"} · ${item.count??0} views`).join("\\n");
-   analyticsOutput.textContent=`PERIOD ${data.period.start} to ${data.period.end} (UTC)\\n\\nBY WEBSITE\\n${hosts||"No host data returned."}\\n\\nTOP PAGES\\n${pages||"No page data returned."}\\n\\nCOUNTRIES\\n${countries||"No country data returned."}`;
+   const hosts=(data.hosts||[]).map(item=>`HOST · ${item.dimensions?.requestHost||"unknown"} · ${item.sum?.visits??0} visits · ${item.count??0} page views`).join("\n");
+   const pages=(data.topPages||[]).map(item=>`PAGE · ${item.dimensions?.requestHost||""}${item.dimensions?.requestPath||"/"} · ${item.count??0} views`).join("\n");
+   const countries=(data.countries||[]).map(item=>`COUNTRY · ${item.dimensions?.countryName||"unknown"} · ${item.count??0} views`).join("\n");
+   analyticsOutput.textContent=`PERIOD ${data.period.start} to ${data.period.end} (UTC)\n\nBY WEBSITE\n${hosts||"No host data returned."}\n\nTOP PAGES\n${pages||"No page data returned."}\n\nCOUNTRIES\n${countries||"No country data returned."}`;
   }catch(error){analyticsOutput.textContent=error.message;}
   finally{analyticsButton.disabled=false;}
  };
