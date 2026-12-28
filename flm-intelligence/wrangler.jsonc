@@ -24,21 +24,6 @@
       { "name": "SecurityAgent", "class_name": "FLMSecurityAgent" }
     ]
   },
-  "migrations": [
-    {
-      "tag": "v1",
-      "new_sqlite_classes": [
-        "UsageGuardAgent",
-        "PublicAssistantAgent",
-        "FLMOperationsAgent",
-        "FLMResearchAgent",
-        "FLMStudioAgent",
-        "FLMGrowthAgent",
-        "FLMBusinessAgent",
-        "FLMSecurityAgent"
-      ]
-    }
-  ],
   "exports": {
     "UsageGuardAgent": { "type": "durable-object", "storage": "sqlite" },
     "PublicAssistantAgent": { "type": "durable-object", "storage": "sqlite" },
