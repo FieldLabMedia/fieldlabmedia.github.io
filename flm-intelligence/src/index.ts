@@ -85,10 +85,6 @@ export class UsageGuardAgent extends Agent<Env, UsageState> {
 export class PublicAssistantAgent extends Agent<Env, {}> {
   initialState = {};
 
-  async history(): Promise<ChatMessage[]> {
-    return this.state.history;
-  }
-
   async ask(message: string): Promise<string> {
     const prompt = validatePrompt(message);
     const budget = await getAgentByName(this.env.UsageGuard, "account-daily-budget");
@@ -101,6 +97,10 @@ export class PublicAssistantAgent extends Agent<Env, {}> {
 abstract class FLMTeamAgent extends Agent<Env, OperationsState> {
   abstract readonly systemPrompt: string;
   initialState: OperationsState = { history: [] };
+
+  async history(): Promise<ChatMessage[]> {
+    return this.state.history;
+  }
 
   async ask(message: string): Promise<string> {
     const prompt = validatePrompt(message);
