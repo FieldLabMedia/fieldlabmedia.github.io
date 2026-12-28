@@ -51,6 +51,8 @@
   },
   "vars": {
     "FLM_MODEL": "@cf/meta/llama-3.1-8b-instruct",
-    "DAILY_AI_CALL_LIMIT": "8"
+    "DAILY_AI_CALL_LIMIT": "8",
+    "GITHUB_REPOSITORY": "FieldLabMedia/fieldlabmedia.github.io",
+    "CLOUDFLARE_ACCOUNT_ID": "f5cf7615c2906468ac680e0ac93da43e"
   }
 }
