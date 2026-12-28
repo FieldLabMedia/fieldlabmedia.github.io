@@ -40,7 +40,11 @@
 <div class="field"><label for="rxHeight">Receiving antenna height above ground (ft)</label><input id="rxHeight" type="number" min="1" max="1000" step="1" value="5"></div>
 <div class="field"><label for="frequency">Frequency (MHz)</label><select id="frequency"><option value="462.5625" selected>GMRS 462 MHz</option><option value="467.5625">GMRS 467 MHz</option><option value="146.52">2m amateur 146.52 MHz</option><option value="446">70cm amateur 446 MHz</option><option value="915">902–928 MHz ISM</option><option value="custom">Custom frequency</option></select></div>
 <div class="field hidden" id="customFrequencyWrap"><label for="customFrequency">Custom frequency (MHz)</label><input id="customFrequency" type="number" min="1" max="100000" step="0.001" value="462.5625"></div>
+<div class="field"><label for="antennaType">Transmit antenna type</label><select id="antennaType"><option value="handheld" selected>Handheld / stock whip</option><option value="dipole">Vertical dipole</option><option value="jpole">J-pole</option><option value="omni">Other omnidirectional</option><option value="yagi">Yagi (directional)</option></select></div>
 <div class="field"><label for="gain">Transmit antenna gain (dBi)</label><input id="gain" type="number" min="-10" max="30" step="0.5" value="0"></div>
+<div class="field hidden" id="yagiBearingWrap"><label for="yagiBearing">Yagi pointing direction</label><select id="yagiBearing"><option value="0">North (0°)</option><option value="22.5">North-northeast (22.5°)</option><option value="45">Northeast (45°)</option><option value="67.5">East-northeast (67.5°)</option><option value="90">East (90°)</option><option value="112.5">East-southeast (112.5°)</option><option value="135">Southeast (135°)</option><option value="157.5">South-southeast (157.5°)</option><option value="180">South (180°)</option><option value="202.5">South-southwest (202.5°)</option><option value="225">Southwest (225°)</option><option value="247.5">West-southwest (247.5°)</option><option value="270">West (270°)</option><option value="292.5">West-northwest (292.5°)</option><option value="315">Northwest (315°)</option><option value="337.5">North-northwest (337.5°)</option></select></div>
+<div class="field hidden" id="yagiBeamwidthWrap"><label for="yagiBeamwidth">Yagi beamwidth (3 dB)</label><select id="yagiBeamwidth"><option value="30">30°</option><option value="45">45°</option><option value="60" selected>60°</option><option value="90">90°</option><option value="120">120°</option></select></div>
+<div class="field hidden" id="yagiFrontBackWrap"><label for="yagiFrontBack">Yagi front-to-back ratio (dB)</label><input id="yagiFrontBack" type="number" min="5" max="40" step="1" value="20"></div>
 <div class="field"><label for="rxGain">Receiving antenna gain (dBi)</label><input id="rxGain" type="number" min="-10" max="30" step="0.5" value="0"></div>
 <div class="field"><label for="loss">Feedline / connector loss (dB)</label><input id="loss" type="number" min="0" max="30" step="0.5" value="0"></div>
 <div class="field"><label for="environmentLoss">Assumed clutter / environment loss (dB)</label><input id="environmentLoss" type="number" min="0" max="40" step="1" value="15"></div>
@@ -152,7 +156,14 @@ async function run(){
  if(!(power>0&&power<=1000&&height>0&&height<=1000&&rxHeight>0&&rxHeight<=1000&&f>0&&f<=100000&&Number.isFinite(gain)&&Number.isFinite(rxGain)&&loss>=0&&loss<=30&&environmentLoss>=0&&environmentLoss<=40)){status("Check the power, antenna height, frequency, gain and loss values.");return}
  const version=++runVersion;coverageLayer.clearLayers();$("runBtn").disabled=true;$("csvBtn").disabled=true;lastResult=null;
  const spokes=16,step=.5,steps=Math.round(radius/step),total=spokes*steps;let completed=0;progress(0,total);status("Preparing terrain samples. This can take a few minutes depending on USGS response time.");
- const txHeightM=height*.3048,rxHeightM=rxHeight*.3048,txEirp=dBmWatts(power)+gain-loss;
+ const txHeightM=height*.3048,rxHeightM=rxHeight*.3048;
+ const antennaType=$("antennaType").value,yagiBearing=Number($("yagiBearing").value),yagiBeamwidth=Number($("yagiBeamwidth").value),yagiFrontBack=Number($("yagiFrontBack").value);
+ const txGainAt=bearing=>{
+  if(antennaType!=="yagi")return gain;
+  const delta=Math.abs(((bearing-yagiBearing+540)%360)-180);
+  const attenuation=Math.min(yagiFrontBack,3*Math.pow(delta/(yagiBeamwidth/2),2));
+  return gain-attenuation;
+ };
  const rays=[];
  try{
   for(let s=0;s<spokes;s++){
@@ -186,7 +197,7 @@ async function run(){
    const a=rays[s],b=rays[(s+1)%spokes];
    for(let k=1;k<=steps;k++){
     const mi=k*step,pa=a.points.slice(0,k+1),pb=b.points.slice(0,k+1);
-    const va=evaluatePath(pa,mi,f,txHeightM,txEirp,rxHeightM,environmentLoss,rxGain),vb=evaluatePath(pb,mi,f,txHeightM,txEirp,rxHeightM,environmentLoss,rxGain);
+    const va=evaluatePath(pa,mi,f,txHeightM,dBmWatts(power)+txGainAt(a.bearing)-loss,rxHeightM,environmentLoss,rxGain),vb=evaluatePath(pb,mi,f,txHeightM,dBmWatts(power)+txGainAt(b.bearing)-loss,rxHeightM,environmentLoss,rxGain);
     const avg=(va.rx+vb.rx)/2,coords=[
      [a.points[k-1].lat,a.points[k-1].lon],[a.points[k].lat,a.points[k].lon],
      [b.points[k].lat,b.points[k].lon],[b.points[k-1].lat,b.points[k-1].lon]
@@ -202,7 +213,7 @@ async function run(){
   $("terrainMetric").textContent=Math.round(rays[0].points[0].elev*3.28084).toLocaleString()+" ft";
   $("samplesMetric").textContent=total.toLocaleString();
   $("siteMetric").textContent=origin.lat.toFixed(4)+", "+origin.lon.toFixed(4);
-  lastResult={rows:all,config:{lat:origin.lat,lon:origin.lon,power_watts:power,transmit_antenna_height_ft:height,receive_antenna_height_ft:rxHeight,frequency_mhz:f,transmit_antenna_gain_dbi:gain,receive_antenna_gain_dbi:rxGain,feedline_loss_db:loss,assumed_environment_loss_db:environmentLoss,radius_miles:radius,model:"FLM simplified free-space + knife-edge terrain screening",sample_spacing_miles:step,radial_paths:spokes}};
+  lastResult={rows:all,config:{lat:origin.lat,lon:origin.lon,power_watts:power,transmit_antenna_height_ft:height,receive_antenna_height_ft:rxHeight,frequency_mhz:f,transmit_antenna_type:antennaType,yagi_bearing_degrees:antennaType==="yagi"?yagiBearing:null,yagi_beamwidth_degrees:antennaType==="yagi"?yagiBeamwidth:null,yagi_front_to_back_db:antennaType==="yagi"?yagiFrontBack:null,transmit_antenna_gain_dbi:gain,receive_antenna_gain_dbi:rxGain,feedline_loss_db:loss,assumed_environment_loss_db:environmentLoss,radius_miles:radius,model:"FLM simplified free-space + knife-edge terrain screening with simplified Yagi azimuth pattern",sample_spacing_miles:step,radial_paths:spokes}};
   $("csvBtn").disabled=false;status("Coverage screening complete. "+total+" USGS terrain points sampled across "+spokes+" radial paths. Review the limitations before relying on the estimate.");
  }catch(e){if(version===runVersion)status("Coverage calculation stopped: "+(e.message||"Unknown elevation service error")+". You can retry; sampled elevations are cached in this page.");}
  finally{if(version===runVersion)$("runBtn").disabled=false}
@@ -210,6 +221,8 @@ async function run(){
 function exportCSV(){if(!lastResult)return;const rows=lastResult.rows,headers=Object.keys(rows[0]||{}),csv=[headers.join(","),...rows.map(r=>headers.map(h=>JSON.stringify(r[h]??"")).join(","))].join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="flm-radio-coverage-estimate.csv";a.click();URL.revokeObjectURL(url)}
 $("locateBtn").addEventListener("click",locate);$("runBtn").addEventListener("click",run);$("clearBtn").addEventListener("click",()=>{runVersion++;origin=null;lastResult=null;coverageLayer.clearLayers();if(marker)map.removeLayer(marker);marker=null;$("runBtn").disabled=true;$("csvBtn").disabled=true;status("Map cleared. Enter an address or tap the map to set a new site.");$("mapLocation").textContent="No station selected";["siteMetric","rangeMetric","strongMetric","terrainMetric","samplesMetric"].forEach(id=>$(id).textContent="—")});$("csvBtn").addEventListener("click",exportCSV);$("printBtn").addEventListener("click",()=>window.print());
 $("frequency").addEventListener("change",()=>{$("customFrequencyWrap").classList.toggle("hidden",$("frequency").value!=="custom")});
+function updateAntennaControls(){const yagi=$("antennaType").value==="yagi";["yagiBearingWrap","yagiBeamwidthWrap","yagiFrontBackWrap"].forEach(id=>$(id).classList.toggle("hidden",!yagi));}
+$("antennaType").addEventListener("change",updateAntennaControls);updateAntennaControls();
 $("station").addEventListener("change",()=>{const v=$("station").value;const presets={handheld:[5,5,0,0],mobile:[20,6,3,1],base:[50,30,6,1],repeater:[50,50,6,1]};if(presets[v]){const p=presets[v];$("power").value=p[0];$("height").value=p[1];$("gain").value=p[2];$("loss").value=p[3]}});
 })();
 </script>
