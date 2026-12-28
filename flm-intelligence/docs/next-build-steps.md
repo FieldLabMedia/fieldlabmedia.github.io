@@ -37,4 +37,5 @@ Each agent gets only the tools and data it needs. Read-only access comes first. 
 - Never activate payment links or customer data workflows without explicit approval.
 
 ## Release gate
+- [x] CI runs TypeScript checks and a Wrangler Worker bundle/configuration dry run (no deployment).
 No production deployment until authentication, cost limits, abuse protection, privacy, and smoke tests have been reviewed.
