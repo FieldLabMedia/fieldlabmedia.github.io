@@ -184,20 +184,23 @@ async function run(){
   for(const ray of rays)ray.points[0].elev=siteElevation;
   const pending=[];
   for(const ray of rays)for(let k=1;k<=steps;k++)pending.push({ray,point:ray.points[k]});
-  let next=0;
+  let next=0,sampleError=null;
   async function sampleWorker(){
    while(true){
-    if(version!==runVersion)return;
+    if(version!==runVersion||sampleError)return;
     const index=next++;
     if(index>=pending.length)return;
     const item=pending[index];
-    item.point.elev=await elevation(item.point.lat,item.point.lon);
+    try{item.point.elev=await elevation(item.point.lat,item.point.lon);}
+    catch(error){sampleError=error;throw error;}
+    if(sampleError||version!==runVersion)return;
     completed++;
     progress(completed,total);
     status("Sampling terrain · "+completed+" of "+total+" points complete across "+spokes+" radial directions. Keep this page open.");
    }
   }
-  await Promise.all(Array.from({length:Math.min(8,pending.length)},()=>sampleWorker()));
+  await Promise.allSettled(Array.from({length:Math.min(8,pending.length)},()=>sampleWorker()));
+  if(sampleError)throw sampleError;
   if(version!==runVersion)return;
   if(version!==runVersion)return;
   const cells=[],all=[];
@@ -228,7 +231,7 @@ async function run(){
   $("siteMetric").textContent=origin.lat.toFixed(4)+", "+origin.lon.toFixed(4);
   lastResult={rows:all,config:{lat:origin.lat,lon:origin.lon,power_watts:power,transmit_antenna_height_ft:height,receive_antenna_height_ft:rxHeight,frequency_mhz:f,transmit_antenna_type:antennaType,yagi_bearing_degrees:antennaType==="yagi"?yagiBearing:null,yagi_beamwidth_degrees:antennaType==="yagi"?yagiBeamwidth:null,yagi_front_to_back_db:antennaType==="yagi"?yagiFrontBack:null,transmit_antenna_gain_dbi:gain,receive_antenna_gain_dbi:rxGain,feedline_loss_db:loss,assumed_environment_loss_db:environmentLoss,radius_miles:radius,model:"FLM simplified free-space + knife-edge terrain screening with simplified Yagi azimuth pattern",sample_spacing_miles:step,radial_paths:spokes}};
   $("csvBtn").disabled=false;status("Coverage screening complete. "+total+" USGS terrain points sampled across "+spokes+" radial paths. Review the limitations before relying on the estimate.");
- }catch(e){if(version===runVersion)status("Coverage calculation stopped: "+(e.message||"Unknown elevation service error")+". You can retry; sampled elevations are cached in this page.");}
+ }catch(e){if(version===runVersion)status("Coverage calculation stopped: "+(e.message||"Unknown elevation service error")+". The run has stopped; press Run again to retry. Completed requests will not change this error status.");}
  finally{if(version===runVersion)$("runBtn").disabled=false}
 }
 function exportCSV(){if(!lastResult)return;const rows=lastResult.rows,headers=Object.keys(rows[0]||{}),csv=[headers.join(","),...rows.map(r=>headers.map(h=>JSON.stringify(r[h]??"")).join(","))].join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="flm-radio-coverage-estimate.csv";a.click();URL.revokeObjectURL(url)}
