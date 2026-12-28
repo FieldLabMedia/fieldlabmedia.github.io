@@ -156,19 +156,30 @@ async function run(){
  const rays=[];
  try{
   for(let s=0;s<spokes;s++){
-   if(version!==runVersion)return;
    const bearing=s*360/spokes,points=[];
    for(let k=0;k<=steps;k++){const mi=k*step,p=pointAt(origin.lat,origin.lon,bearing,mi);points.push({mi,lat:p.lat,lon:p.lon,elev:null})}
-   points[0].elev=await elevation(origin.lat,origin.lon);
-   for(let k=1;k<=steps;k+=4){
-    if(version!==runVersion)return;
-    const batch=points.slice(k,Math.min(k+4,steps+1));
-    await Promise.all(batch.map(async p=>{p.elev=await elevation(p.lat,p.lon)}));
-    completed+=batch.length;progress(completed,total);
-    status("Sampling terrain along radial "+(s+1)+" of "+spokes+" · "+completed+" of "+total+" points. Keep this page open.");
-   }
    rays.push({bearing,points});
   }
+  if(version!==runVersion)return;
+  const siteElevation=await elevation(origin.lat,origin.lon);
+  for(const ray of rays)ray.points[0].elev=siteElevation;
+  const pending=[];
+  for(const ray of rays)for(let k=1;k<=steps;k++)pending.push({ray,point:ray.points[k]});
+  let next=0;
+  async function sampleWorker(){
+   while(true){
+    if(version!==runVersion)return;
+    const index=next++;
+    if(index>=pending.length)return;
+    const item=pending[index];
+    item.point.elev=await elevation(item.point.lat,item.point.lon);
+    completed++;
+    progress(completed,total);
+    status("Sampling terrain · "+completed+" of "+total+" points complete across "+spokes+" radial directions. Keep this page open.");
+   }
+  }
+  await Promise.all(Array.from({length:Math.min(8,pending.length)},()=>sampleWorker()));
+  if(version!==runVersion)return;
   if(version!==runVersion)return;
   const cells=[],all=[];
   for(let s=0;s<spokes;s++){
