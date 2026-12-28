@@ -21,7 +21,7 @@ The repository containing this prototype is public. The code is visible, but sec
 
 - Cloudflare Agents SDK Durable Objects for separate public and private agents.
 - Workers AI inference through the account's `AI` binding.
-- One account-wide daily request cap (default: eight AI calls total across all agents).
+- One total daily AI request cap (default: eight calls) plus a separate two-call public-assistant cap, so public visitors cannot consume the entire private team's daily allowance.
 - Short message limits and bounded private conversation history (up to the ten most recent messages per specialist).
 - Explicit separation between public knowledge and internal operating instructions.
 - Health endpoint at `/health`.
@@ -41,7 +41,7 @@ A GitHub Actions workflow runs a TypeScript check on pushes to this prototype br
 7. Review the initial SQLite Durable Object migration in `wrangler.jsonc`; do not edit an applied migration after first deployment.
 8. Deploy only after reviewing usage, access controls, and the account's current free-tier limits.
 
-**Cost safety:** Cloudflare documents that Workers AI calls made during local development still access the account and count as AI usage. Do not run AI inference tests casually. The request caps in this prototype are intentionally low; they are a guardrail, not a guarantee of zero cost. Keep this project undeployed until the model, limits, and billing behavior have been reviewed.
+**Cost safety:** Cloudflare documents that Workers AI calls made during local development still access the account and count as AI usage. Do not run AI inference tests casually. The request caps in this prototype are intentionally low: eight total AI calls daily, of which at most two can be public. This protects most of the daily allowance for the private team; it is a guardrail, not a guarantee of zero cost. Keep this project undeployed until the model, limits, and billing behavior have been reviewed.
 
 ## API
 
