@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" role="img" aria-labelledby="title desc">
+<title id="title">JAMMAR86 creator seated at his gaming desk</title><desc id="desc">Rear view of a creator in a dark hoodie and headset seated in a gaming chair, facing multiple monitors, hands at keyboard and mouse.</desc>
+<defs>
+ <linearGradient id="hood" x2="1" y2="1"><stop stop-color="#34394d"/><stop offset=".48" stop-color="#171c2b"/><stop offset="1" stop-color="#090d18"/></linearGradient>
+ <linearGradient id="chair" x2="1"><stop stop-color="#1b142b"/><stop offset=".5" stop-color="#403057"/><stop offset="1" stop-color="#120e1d"/></linearGradient>
+ <linearGradient id="skin" x2="1"><stop stop-color="#8e5f4c"/><stop offset=".48" stop-color="#d2a184"/><stop offset="1" stop-color="#805341"/></linearGradient>
+ <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#15384d"/><stop offset=".55" stop-color="#18213d"/><stop offset="1" stop-color="#080b16"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<!-- monitor glow / screen wall -->
+<g opacity=".45" filter="url(#glow)"><path d="M80 40H820V380H80Z" fill="#8e3eea"/><path d="M160 110H740V340H160Z" fill="#1fc8d8"/></g>
+<g stroke="#27253b" stroke-width="18">
+ <rect x="74" y="52" width="230" height="190" rx="13" fill="url(#screen)"/>
+ <rect x="335" y="22" width="235" height="225" rx="13" fill="url(#screen)"/>
+ <rect x="603" y="52" width="223" height="190" rx="13" fill="url(#screen)"/>
+</g>
+<g fill="none" stroke-width="5" opacity=".9">
+ <path d="M93 180L145 120 194 150 276 91" stroke="#53e4e7"/>
+ <path d="M355 176Q410 80 465 150T550 92" stroke="#d16bff"/>
+ <path d="M622 185L680 130 720 151 803 96" stroke="#53e4e7"/>
+</g>
+<g fill="#bcecff" opacity=".8"><circle cx="132" cy="87" r="5"/><circle cx="392" cy="60" r="5"/><circle cx="650" cy="87" r="5"/></g>
+<!-- desk -->
+<path d="M25 340Q450 305 875 340L900 400Q450 430 0 400Z" fill="#171321" stroke="#9a4fcb" stroke-width="7"/>
+<path d="M70 402L92 730H150L175 410M725 410L750 730H808L835 402" fill="#10101b" stroke="#342542" stroke-width="12"/>
+<!-- chair silhouette -->
+<path d="M284 330Q285 260 355 250H545Q615 260 616 330L645 625Q645 675 590 685H310Q255 675 255 625Z" fill="url(#chair)" stroke="#a95bd0" stroke-width="12"/>
+<path d="M325 330Q450 275 575 330L600 560Q450 605 300 560Z" fill="#151a2a" stroke="#5a4770" stroke-width="6"/>
+<!-- torso and shoulders, viewed from behind -->
+<path d="M326 350Q330 280 392 266H508Q570 280 574 350L625 485Q560 530 450 530Q340 530 275 485Z" fill="url(#hood)" stroke="#41465c" stroke-width="5"/>
+<path d="M390 282Q450 330 510 282" fill="none" stroke="#55566b" stroke-width="8" opacity=".6"/>
+<!-- neck and head from rear -->
+<path d="M410 235H490V300Q450 330 410 300Z" fill="url(#skin)"/>
+<path d="M383 160Q390 92 450 90Q512 92 518 160L505 244Q480 278 450 278Q418 278 393 244Z" fill="#17151d" stroke="#3a3042" stroke-width="4"/>
+<path d="M390 172Q382 90 450 83Q523 87 514 176Q485 139 448 143Q415 145 390 172Z" fill="#17131b"/>
+<!-- headset -->
+<path d="M378 191Q370 80 450 78Q530 80 522 191" fill="none" stroke="#0a0c15" stroke-width="20"/>
+<rect x="365" y="168" width="32" height="72" rx="13" fill="#202338" stroke="#6f4a8c" stroke-width="5"/>
+<rect x="503" y="168" width="32" height="72" rx="13" fill="#202338" stroke="#6f4a8c" stroke-width="5"/>
+<path d="M520 226Q548 242 542 268" fill="none" stroke="#56e5e4" stroke-width="7" stroke-linecap="round"/>
+<!-- arms resting naturally at controls -->
+<path d="M303 404Q260 430 220 470L162 496Q140 510 154 530Q170 546 193 530L285 490Q340 458 366 440Z" fill="url(#hood)" stroke="#41465c" stroke-width="5"/>
+<path d="M597 404Q640 430 680 470L738 496Q760 510 746 530Q730 546 707 530L615 490Q560 458 534 440Z" fill="url(#hood)" stroke="#41465c" stroke-width="5"/>
+<path d="M154 519Q140 538 160 550Q180 558 198 540L205 526Z" fill="url(#skin)"/>
+<path d="M746 519Q760 538 740 550Q720 558 702 540L695 526Z" fill="url(#skin)"/>
+<!-- keyboard, mouse, hands -->
+<path d="M315 360L585 360L620 397L280 397Z" fill="#080c15" stroke="#b35fe1" stroke-width="5"/>
+<path d="M305 372H590" stroke="#5ce5e7" stroke-width="5" stroke-dasharray="8 8"/>
+<ellipse cx="680" cy="379" rx="20" ry="28" fill="#141a29" stroke="#57dfe2" stroke-width="4"/>
+<!-- RGB accents -->
+<path d="M35 345H865M65 405H835" stroke="#c05cff" stroke-width="5" opacity=".8" filter="url(#glow)"/>
+<path d="M35 345H865" stroke="#58e5e7" stroke-width="2" opacity=".7"/>
+</svg>
