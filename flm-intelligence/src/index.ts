@@ -161,7 +161,7 @@ export default {
     if (url.pathname === "/api/assistant" && request.method === "POST") {
       try {
         const message = await readMessage(request);
-        const agent = getAgentByName(env.PublicAssistant, "public-daily-budget");
+        const agent = await getAgentByName(env.PublicAssistant, "public-daily-budget");
         const answer = await agent.ask(message);
         return json(request, PUBLIC_ORIGINS, { ok: true, answer });
       } catch (error) {
@@ -184,7 +184,7 @@ export default {
       }
       try {
         const message = await readMessage(request);
-        const agent = getAgentByName(env.OperationsAgent, "private-primary");
+        const agent = await getAgentByName(env.OperationsAgent, "private-primary");
         const answer = await agent.ask(message);
         return json(request, PRIVATE_ORIGINS, { ok: true, answer });
       } catch (error) {
