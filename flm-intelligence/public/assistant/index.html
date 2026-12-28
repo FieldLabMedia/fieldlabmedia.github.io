@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1420">
+<title>FLM Assistant | Field Lab Media</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1420;--panel:#142432;--line:#315365;--cyan:#55dce9;--text:#edf7fa;--muted:#a9c0ca}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#163847,var(--bg) 58%);color:var(--text);font:16px/1.55 system-ui,Arial,sans-serif}
+main{width:min(900px,100% - 32px);margin:0 auto;padding:28px 0 48px}.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}.logo{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--cyan);border-radius:50%;color:var(--cyan);font-weight:900}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}.panel{margin-top:28px;padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:18px;background:#10202de8;box-shadow:0 20px 60px #0006}h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0}p{color:var(--muted)}.chat{display:grid;gap:12px;min-height:260px;max-height:52vh;overflow:auto;padding:14px;border:1px solid #294756;border-radius:12px;background:#09151f}.message{max-width:90%;padding:12px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}.assistant{background:#163746;border:1px solid #2c6878;justify-self:start}.user{background:#183c45;border:1px solid #367e87;justify-self:end}.composer{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}textarea{width:100%;min-height:56px;max-height:150px;resize:vertical;padding:13px;border:1px solid var(--line);border-radius:10px;background:#08141e;color:var(--text);font:inherit}button{border:1px solid var(--cyan);border-radius:10px;padding:12px 18px;background:var(--cyan);color:#06141a;font-weight:800;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.note{font-size:12px;margin-top:14px}.status{min-height:22px;color:#9af0c6;font-size:13px}@media(max-width:520px){.composer{grid-template-columns:1fr}button{min-height:48px}}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="https://fieldlabmedia.com/"><span class="logo">FLM</span><span><span class="eyebrow">FIELD LAB MEDIA</span><br><strong>PUBLIC FIELD ASSISTANT</strong></span></a>
+<section class="panel">
+<div class="eyebrow">RADIO · ANTENNAS · OFF-GRID NETWORKS</div>
+<h1>How can we help in the field?</h1>
+<p>Ask about FLM's public resources, GMRS, antennas, Meshtastic, MeshCore and practical field planning. The prototype only uses its approved public reference notes; it will tell you when it cannot verify an answer.</p>
+<div id="chat" class="chat" role="log" aria-live="polite"><div class="message assistant">Welcome to Field Lab Media. What are you working on?</div></div>
+<form id="form" class="composer"><textarea id="message" maxlength="1600" required aria-label="Your question" placeholder="Ask a question…"></textarea><button id="send" type="submit">SEND</button></form>
+<div id="status" class="status" role="status"></div>
+<p class="note">Prototype assistant. It does not provide live coverage measurements, monitor radio networks, or replace current FCC rules and manufacturer documentation. Public messages are not saved as chat history.</p>
+</section>
+</main>
+<script>
+(() => {
+ const form=document.getElementById("form"), input=document.getElementById("message"), chat=document.getElementById("chat"), send=document.getElementById("send"), status=document.getElementById("status");
+ function add(text,kind){const node=document.createElement("div");node.className="message "+kind;node.textContent=text;chat.appendChild(node);chat.scrollTop=chat.scrollHeight;return node;}
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();const message=input.value.trim();if(!message)return;
+  add(message,"user");input.value="";send.disabled=true;status.textContent="Checking the approved FLM reference notes…";
+  try{const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});const data=await response.json();if(!response.ok)throw new Error(data.error||"The assistant is unavailable.");add(data.answer||"No answer was returned.","assistant");status.textContent="";}catch(error){status.textContent=error.message;add("I couldn't complete that request. "+error.message,"assistant");}finally{send.disabled=false;input.focus();}
+ });
+})();
+</script>
+</body>
+</html>
