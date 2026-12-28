@@ -384,6 +384,38 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   .signal-metrics span{font-size:9px;line-height:1.35}
 }
 
+
+/* 2026-12-28 visual correction: remove synthetic human/cartoon figures and elevate both brand gateways. */
+.flm-cc-operator,.flm-cc-person,.flm-cc-head,.flm-cc-body,.flm-cc-arm,.flm-cc-keyboard{display:none!important}
+.flm-cc-station{min-height:205px;display:flex;flex-direction:column;justify-content:space-between}
+.flm-station-readout{height:112px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #397c8c;border-radius:10px;background:radial-gradient(ellipse at center,#164858 0,#0b202c 55%,#07131d 100%)}
+.flm-station-readout:before,.flm-station-readout:after{content:"";position:absolute;border:1px solid #55ddeb66;border-radius:50%;width:76px;height:76px;box-shadow:0 0 0 18px #44d6e911,0 0 0 36px #44d6e908}
+.flm-station-readout:after{width:112px;height:112px;border-style:dashed;opacity:.6;animation:flmStationSpin 24s linear infinite}
+.flm-station-readout b{z-index:1;font-size:28px;color:#bafaff;text-shadow:0 0 18px #50dbe9}
+.flm-station-readout i{position:absolute;bottom:9px;z-index:1;font-style:normal;font-size:8px;letter-spacing:1.2px;color:#a6d5df}
+.station-orbit{position:absolute;width:54px;height:1px;background:#8af3ff;transform:rotate(-34deg);box-shadow:0 0 9px #8af3ff}
+.flm-station-readout.mesh:before{width:35px;height:35px;box-shadow:0 0 0 23px #44d6e911,0 0 0 47px #44d6e908}
+.station-node{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;background:#a2f5ce;box-shadow:0 0 10px #8af3c5}
+.station-node.n1{left:25%;top:34%}.station-node.n2{right:25%;top:30%}.station-node.n3{left:50%;bottom:24%}
+.flm-station-data{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:9px;letter-spacing:.7px;color:#a9c9d1}
+.flm-station-data strong{color:#91efc5}
+@keyframes flmStationSpin{to{transform:rotate(360deg)}}
+.flm-jammar-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:26px;align-items:center;margin:30px auto 38px;padding:clamp(18px,3vw,30px);border:1px solid #4d3767;border-radius:20px;background:linear-gradient(120deg,#171321,#201431 55%,#0c2630);box-shadow:0 18px 48px #0008}
+.flm-j86-room-preview{min-height:250px;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:18px;border:1px solid #8a55ac;border-radius:14px;background:radial-gradient(ellipse at 48% 55%,#28526a 0,#15253a 35%,#0a0d18 78%);box-shadow:inset 0 0 48px #a34dff22,0 12px 32px #0008;text-decoration:none}
+.flm-j86-room-preview:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#a8e9ff14 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#a8e9ff14 50%,transparent 50.2%),repeating-linear-gradient(0deg,transparent 0 22px,#b8dfff0b 23px 24px);pointer-events:none}
+.flm-j86-preview-top,.flm-j86-preview-console{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:9px;letter-spacing:1.3px;color:#e8d5ff}
+.flm-j86-preview-top i{font-style:normal;color:#9bf5d1}
+.flm-j86-preview-screens{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:140px}
+.preview-screen{display:flex;flex-direction:column;justify-content:space-between;width:42%;height:105px;padding:12px;border:5px solid #39465b;border-radius:8px;background:linear-gradient(145deg,#102d40,#17132b 65%,#321447);box-shadow:0 0 20px #50d9f044,inset 0 0 20px #54d9e522;transform:perspective(300px) rotateY(-7deg)}
+.preview-screen b{font-size:22px;color:#ff5268;text-shadow:0 0 14px #ff5268}.preview-screen small{font-size:8px;letter-spacing:1px;color:#c8dbe7}
+.preview-screen-side{height:83px;transform:perspective(300px) rotateY(8deg);background:linear-gradient(145deg,#102c37,#101322)}
+.preview-screen-side b{font-size:13px;color:#9df3e5}
+.flm-j86-preview-console{padding-top:10px;border-top:1px solid #8d6aab55;color:#c5b0d8}
+.flm-j86-preview-console b{color:#9df4ee}
+.flm-j86-room-preview:hover{border-color:#d7a3ff;transform:translateY(-3px);text-decoration:none}
+@media(max-width:700px){.flm-jammar-entry{grid-template-columns:1fr;gap:16px}.flm-j86-room-preview{min-height:205px}.flm-cc-grid{grid-template-columns:1fr}.flm-cc-center,.flm-cc-column:last-child{grid-column:auto;grid-row:auto}}
+@media(prefers-reduced-motion:reduce){.station-orbit,.flm-station-readout:after{animation:none!important}}
+
 </style>
 <meta name="description" content="Practical GMRS, amateur radio, Meshtastic and MeshCore guides, antenna calculators and free field-planning tools from Field Lab Media.">
 <meta name="robots" content="index,follow">
@@ -431,7 +463,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 </section>
 <section class="flm-jammar-entry" aria-labelledby="flm-j86-entry-title">
   <div><div class="flm-j86-kicker">SEPARATE CREATOR NETWORK / JAMMAR86</div><h2 class="flm-j86-title" id="flm-j86-entry-title">Enter the JAMMAR86 Streaming Command Center.</h2><p class="flm-j86-copy">Step out of the field operations floor and into the gaming studio. Explore the stream desk, YouTube wall, VODs, Shorts and creator stations.</p><a class="flm-j86-enter" href="/jammar86/">ENTER STREAMING HQ <span aria-hidden="true">↗</span></a></div>
-  <a class="flm-j86-room-preview" href="/jammar86/" aria-label="Enter the JAMMAR86 gaming and streaming room"><span class="flm-j86-wall-sign">JAMMAR86</span><span class="flm-j86-screen left"></span><span class="flm-j86-screen right"></span><span class="flm-j86-chair"></span><span class="flm-j86-avatar" aria-hidden="true"><i class="head"></i><i class="hair"></i><i class="body"></i><i class="arm"></i><i class="arm right"></i><i class="keyboard"></i></span><span class="flm-j86-desk"></span></a>
+  <a class="flm-j86-room-preview" href="/jammar86/" aria-label="Enter the JAMMAR86 gaming and streaming room"><span class="flm-j86-preview-top"><b>JAMMAR86 / CREATOR STUDIO</b><i>STUDIO ACCESS</i></span><span class="flm-j86-preview-screens"><i class="preview-screen preview-screen-main"><b>LIVE</b><small>GAMEPLAY · STREAMS · VODS</small></i><i class="preview-screen preview-screen-side"><b>CHAT</b><small>COMMUNITY FEED</small></i></span><span class="flm-j86-preview-console">CREATOR NETWORK <b>↗ ENTER STUDIO</b></span></a>
 </section>
 <section class="flm-command-center" id="flm-command-center" aria-labelledby="flm-cc-title">
   <div class="flm-cc-top"><span class="flm-cc-kicker">FIELD LAB MEDIA / HEADQUARTERS</span><span class="flm-cc-status">● OPERATIONS ONLINE · PUBLIC ACCESS</span></div>
@@ -440,7 +472,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   <div class="flm-cc-grid">
     <div class="flm-cc-column">
       <div class="flm-cc-panel"><h3>COMMUNICATIONS DESK</h3><p>Radio systems, antennas and practical field planning.</p><div class="flm-cc-links"><a href="/gmrs-guide/">GMRS field guide <span>↗</span></a><a href="/amateur-radio/">Amateur radio <span>↗</span></a><a href="/antenna-field-guide/">Antenna resources <span>↗</span></a></div></div>
-      <div class="flm-cc-panel"><h3>OPERATOR STATION 01</h3><div class="flm-cc-operator" aria-hidden="true"><div class="flm-cc-person"><span class="flm-cc-head"></span><span class="flm-cc-body"></span><span class="flm-cc-arm"></span></div><span class="flm-cc-keyboard"></span></div><div class="flm-cc-operator-caption">FIELD OPERATOR · MONITORING SYSTEMS</div></div>
+      <div class="flm-cc-panel flm-cc-station"><h3>FIELD LINK / RADIO SYSTEMS</h3><div class="flm-station-readout"><span class="station-orbit"></span><b>RF</b><i>GMRS · VHF · UHF</i></div><div class="flm-station-data"><span>ANTENNA SYSTEMS</span><strong>FIELD READY</strong></div></div>
     </div>
     <div class="flm-cc-column flm-cc-center">
       <div class="flm-cc-screen"><div class="flm-cc-screen-label">CENTRAL DISPLAY / NETWORK OVERVIEW</div><div class="flm-cc-radar" aria-hidden="true"><span class="flm-cc-sweep"></span></div><div class="flm-cc-readouts"><span>RADIO LINKS<br>READY</span><span>MESH NODES<br>EXPLORE</span><span>FIELD TOOLS<br>ONLINE</span></div></div>
@@ -448,7 +480,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     </div>
     <div class="flm-cc-column">
       <div class="flm-cc-panel"><h3>NETWORK OPERATIONS</h3><p>Build and understand resilient off-grid networks.</p><div class="flm-cc-links"><a href="/meshtastic-guide/">Meshtastic resources <span>↗</span></a><a href="/meshcore-guide/">MeshCore resources <span>↗</span></a><a href="/meshcore-node-planner/">MeshCore node planner <span>↗</span></a></div></div>
-      <div class="flm-cc-panel"><h3>OPERATOR STATION 02</h3><div class="flm-cc-operator" aria-hidden="true"><div class="flm-cc-person"><span class="flm-cc-head"></span><span class="flm-cc-body"></span><span class="flm-cc-arm"></span></div><span class="flm-cc-keyboard"></span></div><div class="flm-cc-operator-caption">FIELD OPERATOR · NETWORK BRIEFING</div></div>
+      <div class="flm-cc-panel flm-cc-station"><h3>MESH NETWORK / NODE STATUS</h3><div class="flm-station-readout mesh"><span class="station-node n1"></span><span class="station-node n2"></span><span class="station-node n3"></span><b>LoRa</b><i>MESHTASTIC · MESHCORE</i></div><div class="flm-station-data"><span>OFF-GRID COMMS</span><strong>EXPLORE NETWORKS</strong></div></div>
     </div>
   </div>
   <div class="flm-cc-mission-path" aria-labelledby="flm-cc-start-title">
