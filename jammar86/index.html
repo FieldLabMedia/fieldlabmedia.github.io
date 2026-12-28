@@ -82,6 +82,18 @@ a{color:inherit}
 .skip-link:focus{transform:translateY(0)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Mobile station-panel usability */
+.room-panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+.room-panel-close{min-height:44px;min-width:64px}
+.room-panel-links a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 15px}
+@media(max-width:700px){
+ .room-panel{padding:18px;max-height:calc(100svh - 24px);padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ .room-panel-close{position:sticky;top:0;z-index:1;float:right;margin:-4px -4px 8px 12px}
+ .room-panel h2{clear:both}
+ .room-panel-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .room-panel-links a{width:100%;min-width:0;text-align:center;overflow-wrap:anywhere}
+}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
