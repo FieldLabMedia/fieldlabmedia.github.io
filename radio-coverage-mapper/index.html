@@ -207,6 +207,11 @@ async function run(){
    }
   }
   for(const cell of cells){L.polygon(cell.coords,{color:colorFor(cell.avg),weight:.5,opacity:.7,fillColor:colorFor(cell.avg),fillOpacity:.42}).bindPopup("<b>"+cell.zone+"</b><br>Approx. "+cell.miles.toFixed(1)+" miles<br>Estimated received level: "+cell.rx.toFixed(1)+" dBm<br>Radial bearing: "+cell.bearing.toFixed(0)+"°<br>Terrain-screening estimate only.").addTo(coverageLayer)}
+  if(antennaType==="yagi"){
+   const tip=pointAt(origin.lat,origin.lon,yagiBearing,Math.max(0.5,radius*0.72));
+   L.polyline([[origin.lat,origin.lon],[tip.lat,tip.lon]],{color:"#48dce9",weight:4,opacity:.95,dashArray:"9 6"}).bindPopup("Yagi boresight: "+yagiBearing+"° true bearing. Directional pattern is simplified for planning.").addTo(coverageLayer);
+   L.circleMarker([tip.lat,tip.lon],{radius:6,color:"#071419",weight:2,fillColor:"#48dce9",fillOpacity:1}).bindPopup("Yagi pointing direction: "+yagiBearing+"°").addTo(coverageLayer);
+  }
   const fringe=all.filter(x=>x.zone!=="Below fringe"),strong=all.filter(x=>x.zone==="Strong");
   $("rangeMetric").textContent=fringe.length?Math.max(...fringe.map(x=>x.distance_miles)).toFixed(1)+" mi":"No modeled fringe reach";
   $("strongMetric").textContent=strong.length?Math.max(...strong.map(x=>x.distance_miles)).toFixed(1)+" mi":"No strong zone";
