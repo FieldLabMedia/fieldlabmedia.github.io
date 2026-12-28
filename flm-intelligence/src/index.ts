@@ -106,7 +106,7 @@ abstract class FLMTeamAgent extends Agent<Env, OperationsState> {
     const nextMessages: ChatMessage[] = [...history, { role: "user", content: prompt }];
     this.setState({ history: nextMessages });
     const answer = await generateAnswer(this.env, this.systemPrompt, nextMessages, 650);
-    this.setState({ history: [...nextMessages, { role: "assistant", content: answer }].slice(-10) });
+    this.setState({ history: [...nextMessages, { role: "assistant" as const, content: answer }].slice(-10) });
     return answer;
   }
 }
