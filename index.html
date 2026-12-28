@@ -423,6 +423,12 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .skip-link:focus{transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+/* The radar and field-network displays are working navigation surfaces, not dead decoration. */
+.flm-cc-screen-link{display:block;width:100%;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .18s,box-shadow .18s}
+.flm-cc-screen-link:hover{border-color:#7cecf3;box-shadow:0 0 34px #34d5e54a,inset 0 0 42px #37d9e52c;text-decoration:none}
+.flm-cc-station-link{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s}
+.flm-cc-station-link:hover{border-color:#7cecf3;transform:translateY(-2px);box-shadow:0 14px 30px #0007;text-decoration:none}
+.flm-cc-screen-link:focus-visible,.flm-cc-station-link:focus-visible{outline:3px solid #9af5fa;outline-offset:4px}
 /* Accessible motion control: honor reduced-motion preferences, with an explicit opt-in for this display. */
 .flm-motion-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 11px;border:1px solid #5bdde9;border-radius:8px;background:#0b2531;color:#bafaff;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.3px;cursor:pointer}
 .flm-motion-toggle:hover{background:#123d4b}
@@ -501,15 +507,15 @@ html.flm-motion-enabled .station-node.n3{animation-delay:1.6s!important}
   <div class="flm-cc-grid">
     <div class="flm-cc-column">
       <div class="flm-cc-panel"><h3>COMMUNICATIONS DESK</h3><p>Radio systems, antennas and practical field planning.</p><div class="flm-cc-links"><a href="/gmrs-guide/">GMRS field guide <span>↗</span></a><a href="/amateur-radio/">Amateur radio <span>↗</span></a><a href="/antenna-field-guide/">Antenna resources <span>↗</span></a></div></div>
-      <div class="flm-cc-panel flm-cc-station"><h3>FIELD LINK / RADIO SYSTEMS</h3><div class="flm-station-readout"><span class="station-orbit"></span><b>RF</b><i>GMRS · VHF · UHF</i></div><div class="flm-station-data"><span>ANTENNA SYSTEMS</span><strong>FIELD READY</strong></div></div>
+      <a class="flm-cc-panel flm-cc-station flm-cc-station-link" href="/radio-site-finder/" aria-label="Open the RF Radio Site Finder"><h3>FIELD LINK / RADIO SYSTEMS · OPEN SITE FINDER ↗</h3><div class="flm-station-readout"><span class="station-orbit"></span><b>RF</b><i>GMRS · VHF · UHF</i></div><div class="flm-station-data"><span>ANTENNA SYSTEMS</span><strong>FIELD READY</strong></div></a>
     </div>
     <div class="flm-cc-column flm-cc-center">
-      <div class="flm-cc-screen"><div class="flm-cc-screen-label">CENTRAL DISPLAY / NETWORK OVERVIEW</div><div class="flm-cc-radar" aria-hidden="true"><span class="flm-cc-sweep"></span></div><div class="flm-cc-readouts"><span>RADIO LINKS<br>READY</span><span>MESH NODES<br>EXPLORE</span><span>FIELD TOOLS<br>ONLINE</span></div></div>
+      <a class="flm-cc-screen flm-cc-screen-link" href="/radio-coverage-mapper/" aria-label="Open the Radio Coverage Mapper"><div class="flm-cc-screen-label">CENTRAL DISPLAY / NETWORK OVERVIEW · OPEN COVERAGE MAPPER ↗</div><div class="flm-cc-radar" aria-hidden="true"><span class="flm-cc-sweep"></span></div><div class="flm-cc-readouts"><span>RADIO LINKS<br>READY</span><span>MESH NODES<br>EXPLORE</span><span>FIELD TOOLS<br>ONLINE</span></div></a>
       <div class="flm-cc-panel"><h3>MISSION CONTROL</h3><p>Go straight to the tools visitors use most.</p><div class="flm-cc-big-actions"><a class="flm-cc-action" href="/radio-coverage-mapper/">Coverage mapper ↗</a><a class="flm-cc-action" href="/field-conditions/">Field conditions ↗</a><a class="flm-cc-action" href="/antenna-builder/">Antenna builder ↗</a><a class="flm-cc-action" href="/radio-site-finder/">Radio site finder ↗</a></div></div>
     </div>
     <div class="flm-cc-column">
       <div class="flm-cc-panel"><h3>NETWORK OPERATIONS</h3><p>Build and understand resilient off-grid networks.</p><div class="flm-cc-links"><a href="/meshtastic-guide/">Meshtastic resources <span>↗</span></a><a href="/meshcore-guide/">MeshCore resources <span>↗</span></a><a href="/meshcore-node-planner/">MeshCore node planner <span>↗</span></a></div></div>
-      <div class="flm-cc-panel flm-cc-station"><h3>MESH NETWORK / NODE STATUS</h3><div class="flm-station-readout mesh"><span class="station-node n1"></span><span class="station-node n2"></span><span class="station-node n3"></span><b>LoRa</b><i>MESHTASTIC · MESHCORE</i></div><div class="flm-station-data"><span>OFF-GRID COMMS</span><strong>EXPLORE NETWORKS</strong></div></div>
+      <a class="flm-cc-panel flm-cc-station flm-cc-station-link" href="/meshtastic-vs-meshcore/" aria-label="Explore Meshtastic and MeshCore mesh networks"><h3>MESH NETWORK / NODE STATUS · EXPLORE ↗</h3><div class="flm-station-readout mesh"><span class="station-node n1"></span><span class="station-node n2"></span><span class="station-node n3"></span><b>LoRa</b><i>MESHTASTIC · MESHCORE</i></div><div class="flm-station-data"><span>OFF-GRID COMMS</span><strong>EXPLORE NETWORKS</strong></div></a>
     </div>
   </div>
   <div class="flm-cc-mission-path" aria-labelledby="flm-cc-start-title">
