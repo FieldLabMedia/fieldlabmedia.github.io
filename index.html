@@ -450,6 +450,36 @@ html.flm-motion-enabled .station-node{animation:flmMeshNodePulse 2.6s ease-in-ou
 html.flm-motion-enabled .station-node.n2{animation-delay:.8s!important}
 html.flm-motion-enabled .station-node.n3{animation-delay:1.6s!important}
 
+
+/* Reliable central radar sweep: rotate a centered circular display, not an off-axis quarter-circle. */
+.flm-cc-radar{isolation:isolate}
+.flm-cc-radar .flm-cc-sweep{
+  position:absolute;
+  z-index:2;
+  left:50%;
+  top:50%;
+  width:148px;
+  height:148px;
+  border-radius:50%;
+  transform:translate(-50%,-50%) rotate(0deg);
+  transform-origin:center center;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 292deg,#55e5ef08 315deg,#55e5ef35 342deg,#72f5f0b8 359deg,#55e5ef00 360deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 5%,#000 6% 100%);
+  mask:radial-gradient(circle,transparent 0 5%,#000 6% 100%);
+  animation:flmCenterRadarRotate 4.8s linear infinite;
+  pointer-events:none;
+}
+@keyframes flmCenterRadarRotate{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .flm-cc-radar .flm-cc-sweep{animation:none!important;opacity:.45}
+}
+html.flm-motion-enabled .flm-cc-radar .flm-cc-sweep{
+  animation:flmCenterRadarRotate 4.8s linear infinite!important;
+  opacity:1!important;
+}
 </style>
 <meta name="description" content="Practical GMRS, amateur radio, Meshtastic and MeshCore guides, antenna calculators and free field-planning tools from Field Lab Media.">
 <meta name="robots" content="index,follow">
