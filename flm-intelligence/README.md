@@ -38,7 +38,7 @@ A GitHub Actions workflow runs a TypeScript check on pushes to this prototype br
 4. Configure a fine-scoped GitHub token with **Actions: read** and **Pull requests: read** for `FieldLabMedia/fieldlabmedia.github.io`, then store it with `npx wrangler secret put GITHUB_READ_TOKEN`.
 5. Set `GITHUB_REPOSITORY` and `CLOUDFLARE_ACCOUNT_ID` as non-secret Worker vars; the current values are already in `wrangler.jsonc`.
 6. Create a separate Cloudflare API token with **Account Analytics: Read** for this account and store it with `npx wrangler secret put CLOUDFLARE_ANALYTICS_TOKEN`.
-7. Review the initial SQLite Durable Object migration in `wrangler.jsonc`; do not edit an applied migration after first deployment.
+7. Review the declarative SQLite Durable Object class declarations in the `exports` section of `wrangler.jsonc`.
 8. Deploy only after reviewing usage, access controls, and the account's current free-tier limits.
 
 **Cost safety:** Cloudflare documents that Workers AI calls made during local development still access the account and count as AI usage. Do not run AI inference tests casually. The request caps in this prototype are intentionally low: eight total AI calls daily, of which at most two can be public. This protects most of the daily allowance for the private team; it is a guardrail, not a guarantee of zero cost. Keep this project undeployed until the model, limits, and billing behavior have been reviewed.
