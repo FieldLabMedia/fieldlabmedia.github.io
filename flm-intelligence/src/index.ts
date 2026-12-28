@@ -18,6 +18,8 @@ interface Env {
   FLM_OPS_TOKEN?: string;
   GITHUB_READ_TOKEN?: string;
   GITHUB_REPOSITORY?: string;
+  CLOUDFLARE_ANALYTICS_TOKEN?: string;
+  CLOUDFLARE_ACCOUNT_ID?: string;
   FLM_MODEL?: string;
   DAILY_AI_CALL_LIMIT?: string;
 }
@@ -193,6 +195,67 @@ export default {
         const message = error instanceof Error ? error.message : "The assistant could not complete that request.";
         const status = message.includes("daily prototype AI allowance") ? 429 : 400;
         return json(request, PUBLIC_ORIGINS, { ok: false, error: message }, status);
+      }
+    }
+
+    if (url.pathname === "/api/ops/analytics" && request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders(request, PRIVATE_ORIGINS) });
+    }
+    if (url.pathname === "/api/ops/analytics" && request.method === "GET") {
+      if (!env.FLM_OPS_TOKEN || request.headers.get("Authorization") !== `Bearer ${env.FLM_OPS_TOKEN}`) {
+        return json(request, PRIVATE_ORIGINS, { ok: false, error: "Unauthorized." }, 401);
+      }
+      if (!env.CLOUDFLARE_ANALYTICS_TOKEN || !env.CLOUDFLARE_ACCOUNT_ID) {
+        return json(request, PRIVATE_ORIGINS, { ok: false, error: "Read-only Cloudflare Web Analytics integration is not configured yet." }, 503);
+      }
+      try {
+        const end = new Date();
+        const start = new Date(end.getTime() - 7 * 24 * 60 * 60 * 1000);
+        const date = (value: Date) => value.toISOString().slice(0, 10);
+        const query = `query FLMWebAnalytics($account: String!, $start: Date!, $end: Date!) {
+          viewer {
+            accounts(filter: { accountTag: $account }) {
+              hosts: rumPageloadEventsAdaptiveGroups(limit: 20, filter: { date_geq: $start, date_leq: $end }, orderBy: [sum_visits_DESC]) {
+                count
+                sum { visits }
+                dimensions { requestHost }
+              }
+              pages: rumPageloadEventsAdaptiveGroups(limit: 20, filter: { date_geq: $start, date_leq: $end }, orderBy: [count_DESC]) {
+                count
+                dimensions { requestHost requestPath }
+              }
+              countries: rumPageloadEventsAdaptiveGroups(limit: 15, filter: { date_geq: $start, date_leq: $end }, orderBy: [count_DESC]) {
+                count
+                dimensions { countryName }
+              }
+            }
+          }
+        }`;
+        const response = await fetch("https://api.cloudflare.com/client/v4/graphql", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${env.CLOUDFLARE_ANALYTICS_TOKEN}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ query, variables: { account: env.CLOUDFLARE_ACCOUNT_ID, start: date(start), end: date(end) } }),
+        });
+        if (!response.ok) return json(request, PRIVATE_ORIGINS, { ok: false, error: "Cloudflare Analytics request failed. Check the token's read-only Analytics permission." }, 502);
+        const result = await response.json() as {
+          errors?: Array<{ message?: string }>;
+          data?: { viewer?: { accounts?: Array<{ hosts?: unknown[]; pages?: unknown[]; countries?: unknown[] }> } };
+        };
+        if (result.errors?.length) return json(request, PRIVATE_ORIGINS, { ok: false, error: "Cloudflare Analytics query failed: " + (result.errors[0].message || "unknown query error") }, 502);
+        const account = result.data?.viewer?.accounts?.[0];
+        if (!account) return json(request, PRIVATE_ORIGINS, { ok: false, error: "No Web Analytics data was returned for this Cloudflare account." }, 404);
+        return json(request, PRIVATE_ORIGINS, {
+          ok: true,
+          period: { start: date(start), end: date(end) },
+          hosts: account.hosts || [],
+          topPages: account.pages || [],
+          countries: account.countries || [],
+        });
+      } catch {
+        return json(request, PRIVATE_ORIGINS, { ok: false, error: "Cloudflare Web Analytics could not be retrieved." }, 502);
       }
     }
 
