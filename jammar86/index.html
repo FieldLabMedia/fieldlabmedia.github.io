@@ -212,6 +212,35 @@ html,body{margin:0;min-height:100%;background:#090711;color:#fff}
 }
 @keyframes creatorScreenGlow{from{filter:drop-shadow(0 8px 22px #a94bff25) saturate(.96)}to{filter:drop-shadow(0 8px 30px #48e4e044) saturate(1.08)}}
 @media(prefers-reduced-motion:reduce){.room-creator-scene{animation:none}}
+
+/* Restore the animated screen layer over the room artwork. The layer is visual-only:
+   it does not pretend to show live stream telemetry or real device status. */
+.room-ambient-displays{
+ display:block!important;
+ inset:15% 7% auto!important;
+ height:32%!important;
+ opacity:.72;
+ mix-blend-mode:screen;
+}
+.ambient-monitor{
+ background:linear-gradient(145deg,#06111bd9,#10243ad9 55%,#090b1bd9);
+ box-shadow:0 0 0 1px #b56aff88,0 0 24px #a94bff70,inset 0 0 22px #48e4e055;
+}
+.ambient-monitor-center .ambient-game-scene{
+ background:
+  radial-gradient(ellipse at 52% 65%,#e5a1ff66 0 4%,transparent 30%),
+  linear-gradient(180deg,transparent 0 42%,#080d1beF 43%),
+  linear-gradient(125deg,#36205b,#174d66 48%,#100d25);
+}
+.ambient-rgb{opacity:.8}
+@media(max-width:700px){
+ .room-ambient-displays{display:block!important;inset:24% 7% auto!important;height:19%!important;opacity:.65}
+}
+@media(prefers-reduced-motion:reduce){
+ .room-ambient-displays,.ambient-monitor:before,.ambient-monitor:after,
+ .ambient-game-scene,.ambient-ui i,.ambient-ui b,.ambient-ui em,.ambient-rgb{animation:none!important}
+}
+
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
