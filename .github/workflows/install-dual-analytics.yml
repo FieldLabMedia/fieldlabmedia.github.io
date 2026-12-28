@@ -46,10 +46,8 @@ jobs:
               if ".git" in path.parts:
                   continue
               original = path.read_text(encoding="utf-8")
-              original = original.replace("\\n", "\n")
               updated = re.sub(r"<!-- Cloudflare Web Analytics[^>]*-->\s*", "", original, flags=re.I)
-              updated = re.sub(r"<script\b[^>]*>.*?(?:34b4a13e505849ff86c6b9a0ee962009|314594b491c340a0819749106c25d17b|bf4bfb3239164849a3680d988d9669ff).*?</script>\s*", "", updated, flags=re.I | re.S)
-              updated = re.sub(r"<script[^>]*src=['\"]https://static.cloudflareinsights.com/beacon.min.js[^>]*></script>\s*", "", updated, flags=re.I)
+              updated = re.sub(r'<script\b(?:(?!</script>).)*(?:beacon\.min\.js|34b4a13e505849ff86c6b9a0ee962009|314594b491c340a0819749106c25d17b|bf4bfb3239164849a3680d988d9669ff)(?:(?!</script>).)*</script>\s*', "", updated, flags=re.I | re.S)
               if "offline-field-library" not in path.parts:
                   idx = updated.lower().rfind("</body>")
                   if idx >= 0:
