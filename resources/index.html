@@ -19,6 +19,14 @@ footer{border-top:1px solid var(--line);font-size:13px}.small{font-size:13px}
 .goal-paths span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
 @media(max-width:650px){.goal-paths{grid-template-columns:1fr}}
 
+
+/* Resource command-board accent; decorative, not live system status. */
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:24px;top:16px;width:126px;height:126px;border:1px solid #51d9df55;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 0 24%,#51d9df22 25% 26%,transparent 27% 52%,#51d9df22 53% 54%,transparent 55%),linear-gradient(90deg,transparent 49.5%,#51d9df33 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#51d9df33 50%,transparent 50.5%);animation:flm-resource-scan 20s linear infinite}
+@keyframes flm-resource-scan{to{transform:rotate(360deg)}}
+@media(max-width:620px){.hero:after{width:76px;height:76px;right:8px;top:8px;opacity:.3}}
+@media(prefers-reduced-motion:reduce){.hero:after{animation:none}}
+
 </style>
 <meta name="description" content="Explore free GMRS, antenna, Meshtastic and MeshCore guides, radio calculators, SWR diagnostics, terrain planning and offline field tools from Field Lab Media.">
 <meta name="robots" content="index,follow">
