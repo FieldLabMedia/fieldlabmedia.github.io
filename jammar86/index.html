@@ -85,6 +85,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
 
 /* Mobile station-panel usability */
 .room-panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavior:none}
 .room-panel-close{min-height:44px;min-width:64px}
 .room-panel-links a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 15px}
 @media(max-width:700px){
@@ -139,6 +140,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
  function closePanels(){
    panels.forEach(panel=>{panel.hidden=true;});
    if(backdrop)backdrop.hidden=true;
+   document.documentElement.classList.remove('room-panel-open');
    triggers.forEach(trigger=>trigger.setAttribute('aria-expanded','false'));
    if(lastTrigger){lastTrigger.focus();lastTrigger=null;}
  }
@@ -148,6 +150,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
    const panel=document.getElementById(trigger.dataset.roomPanel);
    if(!panel)return;
    lastTrigger=trigger;
+   document.documentElement.classList.add('room-panel-open');
    panel.hidden=false;
    if(backdrop)backdrop.hidden=false;
    trigger.setAttribute('aria-expanded','true');
