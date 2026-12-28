@@ -14,6 +14,14 @@ footer{border-top:1px solid var(--line);font-size:13px}.small{font-size:13px}
 @media print{body{background:#fff;color:#111;font:11pt/1.45 Arial,sans-serif}header,footer,.no-print{display:none!important}main{max-width:none;padding:0}.hero,section{padding:12px 0;border-color:#bbb}p,li,td{color:#222}.panel,.note,table{background:#fff;border:1px solid #bbb;break-inside:avoid}h1,h2,h3,th{color:#111}a{color:#111;text-decoration:underline}.eyebrow{color:#333}}
 
 main p a, main li a, main td a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+
+/* Decorative power telemetry motif; not live battery data. */
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:24px;top:18px;width:116px;height:116px;border:1px solid #54d7e755;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 0 18%,#54d7e722 19% 20%,transparent 21% 47%,#54d7e722 48% 49%,transparent 50%),repeating-conic-gradient(from 0deg,#54d7e81a 0deg 1deg,transparent 1deg 30deg);box-shadow:0 0 20px #54d7e822;animation:flm-power-pulse 4.5s ease-in-out infinite}
+@keyframes flm-power-pulse{50%{opacity:.42;filter:drop-shadow(0 0 9px #54d7e8)}}
+@media(max-width:620px){.hero:after{width:72px;height:72px;right:8px;top:8px;opacity:.3}}
+@media(prefers-reduced-motion:reduce){.hero:after{animation:none}}
+
 </style>
 <meta name="description" content="Plan GMRS and mesh communications, record field tests, and estimate radio battery runtime using transmit, receive and standby current draw.">
 <meta name="robots" content="index,follow">
