@@ -325,6 +325,65 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   .flm-cc-title{text-align:center}
 }
 
+
+/* Focused phone-width repair for the Field Link / System View card. */
+@media(max-width:650px){
+  .hero-visual{
+    display:block;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    padding:15px;
+    overflow:hidden;
+  }
+  .signal-head{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    justify-items:center;
+    width:100%;
+    min-width:0;
+    gap:7px;
+    text-align:center;
+    line-height:1.45;
+    letter-spacing:1px;
+  }
+  .signal-head span{
+    display:block;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    white-space:normal;
+    text-align:center;
+  }
+  .signal-art{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    height:154px;
+    margin:10px auto;
+    overflow:hidden;
+  }
+  .signal-art:before{width:clamp(112px,34vw,130px);height:clamp(112px,34vw,130px)}
+  .signal-art:after{width:clamp(158px,47vw,180px);height:clamp(158px,47vw,180px)}
+  .signal-line{max-width:100%}
+  .signal-metrics{
+    width:100%;
+    min-width:0;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+  }
+  .signal-metrics div{min-width:0;padding:8px 4px;text-align:center}
+  .signal-metrics strong,.signal-metrics span{
+    display:block;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+  .signal-metrics strong{font-size:12px}
+  .signal-metrics span{font-size:9px;line-height:1.35}
+}
+
 </style>
 <meta name="description" content="Practical GMRS, amateur radio, Meshtastic and MeshCore guides, antenna calculators and free field-planning tools from Field Lab Media.">
 <meta name="robots" content="index,follow">
