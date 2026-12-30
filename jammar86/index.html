@@ -329,6 +329,20 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
 })();
 </script>
 
+<script>
+(function(){
+ const platforms={"youtube.com":"youtube","youtu.be":"youtube","twitch.tv":"twitch","tiktok.com":"tiktok","kick.com":"kick","x.com":"x"};
+ document.addEventListener("click",function(event){
+   const link=event.target.closest&&event.target.closest("a[href]");
+   if(!link)return;
+   let host;
+   try{host=new URL(link.href,window.location.href).hostname.toLowerCase().replace(/^www\\./,"");}catch(error){return;}
+   const platform=platforms[host];
+   if(platform&&typeof window.gtag==="function")window.gtag("event","jammar86_outbound_click",{platform:platform});
+ },true);
+})();
+</script>
+
 <!-- Cloudflare Web Analytics: hostname-specific -->
 <script>
 (function () {
@@ -347,20 +361,6 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
 })();
 </script>
 
-
-<script>
-(function(){
- const platforms={"youtube.com":"youtube","youtu.be":"youtube","twitch.tv":"twitch","tiktok.com":"tiktok","kick.com":"kick","x.com":"x"};
- document.addEventListener("click",function(event){
-   const link=event.target.closest&&event.target.closest("a[href]");
-   if(!link)return;
-   let host;
-   try{host=new URL(link.href,window.location.href).hostname.toLowerCase().replace(/^www\\./,"");}catch(error){return;}
-   const platform=platforms[host];
-   if(platform&&typeof window.gtag==="function")window.gtag("event","jammar86_outbound_click",{platform:platform});
- },true);
-})();
-</script>
 </body></html>
 
 
