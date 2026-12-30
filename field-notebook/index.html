@@ -27,4 +27,23 @@ $('print').addEventListener('click',()=>window.print());
 $('clear').addEventListener('click',()=>{if(!confirm('Permanently clear all notebook records saved in this browser? Export a backup first if you want to keep them.'))return;data=empty();try{localStorage.removeItem(KEY)}catch(e){}render();status('Local notebook cleared.')});
 render();
 })();
-</script><script>(function(){var h=location.hostname.toLowerCase(),t={"fieldlabmedia.com":"34b4a13e505849ff86c6b9a0ee962009","fieldlabmedia.github.io":"314594b491c340a0819749106c25d17b"}[h];if(!t)return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.dataset.cfBeacon=JSON.stringify({token:t});document.head.appendChild(s)})();</script></body></html>
+</script>
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>
+
+</body></html>
