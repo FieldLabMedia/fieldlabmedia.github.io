@@ -119,6 +119,7 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
 
 .faq-section{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,30px) 72px}.faq-section h2{font-size:clamp(27px,4vw,40px);margin:8px 0 18px}.faq-list{display:grid;gap:10px;max-width:900px}.faq-list details{border:1px solid #49315d;border-radius:10px;background:#171126;padding:0 16px}.faq-list summary{padding:15px 2px;cursor:pointer;font-weight:800;color:#f7f2ff}.faq-list details p{margin:0;padding:0 2px 16px;color:#c9bfd8;line-height:1.7}.faq-list summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 
+.creator-share{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:16px;border:1px solid #49315d;border-radius:11px;background:#120e1e}.creator-share button{min-height:44px;padding:10px 16px;border:1px solid #d879ff;border-radius:8px;background:linear-gradient(110deg,#54246d,#33204d);color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em;cursor:pointer}.creator-share button:hover{border-color:var(--cyan)}.creator-share p{margin:0;color:var(--muted);font-size:12px}.creator-share-status{flex-basis:100%;min-height:1.4em;color:var(--cyan)!important}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C1RJMVR71C"></script>
@@ -163,7 +164,7 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
 <noscript><p class="shorts-state">JavaScript is needed for the embedded video feed. <a href="https://www.youtube.com/@jammar86/shorts">Watch JAMMAR86 Shorts directly on YouTube.</a></p></noscript>
 <div class="shorts-actions"><a href="https://www.youtube.com/@jammar86/shorts" target="_blank" rel="noopener noreferrer">WATCH ALL JAMMAR86 SHORTS</a><a href="https://www.youtube.com/@jammar86/videos" target="_blank" rel="noopener noreferrer">MORE JAMMAR86 VIDEOS</a></div>
 </section>
-<section class="creator-community" aria-labelledby="creator-community-title"><div class="creator-kicker">PULL UP A CHAIR</div><h2 id="creator-community-title">The stream is better with <em>good people.</em></h2><p>Follow along, catch a live session when I’m on, and jump into the conversation on the platforms where you already hang out. No made-up stream calendar—Twitch is the live-status check, and YouTube is where the videos and Shorts land.</p><div class="creator-social-grid"><a href="https://www.twitch.tv/jammar86" target="_blank" rel="noopener noreferrer"><strong>Twitch</strong><span>Check live status ↗</span></a><a href="https://www.youtube.com/@jammar86" target="_blank" rel="noopener noreferrer"><strong>YouTube</strong><span>Videos &amp; Shorts ↗</span></a><a href="https://www.tiktok.com/@jam_mar86" target="_blank" rel="noopener noreferrer"><strong>TikTok</strong><span>Follow the clips ↗</span></a><a href="https://kick.com/jammar86" target="_blank" rel="noopener noreferrer"><strong>Kick</strong><span>Find the channel ↗</span></a><a href="https://x.com/jammar86" target="_blank" rel="noopener noreferrer"><strong>X</strong><span>Updates &amp; conversation ↗</span></a></div><div class="creator-community-note">The goal is simple: build a fun corner of the internet that feels like hanging out after a long day. If you made it here, you’re already part of the room.</div></section>
+<section class="creator-community" aria-labelledby="creator-community-title"><div class="creator-kicker">PULL UP A CHAIR</div><h2 id="creator-community-title">The stream is better with <em>good people.</em></h2><p>Follow along, catch a live session when I’m on, and jump into the conversation on the platforms where you already hang out. No made-up stream calendar—Twitch is the live-status check, and YouTube is where the videos and Shorts land.</p><div class="creator-social-grid"><a href="https://www.twitch.tv/jammar86" target="_blank" rel="noopener noreferrer"><strong>Twitch</strong><span>Check live status ↗</span></a><a href="https://www.youtube.com/@jammar86" target="_blank" rel="noopener noreferrer"><strong>YouTube</strong><span>Videos &amp; Shorts ↗</span></a><a href="https://www.tiktok.com/@jam_mar86" target="_blank" rel="noopener noreferrer"><strong>TikTok</strong><span>Follow the clips ↗</span></a><a href="https://kick.com/jammar86" target="_blank" rel="noopener noreferrer"><strong>Kick</strong><span>Find the channel ↗</span></a><a href="https://x.com/jammar86" target="_blank" rel="noopener noreferrer"><strong>X</strong><span>Updates &amp; conversation ↗</span></a></div><div class="creator-community-note">The goal is simple: build a fun corner of the internet that feels like hanging out after a long day. If you made it here, you’re already part of the room.</div><div class="creator-share"><button id="jammar-share-button" type="button">SHARE THE JAMMAR86 ROOM ↗</button><p>Know someone who’d enjoy the streams? Send them the creator page.</p><p id="jammar-share-status" class="creator-share-status" role="status" aria-live="polite"></p></div></section>
 <section class="faq-section" aria-labelledby="jammar-faq-title"><div class="creator-kicker">QUICK QUESTIONS</div><h2 id="jammar-faq-title">New around here?</h2><div class="faq-list"><details><summary>What is JAMMAR86?</summary><p>JAMMAR86 is an after-hours gaming and streaming creator brand. The focus is gameplay, laughs and connecting with people who enjoy hanging out.</p></details><details><summary>What kind of content will I find?</summary><p>Gaming videos, Call of Duty gameplay, livestreams and published YouTube Shorts. The latest Shorts appear above automatically when the channel feed is available.</p></details><details><summary>When does JAMMAR86 go live?</summary><p>There is no fixed public schedule listed here. Check the Twitch channel for live status and follow the social channels for updates.</p></details><details><summary>Where should I start?</summary><p>Watch the latest Shorts, subscribe on YouTube, and follow JAMMAR86 on the platform you use most.</p></details></div></section>
 <script>
 (function(){
@@ -321,6 +322,28 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
 })();
 </script>
 
+<script>
+(function(){
+ const button=document.getElementById("jammar-share-button");
+ const status=document.getElementById("jammar-share-status");
+ if(!button||!status)return;
+ const shareData={title:"JAMMAR86 Creator Studio",text:"Check out JAMMAR86 — after-hours gaming, videos and Shorts.",url:"https://fieldlabmedia.com/jammar86/"};
+ button.addEventListener("click",async function(){
+   status.textContent="";
+   if(navigator.share){
+     try{await navigator.share(shareData);status.textContent="Thanks for sharing JAMMAR86.";}
+     catch(error){if(error&&error.name==="AbortError")return;status.textContent="Sharing was unavailable on this device. You can copy the page address from your browser.";}
+     return;
+   }
+   try{
+     await navigator.clipboard.writeText(shareData.url);
+     status.textContent="Creator page address copied. Send it to a friend.";
+   }catch(error){
+     status.textContent="Copy this address to share: "+shareData.url;
+   }
+ });
+})();
+</script>
 </body></html>
 
 
