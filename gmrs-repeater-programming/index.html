@@ -2,8 +2,8 @@
 <html lang="en">
 <head><script>if (window.location.hostname === "fieldlabmedia.github.io") { window.location.replace("https://fieldlabmedia.com" + window.location.pathname + window.location.search + window.location.hash); }</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GMRS Repeater Programming Worksheet | Field Lab Media</title>
-<meta name="description" content="Build a clear GMRS repeater programming sheet with the correct frequency pair, separate transmit and receive tones, access notes and a printable field record.">
+<title>GMRS Repeater Programming Guide &amp; Worksheet | FLM</title>
+<meta name="description" content="Learn how to program a GMRS repeater: match the 462/467 MHz pair, set transmit and receive tones, verify access, and print a free programming worksheet.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.com/gmrs-repeater-programming/">
 <meta property="og:type" content="website"><meta property="og:title" content="GMRS Repeater Programming Worksheet | FLM"><meta property="og:description" content="Record GMRS repeater frequency pairs, separate TX and RX tones, access details and field notes in a free printable worksheet."><meta property="og:url" content="https://fieldlabmedia.com/gmrs-repeater-programming/"><meta property="og:site_name" content="Field Lab Media">
@@ -68,6 +68,41 @@
 </div>
 <div class="result"><h3>Programming summary</h3><p><strong id="summaryName">Repeater not named</strong></p><p id="summaryPair">Radio TX: 467.5500 MHz · Radio RX: 462.5500 MHz</p><p id="summaryTones">TX tone: not entered · RX tone: not entered</p><p id="summaryAccess">Access: Confirm with owner</p></div>
 <div class="actions no-print"><button class="button" type="button" id="print">Print / Save as PDF</button><button class="button secondary" type="button" id="clear">Clear worksheet</button></div>
+</section>
+<section class="panel">
+<h2>How to program a GMRS repeater into your radio</h2>
+<p>A GMRS repeater uses a paired frequency. The repeater listens on its 467 MHz input and retransmits on its paired 462 MHz output. Your radio transmits to the repeater on the 467 MHz frequency and listens on the 462 MHz frequency. The exact menu names differ by radio, so use the manual or programming software for your model.</p>
+<ol>
+<li><strong>Confirm access first.</strong> Find the current listing and verify that the repeater is active, whether it is open or private, and what permission is required. Do not treat a directory entry as authorization.</li>
+<li><strong>Record the repeater's 462 MHz output.</strong> Select the published frequency pair in the worksheet above. Check the owner's current information rather than relying on an old memory channel or copied settings.</li>
+<li><strong>Program both directions.</strong> If your radio asks for separate frequencies, set radio transmit to the paired 467 MHz input and radio receive to the 462 MHz output. If it asks for an offset, follow the radio manual and confirm that the resulting transmit frequency is 5 MHz above the receive/output frequency.</li>
+<li><strong>Enter the transmit tone exactly as specified.</strong> The repeater may require a CTCSS or DCS tone to open its receiver. Match the type, value and DCS polarity if provided by the owner.</li>
+<li><strong>Set receive tone only when needed.</strong> A receive tone filters what your speaker opens on; it does not make your transmission reach the repeater. If the owner does not specify one, do not invent one.</li>
+<li><strong>Save and label the memory.</strong> Use a clear name you will recognize later. Check the stored transmit and receive frequencies, tone direction, and any bandwidth or mode instructions against your radio's documentation.</li>
+<li><strong>Verify responsibly.</strong> Listen first where practical, follow the repeater owner's test procedure, and make a brief authorized test only when permitted. Record the date and result so stale settings are not mistaken for current ones.</li>
+</ol>
+<p><strong>Important:</strong> A channel number on one radio may not match the memory number on another. Program and verify the actual frequencies and settings, not just a label such as “Channel 17.”</p>
+</section>
+<section class="panel">
+<h2>Common GMRS repeater programming mistakes</h2>
+<ul>
+<li><strong>Reversing input and output:</strong> the radio must transmit on the repeater's 467 MHz input and receive on its 462 MHz output.</li>
+<li><strong>Putting the tone in the wrong direction:</strong> the repeater's required access tone is normally the radio's transmit tone. A receive tone is a separate setting.</li>
+<li><strong>Assuming every repeater is open:</strong> a valid GMRS license does not grant access to a privately operated system.</li>
+<li><strong>Copying settings from an old list:</strong> owners can change tones, access rules, status or operating instructions. Confirm the current listing.</li>
+<li><strong>Trusting the memory label:</strong> verify the stored frequencies and tone fields in the radio after programming.</li>
+</ul>
+</section>
+<section class="panel">
+<h2>GMRS repeater programming questions</h2>
+<h3>What frequency does my GMRS radio transmit on?</h3>
+<p>For a standard GMRS repeater pair, your radio transmits on the 467 MHz input frequency and receives the repeater's 462 MHz output. The worksheet calculates the paired input from the selected 462 MHz output.</p>
+<h3>Do I need a CTCSS or DCS tone?</h3>
+<p>Only use the tone and tone type specified by the repeater owner or current listing. Some repeaters use no access tone; others require a specific CTCSS or DCS setting.</p>
+<h3>Should transmit and receive tones be the same?</h3>
+<p>Not necessarily. The repeater may require one tone from your radio while you may choose a different receive filter, or no receive tone at all. Record each direction separately.</p>
+<h3>Can I use a repeater just because it appears on a map?</h3>
+<p>No. A listing is not permission. Confirm that the system is active and follow its owner's access policy before transmitting.</p>
 </section>
 <section class="panel">
 <h2>Before you transmit</h2>
