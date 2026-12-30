@@ -304,24 +304,6 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
 
 
 
-<!-- Cloudflare Web Analytics: hostname-specific -->
-<script>
-(function () {
-  var host = window.location.hostname.toLowerCase();
-  var tokens = {
-    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
-    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
-  };
-  var token = tokens[host];
-  if (!token) return;
-  var beacon = document.createElement("script");
-  beacon.type = "module";
-  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
-  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
-  document.head.appendChild(beacon);
-})();
-</script>
-
 <script>
 (function(){
  const button=document.getElementById("jammar-share-button");
@@ -344,6 +326,25 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
  });
 })();
 </script>
+
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>
+
 </body></html>
 
 
