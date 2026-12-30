@@ -1,5 +1,6 @@
 name: Community question
 description: Ask a practical question about radios, antennas, repeaters, mesh networks or field communications.
+labels: [question]
 title: "[Community] "
 body:
   - type: dropdown
