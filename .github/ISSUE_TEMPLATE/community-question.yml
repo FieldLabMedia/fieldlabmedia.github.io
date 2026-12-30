@@ -1,0 +1,51 @@
+name: Community question
+description: Ask a practical question about radios, antennas, repeaters, mesh networks or field communications.
+title: "[Community] "
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Discussion area
+      options:
+        - GMRS and repeaters
+        - Antennas, coax and installation
+        - Meshtastic and LoRa
+        - MeshCore
+        - Field reports and equipment tests
+        - Emergency and off-grid communications
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: equipment
+    attributes:
+      label: Equipment and model
+      description: Include exact make/model and firmware or app version when relevant.
+      placeholder: Example: radio model, antenna, firmware version
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do or solve?
+      description: Include the setup, conditions, what you tried and what happened.
+      placeholder: Describe the question or problem with enough detail for others to help.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Measurements or results (optional)
+      description: Share test conditions and results. Distinguish measured values from estimates.
+      placeholder: Include relevant measurements, distances, settings or observations.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Before posting
+      options:
+        - label: I have not included passwords, private keys, personal addresses or precise home coordinates.
+          required: true
+        - label: I understand this is a public discussion and I will follow applicable radio rules and safety requirements.
+          required: true
