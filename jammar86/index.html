@@ -336,7 +336,7 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
    const link=event.target.closest&&event.target.closest("a[href]");
    if(!link)return;
    let host;
-   try{host=new URL(link.href,window.location.href).hostname.toLowerCase().replace(/^www\\./,"");}catch(error){return;}
+   try{host=new URL(link.href,window.location.href).hostname.toLowerCase();if(host.startsWith("www."))host=host.slice(4);}catch(error){return;}
    const platform=platforms[host];
    if(platform&&typeof window.gtag==="function")window.gtag("event","jammar86_outbound_click",{platform:platform});
  },true);
