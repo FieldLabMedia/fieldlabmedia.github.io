@@ -85,4 +85,23 @@ footer{border-top:1px solid var(--line);margin-top:26px;font-size:13px;color:var
 })();
 </script>
 <script>FLMShorts.load("flm","flm-shorts-feed","https://www.youtube.com/@fieldlabmedia/shorts");FLMShorts.load("jammar86","jammar-shorts-feed","https://www.youtube.com/@jammar86/shorts");</script>
+
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>
+
 </body></html>
