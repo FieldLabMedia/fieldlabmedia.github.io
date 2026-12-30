@@ -41,6 +41,11 @@ export default {
   const path=url.pathname.slice("/api/community".length).replace(/\/$/,"")||"/";
   try{
    if(request.method==="GET"&&path==="/health")return response({ok:true,service:"FLM Community API",version:1},200,origin);
+   if(request.method==="GET"&&path==="/repeaters"){
+    const service=clean(url.searchParams.get("service"),32),state=clean(url.searchParams.get("state"),2).toUpperCase(),q=clean(url.searchParams.get("q"),80),limit=Math.min(50,Math.max(1,Number(url.searchParams.get("limit"))||30)),offset=Math.max(0,Number(url.searchParams.get("offset"))||0);
+    const rows=await env.DB.prepare("SELECT id,slug,service,name,state_code,region,general_location,directory_url,operating_status,access_note,last_verified,created_at,published_at FROM community_repeaters WHERE status='approved' AND (?='' OR service=?) AND (?='' OR state_code=?) AND (?='' OR name LIKE ? OR general_location LIKE ? OR region LIKE ?) ORDER BY last_verified DESC LIMIT ? OFFSET ?").bind(service,service,state,state,q,"%"+q+"%","%"+q+"%","%"+q+"%",limit,offset).all();
+    return response({repeaters:rows.results||[],limit,offset},200,origin);
+   }
    if(request.method==="GET"&&path==="/categories"){
     const rows=await env.DB.prepare("SELECT category, COUNT(*) AS post_count FROM community_posts WHERE status='approved' GROUP BY category ORDER BY category").all();
     return response({categories:rows.results||[]},200,origin);
@@ -57,6 +62,20 @@ export default {
     await env.DB.prepare("UPDATE community_posts SET view_count=view_count+1 WHERE id=?").bind(post.id).run();
     const replies=await env.DB.prepare("SELECT id,body,author_name,created_at FROM community_replies WHERE post_id=? AND status='approved' ORDER BY created_at ASC").bind(post.id).all();
     return response({post,replies:replies.results||[]},200,origin);
+   }
+   if(request.method==="POST"&&path==="/repeaters"){
+    if(!await rateLimit(env.DB,request,"repeater"))return response({error:"Repeater submission limit reached. Please try again later."},429,origin);
+    const b=await request.json(),name=clean(b.name,100),service=clean(b.service,32),state=clean(b.state,2).toUpperCase(),region=clean(b.region,100),location=clean(b.location,100),urlText=clean(b.directory_url,400),access=clean(b.access_note,500),last=clean(b.last_verified,10),operating=clean(b.operating_status,32);
+    if(!["GMRS","Amateur radio","Meshtastic","MeshCore","Other"].includes(service))return response({error:"Choose a valid system type."},400,origin);
+    if(name.length<4||(!region&&!location)||!urlText||b.permission_confirmed!==true)return response({error:"Provide a name, general region, public source URL, and confirm you have permission to share the listing."},400,origin);
+    if(state&&!/^[A-Z]{2}$/.test(state))return response({error:"Use a two-letter state code or leave it blank."},400,origin);
+    let parsed;try{parsed=new URL(urlText)}catch{return response({error:"Enter a valid public source URL."},400,origin)}
+    if(parsed.protocol!=="https:")return response({error:"The source URL must use HTTPS."},400,origin);
+    if(last&&!/^\d{4}-\d{2}-\d{2}$/.test(last))return response({error:"Use a valid last-verified date."},400,origin);
+    if(!["owner-confirmed-active","unconfirmed","reported-offline"].includes(operating))return response({error:"Choose a valid operating-status label."},400,origin);
+    const id=crypto.randomUUID(),slug=slugify(name)+"-"+id.slice(0,8),now=new Date().toISOString();
+    await env.DB.prepare("INSERT INTO community_repeaters(id,slug,service,name,state_code,region,general_location,directory_url,operating_status,access_note,permission_confirmed,last_verified,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,1,?,'pending',?,?)").bind(id,slug,service,name,state,region,location,parsed.toString(),operating,access,last,now,now).run();
+    return response({ok:true,message:"Thanks! The repeater listing is in the moderation queue. It will appear publicly after review.",reference:id},202,origin);
    }
    if(request.method==="POST"&&path==="/posts"){
     if(!await rateLimit(env.DB,request,"post"))return response({error:"Submission limit reached. Please try again later."},429,origin);
@@ -79,17 +98,18 @@ export default {
    if(path.startsWith("/admin/")){
     if(!await adminOk(request,env))return response({error:"Unauthorized"},401,origin);
     if(request.method==="GET"&&path==="/admin/pending"){
-     const [posts,replies]=await Promise.all([
+     const [posts,replies,repeaters]=await Promise.all([
       env.DB.prepare("SELECT id,slug,post_type,category,title,body,author_name,general_location,equipment,test_conditions,created_at FROM community_posts WHERE status='pending' ORDER BY created_at ASC LIMIT 100").all(),
-      env.DB.prepare("SELECT r.id,r.post_id,r.body,r.author_name,r.created_at,p.title AS post_title FROM community_replies r JOIN community_posts p ON p.id=r.post_id WHERE r.status='pending' ORDER BY r.created_at ASC LIMIT 100").all()
+      env.DB.prepare("SELECT r.id,r.post_id,r.body,r.author_name,r.created_at,p.title AS post_title FROM community_replies r JOIN community_posts p ON p.id=r.post_id WHERE r.status='pending' ORDER BY r.created_at ASC LIMIT 100").all(),
+      env.DB.prepare("SELECT id,slug,service,name,state_code,region,general_location,directory_url,operating_status,access_note,last_verified,created_at FROM community_repeaters WHERE status='pending' ORDER BY created_at ASC LIMIT 100").all()
      ]);
-     return response({posts:posts.results||[],replies:replies.results||[]},200,origin);
+     return response({posts:posts.results||[],replies:replies.results||[],repeaters:repeaters.results||[]},200,origin);
     }
     if(request.method==="POST"&&path==="/admin/moderate"){
      const b=await request.json(), kind=clean(b.kind,12), id=clean(b.id,40), status=clean(b.status,12);
-     if(!["post","reply"].includes(kind)||!["approved","rejected"].includes(status)||!id)return response({error:"Invalid moderation request"},400,origin);
-     const table=kind==="post"?"community_posts":"community_replies";
-     const r=await env.DB.prepare("UPDATE "+table+" SET status=?, "+(kind==="post"?"published_at=?, updated_at=?":"published_at=?")+" WHERE id=? AND status='pending'").bind(...(kind==="post"?[status,status==="approved"?new Date().toISOString():null,new Date().toISOString(),id]:[status,status==="approved"?new Date().toISOString():null,id])).run();
+     if(!["post","reply","repeater"].includes(kind)||!["approved","rejected"].includes(status)||!id)return response({error:"Invalid moderation request"},400,origin);
+     const table=kind==="post"?"community_posts":kind==="reply"?"community_replies":"community_repeaters";
+     const r=await env.DB.prepare("UPDATE "+table+" SET status=?, "+(kind!=="reply"?"published_at=?, updated_at=?":"published_at=?")+" WHERE id=? AND status='pending'").bind(...(kind!=="reply"?[status,status==="approved"?new Date().toISOString():null,new Date().toISOString(),id]:[status,status==="approved"?new Date().toISOString():null,id])).run();
      return response({ok:true,changes:r.meta?.changes||0},200,origin);
     }
    }
