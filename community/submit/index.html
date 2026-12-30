@@ -5,4 +5,23 @@
 </main><footer>Field Lab Media · <a href="/community/">Community home</a> · <a href="/community/questions/">Reference Q&amp;A</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a><p class="small">Community contributions are moderated before publication. Do not submit passwords, encryption keys, home addresses or sensitive personal information. Radio operation must follow applicable rules and system-owner permissions.</p></footer>
 <script>
 (function(){const form=document.getElementById('submit-form'),status=document.getElementById('status');form.addEventListener('submit',async e=>{e.preventDefault();const val=id=>document.getElementById(id).value.trim();status.hidden=false;status.textContent='Submitting your contribution for review…';const payload={type:val('type'),category:val('category'),title:val('title'),body:val('body'),author:val('author'),location:val('location'),equipment:val('equipment'),conditions:val('conditions')};try{const r=await fetch('/api/community/posts',{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify(payload)});const data=await r.json();if(!r.ok)throw new Error(data.error||'Submission failed. Please try again.');status.textContent=data.message+' Reference: '+data.reference;form.reset();status.scrollIntoView({behavior:'smooth',block:'center'});}catch(err){status.textContent=err.message;}})})();
-</script><script>(function(){var host=location.hostname.toLowerCase(),tokens={"fieldlabmedia.com":"34b4a13e505849ff86c6b9a0ee962009","fieldlabmedia.github.io":"314594b491c340a0819749106c25d17b"},token=tokens[host];if(!token)return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.dataset.cfBeacon=JSON.stringify({token});document.head.appendChild(s)})();</script></body></html>
+</script>
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>
+
+</body></html>

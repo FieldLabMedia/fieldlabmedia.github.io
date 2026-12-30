@@ -8,4 +8,23 @@ async function moderate(kind,id,state,card){const r=await fetch(API+'/moderate',
 async function load(){status.textContent='Loading pending contributions…';queue.innerHTML='';try{const r=await fetch(API+'/pending',{headers:{accept:'application/json'}});if(r.status===401||r.status===403)throw new Error('Access not authorized. Sign in with the FLM owner account.');const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not load review queue');const all=[...(d.posts||[]).map(x=>({...x,kind:'post'})),...(d.replies||[]).map(x=>({...x,kind:'reply'}))];status.textContent=all.length+' item'+(all.length===1?'':'s')+' awaiting review.';if(!all.length)queue.append(node('div','empty','The moderation queue is clear.'));all.forEach(x=>{const card=node('article','admin-item'),h=node('h3','',x.title||('Reply to: '+x.post_title)),meta=node('div','meta',(x.kind==='post'?x.post_type+' · '+x.category:'Reply')+' · '+x.author_name+' · '+new Date(x.created_at).toLocaleString()),body=node('pre','',x.body);card.append(meta,h,body);if(x.general_location)card.append(node('p','small','General location: '+x.general_location));if(x.equipment)card.append(node('p','small','Equipment: '+x.equipment));const actions=node('div','actions');const yes=node('button','','Approve & publish'),no=node('button','secondary','Reject');yes.addEventListener('click',async()=>{yes.disabled=no.disabled=true;try{await moderate(x.kind,x.id,'approved',card)}catch(e){status.textContent=e.message;yes.disabled=no.disabled=false}});no.addEventListener('click',async()=>{no.disabled=yes.disabled=true;try{await moderate(x.kind,x.id,'rejected',card)}catch(e){status.textContent=e.message;no.disabled=yes.disabled=false}});actions.append(yes,no);card.append(actions);queue.append(card)});}catch(e){status.textContent=e.message;queue.append(node('div','empty',e.message));}}
 document.getElementById('refresh').addEventListener('click',load);load();
 })();
-</script><script>(function(){var host=location.hostname.toLowerCase(),tokens={"fieldlabmedia.com":"34b4a13e505849ff86c6b9a0ee962009","fieldlabmedia.github.io":"314594b491c340a0819749106c25d17b"},token=tokens[host];if(!token)return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.dataset.cfBeacon=JSON.stringify({token});document.head.appendChild(s)})();</script></body></html>
+</script>
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>
+
+</body></html>
