@@ -8,6 +8,10 @@ on:
       - '.github/workflows/install-dual-analytics.yml'
   workflow_dispatch:
 
+concurrency:
+  group: install-host-specific-analytics-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
