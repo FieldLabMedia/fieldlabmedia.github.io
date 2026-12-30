@@ -108,7 +108,7 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
 .creator-side-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.creator-side-tags span{padding:6px 9px;border:1px solid #5b426d;border-radius:99px;color:#dfc5f3;font-size:8px;font-weight:800;letter-spacing:.1em}
 .shorts-section{border-top:1px solid #39294d;background:linear-gradient(180deg,#100b1b,#0a0812)}.shorts-section h2{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:10px 0}.shorts-section h2 span{color:var(--purple)!important}.shorts-intro{max-width:760px;color:var(--muted);line-height:1.7}
 .shorts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.shorts-card{min-width:0;overflow:hidden;border:1px solid #49315d;border-radius:13px;background:#171126;box-shadow:0 12px 30px #0005}
-.shorts-card iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#05040a}.shorts-card h3{margin:0;padding:12px 13px 15px;color:#f7f2ff;font-size:13px;line-height:1.45}
+.shorts-card iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#05040a}.shorts-play{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;overflow:hidden;border:0;background:#05040a;cursor:pointer}.shorts-play img{display:block;width:100%;height:100%;object-fit:cover}.shorts-play-icon{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:58px;border:1px solid #fff9;border-radius:50%;background:#090611c9;color:#fff;font-size:25px;box-shadow:0 5px 24px #0009}.shorts-play:focus-visible{outline:3px solid var(--cyan);outline-offset:-4px}.shorts-card h3{margin:0;padding:12px 13px 15px;color:#f7f2ff;font-size:13px;line-height:1.45}
 .shorts-state{padding:16px;border:1px solid #49315d;border-radius:10px;color:var(--muted);background:#171126}.shorts-state a{color:var(--cyan)}
 .shorts-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.shorts-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid #76538f;border-radius:8px;color:#f7f2ff;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.04em}.shorts-actions a:hover{border-color:var(--cyan);background:#1c1730}
 .creator-community{border-top:1px solid #39294d;padding-bottom:72px}.creator-community h2{font-size:clamp(28px,4vw,42px);margin:10px 0}.creator-community>p{max-width:760px;color:var(--muted)}
@@ -160,6 +160,7 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
 <div class="shorts-kicker">LATEST FROM THE CHANNEL</div><h2 id="jammar86-shorts-title">JAMMAR86 <span style="color:#d879ff">Shorts</span></h2>
 <p class="shorts-intro">The latest public Shorts from the JAMMAR86 YouTube channel, automatically refreshed. These are the original published videos—no duplicate uploads or manual clip transfers.</p>
 <div id="jammar86-shorts-feed" aria-live="polite"><p class="shorts-state">Loading the latest JAMMAR86 Shorts…</p></div>
+<noscript><p class="shorts-state">JavaScript is needed for the embedded video feed. <a href="https://www.youtube.com/@jammar86/shorts">Watch JAMMAR86 Shorts directly on YouTube.</a></p></noscript>
 <div class="shorts-actions"><a href="https://www.youtube.com/@jammar86/shorts" target="_blank" rel="noopener noreferrer">WATCH ALL JAMMAR86 SHORTS</a><a href="https://www.youtube.com/@jammar86/videos" target="_blank" rel="noopener noreferrer">MORE JAMMAR86 VIDEOS</a></div>
 </section>
 <section class="creator-community" aria-labelledby="creator-community-title"><div class="creator-kicker">PULL UP A CHAIR</div><h2 id="creator-community-title">The stream is better with <em>good people.</em></h2><p>Follow along, catch a live session when I’m on, and jump into the conversation on the platforms where you already hang out. No made-up stream calendar—Twitch is the live-status check, and YouTube is where the videos and Shorts land.</p><div class="creator-social-grid"><a href="https://www.twitch.tv/jammar86" target="_blank" rel="noopener noreferrer"><strong>Twitch</strong><span>Check live status ↗</span></a><a href="https://www.youtube.com/@jammar86" target="_blank" rel="noopener noreferrer"><strong>YouTube</strong><span>Videos &amp; Shorts ↗</span></a><a href="https://www.tiktok.com/@jam_mar86" target="_blank" rel="noopener noreferrer"><strong>TikTok</strong><span>Follow the clips ↗</span></a><a href="https://kick.com/jammar86" target="_blank" rel="noopener noreferrer"><strong>Kick</strong><span>Find the channel ↗</span></a><a href="https://x.com/jammar86" target="_blank" rel="noopener noreferrer"><strong>X</strong><span>Updates &amp; conversation ↗</span></a></div><div class="creator-community-note">The goal is simple: build a fun corner of the internet that feels like hanging out after a long day. If you made it here, you’re already part of the room.</div></section>
@@ -177,13 +178,23 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
       data.videos.slice(0,6).forEach(function(video){
         if(!/^[A-Za-z0-9_-]{11}$/.test(video.id))return;
         const card=document.createElement("article");card.className="shorts-card";
-        const frame=document.createElement("iframe");
-        frame.src="https://www.youtube-nocookie.com/embed/"+video.id;
-        frame.title=video.title||"YouTube Short";frame.loading="lazy";
-        frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        frame.referrerPolicy="strict-origin-when-cross-origin";frame.allowFullscreen=true;
+        const thumbnail=document.createElement("img");
+        const suppliedThumbnail=typeof video.thumbnail==="string"&&/^https:\/\/(i|img)\.ytimg\.com\//.test(video.thumbnail);
+        thumbnail.src=suppliedThumbnail?video.thumbnail:"https://i.ytimg.com/vi/"+video.id+"/hqdefault.jpg";
+        thumbnail.alt="";thumbnail.loading="lazy";thumbnail.decoding="async";
+        const play=document.createElement("button");play.type="button";play.className="shorts-play";
+        play.setAttribute("aria-label","Play video: "+(video.title||"JAMMAR86 Short"));
+        const playIcon=document.createElement("span");playIcon.className="shorts-play-icon";playIcon.setAttribute("aria-hidden","true");playIcon.textContent="▶";
+        play.appendChild(thumbnail);play.appendChild(playIcon);
+        play.addEventListener("click",function(){
+          const frame=document.createElement("iframe");
+          frame.src="https://www.youtube-nocookie.com/embed/"+video.id+"?autoplay=1";
+          frame.title=video.title||"YouTube Short";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          frame.referrerPolicy="strict-origin-when-cross-origin";frame.allowFullscreen=true;
+          play.replaceWith(frame);
+        },{once:true});
         const title=document.createElement("h3");title.textContent=video.title||"Watch this Short";
-        card.appendChild(frame);card.appendChild(title);grid.appendChild(card);
+        card.appendChild(play);card.appendChild(title);grid.appendChild(card);
       });
       if(!grid.children.length)throw new Error("No playable Shorts were returned.");
       target.replaceChildren(grid);
