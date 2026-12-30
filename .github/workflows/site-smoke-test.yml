@@ -1,12 +1,9 @@
 name: Static site smoke tests
 on:
+  # Run only when deliberately requested; do not email on every site edit.
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
 concurrency:
-  group: site-smoke-${{ github.ref }}
+  group: site-smoke-manual
   cancel-in-progress: true
 permissions:
   contents: read
