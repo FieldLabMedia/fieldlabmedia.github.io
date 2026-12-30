@@ -188,6 +188,7 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
         const playIcon=document.createElement("span");playIcon.className="shorts-play-icon";playIcon.setAttribute("aria-hidden","true");playIcon.textContent="▶";
         play.appendChild(thumbnail);play.appendChild(playIcon);
         play.addEventListener("click",function(){
+          if(typeof window.gtag==="function")window.gtag("event","jammar86_short_play",{video_id:video.id,video_title:video.title||"JAMMAR86 Short"});
           const frame=document.createElement("iframe");
           frame.src="https://www.youtube-nocookie.com/embed/"+video.id+"?autoplay=1";
           frame.title=video.title||"YouTube Short";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -313,12 +314,13 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
  button.addEventListener("click",async function(){
    status.textContent="";
    if(navigator.share){
-     try{await navigator.share(shareData);status.textContent="Thanks for sharing JAMMAR86.";}
+     try{await navigator.share(shareData);if(typeof window.gtag==="function")window.gtag("event","jammar86_share",{method:"native_share"});status.textContent="Thanks for sharing JAMMAR86.";}
      catch(error){if(error&&error.name==="AbortError")return;status.textContent="Sharing was unavailable on this device. You can copy the page address from your browser.";}
      return;
    }
    try{
      await navigator.clipboard.writeText(shareData.url);
+     if(typeof window.gtag==="function")window.gtag("event","jammar86_share",{method:"clipboard"});
      status.textContent="Creator page address copied. Send it to a friend.";
    }catch(error){
      status.textContent="Copy this address to share: "+shareData.url;
@@ -345,6 +347,20 @@ html.room-panel-open,html.room-panel-open body{overflow:hidden;overscroll-behavi
 })();
 </script>
 
+
+<script>
+(function(){
+ const platforms={"youtube.com":"youtube","youtu.be":"youtube","twitch.tv":"twitch","tiktok.com":"tiktok","kick.com":"kick","x.com":"x"};
+ document.addEventListener("click",function(event){
+   const link=event.target.closest&&event.target.closest("a[href]");
+   if(!link)return;
+   let host;
+   try{host=new URL(link.href,window.location.href).hostname.toLowerCase().replace(/^www\\./,"");}catch(error){return;}
+   const platform=platforms[host];
+   if(platform&&typeof window.gtag==="function")window.gtag("event","jammar86_outbound_click",{platform:platform});
+ },true);
+})();
+</script>
 </body></html>
 
 
