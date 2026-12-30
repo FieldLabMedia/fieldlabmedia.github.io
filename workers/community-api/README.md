@@ -35,7 +35,7 @@ This Worker backs the public discussion area on fieldlabmedia.com.
 
 The implementation uses the existing Workers/D1 Free-plan capabilities and does not enable a paid plan or add-on. Current published Free limits include 100,000 Worker requests per day and 10 ms CPU per invocation; D1 includes 5 million rows read per day, 100,000 rows written per day and 5 GB total account storage, with a 500 MB maximum per Free database. Cloudflare documents that requests/queries fail when the applicable Free limits are exceeded rather than silently upgrading the account. The Worker route is configured fail-closed at the request limit so moderation/API requests do not bypass the Worker.
 
-Monitor usage in Cloudflare before promoting the directory. Do not enable Workers Paid, paid add-ons or higher usage without explicit approval.
+Persistent Observability storage is disabled. Monitor usage in Cloudflare before promoting the directory. Do not enable Workers Paid, paid add-ons or higher usage without explicit approval.
 
 ## D1 schema
 
