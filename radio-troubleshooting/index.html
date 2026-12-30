@@ -18,4 +18,23 @@ power:{title:'Battery runtime is shorter than expected',intro:'Transmit duty cyc
 function show(){const g=guides[document.getElementById('symptom').value],box=document.getElementById('diagnosis');box.innerHTML='';const h=document.createElement('h2');h.textContent=g.title;box.appendChild(h);const p=document.createElement('p');p.textContent=g.intro;box.appendChild(p);const ol=document.createElement('ol');g.steps.forEach(t=>{const li=document.createElement('li');li.textContent=t;ol.appendChild(li)});box.appendChild(ol);const p2=document.createElement('p');p2.innerHTML='<strong>Related FLM resources:</strong> ';g.links.forEach((x,i)=>{if(i)p2.append(' · ');const a=document.createElement('a');a.href=x[1];a.textContent=x[0];p2.appendChild(a)});box.appendChild(p2);box.style.display='block';}
 document.getElementById('show-guide').addEventListener('click',show);document.getElementById('symptom').addEventListener('change',show);show();
 })();
-</script><!-- Cloudflare Web Analytics: hostname-specific --><script>(function(){var host=window.location.hostname.toLowerCase();var tokens={"fieldlabmedia.com":"34b4a13e505849ff86c6b9a0ee962009","fieldlabmedia.github.io":"314594b491c340a0819749106c25d17b"};var token=tokens[host];if(!token)return;var beacon=document.createElement("script");beacon.type="module";beacon.src="https://static.cloudflareinsights.com/beacon.min.js";beacon.dataset.cfBeacon=JSON.stringify({token:token});document.head.appendChild(beacon);})();</script></body></html>
+</script>
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>
+
+</body></html>
