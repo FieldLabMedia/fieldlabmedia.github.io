@@ -45,7 +45,7 @@ const $=id=>document.getElementById(id);
 const step=[0,.200,.275,.455,.670,.920,1.200,1.500,1.815,2.145,2.490,2.850,3.225,3.615,4.015];
 const rel=[.491,.475,.431,.428,.422,.417,.413,.409,.405,.402,.400,.397,.394,.392,.389];
 function fmt(x,n=2){return Number(x).toFixed(n)}
-function show(){
+function show(shouldScroll=true){
  const count=Number($("count").value),f=Number($("freq").value),unit=$("units").value;
  let dia=$("diameter").value==="custom"?Number($("customDiameter").value):Number($("diameter").value);
  if(!Number.isFinite(f)||f<462||f>468||!Number.isFinite(dia)||dia<1||dia>30){alert("Enter a GMRS design frequency from 462–468 MHz and a valid element diameter.");return}
@@ -72,13 +72,13 @@ function show(){
  textLines.push("CAUTION: preliminary geometry only; model exact construction before final cutting.");
  window.__flmYagiText=textLines.join("\n");
  $("copyStatus").textContent="";
- $("results").classList.add("show");$("results").scrollIntoView({behavior:"smooth",block:"start"});
+ $("results").classList.add("show");if(shouldScroll)$("results").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("calculate").addEventListener("click",show);
 $("print").addEventListener("click",()=>window.print());
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window.__flmYagiText);$("copyStatus").textContent="Cut sheet copied."}catch(e){$("copyStatus").textContent="Copy unavailable in this browser; use Print / save cut sheet."}});
 $("reset").addEventListener("click",()=>{$("count").value="15";$("freq").value="465.1375";$("units").value="in";$("diameter").value="4";$("customDiameter").value="4";$("boom").value="isolated";$("results").classList.remove("show")});
-show();
+show(false);
 })();
 </script>
 <!-- Cloudflare Web Analytics: hostname-specific --><script>(function(){var host=window.location.hostname.toLowerCase();var tokens={"fieldlabmedia.com":"34b4a13e505849ff86c6b9a0ee962009","fieldlabmedia.github.io":"314594b491c340a0819749106c25d17b"};var token=tokens[host];if(!token)return;var beacon=document.createElement("script");beacon.type="module";beacon.src="https://static.cloudflareinsights.com/beacon.min.js";beacon.dataset.cfBeacon=JSON.stringify({token:token});document.head.appendChild(beacon)})();</script>
