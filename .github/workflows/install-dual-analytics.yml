@@ -47,6 +47,16 @@ jobs:
           })();
           </script>
           """
+          ga4_snippet = """
+          <!-- Google Analytics 4: site-wide -->
+          <script async src="https://www.googletagmanager.com/gtag/js?id=G-C1RJMVR71C"></script>
+          <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-C1RJMVR71C');
+          </script>
+          """
           changed = []
           for path in Path(".").rglob("*.html"):
               if ".git" in path.parts:
@@ -55,6 +65,10 @@ jobs:
               updated = re.sub(r"<!-- Cloudflare Web Analytics[^>]*-->\s*", "", original, flags=re.I)
               updated = re.sub(r'<script\b(?:(?!</script>).)*(?:beacon\.min\.js|34b4a13e505849ff86c6b9a0ee962009|314594b491c340a0819749106c25d17b|bf4bfb3239164849a3680d988d9669ff)(?:(?!</script>).)*</script>\s*', "", updated, flags=re.I | re.S)
               if "offline-field-library" not in path.parts:
+                  if "G-C1RJMVR71C" not in updated:
+                      head_idx = updated.lower().rfind("</head>")
+                      if head_idx >= 0:
+                          updated = updated[:head_idx] + ga4_snippet + "\n" + updated[head_idx:]
                   idx = updated.lower().rfind("</body>")
                   if idx >= 0:
                       updated = updated[:idx] + snippet + "\n" + updated[idx:]
