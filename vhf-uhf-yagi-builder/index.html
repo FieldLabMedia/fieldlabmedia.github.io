@@ -51,7 +51,7 @@ function show(shouldScroll=true){
  const count=Number($("count").value),f=Number($("freq").value),unit=$("units").value;
  let dia=$("diameter").value==="custom"?Number($("customDiameter").value):Number($("diameter").value);
  const gap=Number($("gap").value);
- if(!Number.isFinite(f)||f<30||f>3000||!Number.isFinite(dia)||dia<1||dia>30||!Number.isFinite(gap)||gap<1||gap>50){alert("Enter a frequency from 30–3000 MHz, a valid element diameter and a driven-element gap from 1–50 mm.");return}
+ if(!Number.isFinite(f)||f<30||f>3000||!Number.isFinite(dia)||dia<1||dia>30||!Number.isFinite(gap)||gap<1||gap>50){alert("Enter a frequency from 30–3000 MHz, a valid element diameter and a driven-element gap from 1–50 mm.");return} if(gap>=rel[1]*(299.792458/f*1000)){alert("The driven-element gap must be smaller than the calculated total driven-element length. Reduce the gap or choose a lower design frequency.");return}
  const lambda=299.792458/f*1000, rows=$("rows");rows.replaceChildren();
  let textLines=["FIELD LAB MEDIA — PRELIMINARY VHF/UHF YAGI WORKSHEET",count+" total elements · "+f+" MHz ("+band(f)+") · "+dia+" mm element stock","Boom reference: reflector at 0 · driven gap "+gap+" mm","Positions are measured along boom from reflector center."];
  for(let i=0;i<count;i++){
