@@ -54,7 +54,7 @@ footer{max-width:1240px;color:#91a4bc}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C1RJMVR71C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C1RJMVR71C');</script>
-</head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a beginner print first?","acceptedAnswer":{"@type":"Answer","text":"Start with a small, pre-sliced test model recommended for your exact printer and material. Learn plate preparation and first-layer inspection before attempting a large project."}},{"@type":"Question","name":"Which filament should I learn first?","acceptedAnswer":{"@type":"Answer","text":"PLA is a straightforward starting point for many FDM beginners. Follow printer and filament manufacturer compatibility, temperature and ventilation guidance."}},{"@type":"Question","name":"Do I need a multi-color 3D printer?","acceptedAnswer":{"@type":"Answer","text":"No. Single-material printing is enough for many useful parts. Multi-material systems add options but may add cost, waste, complexity and maintenance."}},{"@type":"Question","name":"Can I sell downloaded 3D models?","acceptedAnswer":{"@type":"Answer","text":"Only when the individual model license and applicable rights allow commercial use. A free download is not automatically a commercial-use license."}}]}</script>\n</head>
 <body>
 <header><a class="brand" href="/">FIELD LAB MEDIA<small>RADIO · MAKING · PRACTICAL TECHNOLOGY</small></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resource Center</a><a href="/toolbox/">Toolbox</a><a href="/community/">Community</a><a href="/gear/">Gear</a></nav></header>
 <main>
@@ -103,12 +103,90 @@ footer{max-width:1240px;color:#91a4bc}
 <div class="note"><strong>Direct model files and licensing:</strong> FLM will only host files we created ourselves or have explicit permission to redistribute. For third-party designs, we link to the original listing. A free download does not automatically permit remixing, reposting, commercial use or selling printed copies. <a href="https://cults3d.com/en/licenses">Read an example of model-specific license terms</a>.</div>
 </section>
 
-<section><div class="kicker">LEARN THE WORKFLOW</div><h2>What we are building next.</h2><div class="grid">
-<article class="card"><h3>Beginner's first-print course</h3><p>Unboxing, safe placement, slicer basics, first-layer checks, filament loading, simple calibration and the first useful project.</p><span class="small">Planned guide</span></article>
-<article class="card"><h3>Print settings library</h3><p>Material-by-material starting profiles, nozzle and layer-height choices, support strategies, strength orientation and troubleshooting.</p><span class="small">Planned reference</span></article>
-<article class="card"><h3>Model reviews & build notes</h3><p>Document printer, filament brand/type, slicer version, settings, print time, material use, fit and what changed after testing.</p><span class="small">Tested entries will be clearly labeled</span></article>
-<article class="card"><h3>FLM original model downloads</h3><p>Start with useful radio/electronics accessories, then expand to household, workshop, garden and family projects designed or verified by FLM.</p><span class="small">Original files only; releases added after fit and safety checks</span></article>
+<section id="operate"><div class="kicker">THE OPERATOR'S BENCH · START-TO-FINISH</div><h2>Learn to run your printer with <em>confidence.</em></h2>
+<p>A repeatable workflow prevents wasted filament and helps you recognize problems early. Exact menus and procedures differ by machine—always follow the manual for your model.</p>
+<div class="grid">
+<article class="card"><span class="tag">01 · BEFORE POWER ON</span><h3>Set up the workspace</h3><ul><li>Use a stable, level surface rated for the printer's weight and vibration.</li><li>Leave the clearances required by the manufacturer; keep vents unobstructed.</li><li>Keep paper, solvents, loose filament and other combustibles away from hot parts.</li><li>Use a suitable room with ventilation for the materials being printed.</li><li>Check cables, plugs, build plate, toolhead and shipping restraints before starting.</li></ul></article>
+<article class="card"><span class="tag">02 · FIRST START</span><h3>Install, inspect & calibrate</h3><ul><li>Unpack using the model-specific guide; remove every transport restraint in the stated order.</li><li>Do not power on until assembly is complete.</li><li>Run the printer's initial setup and automatic calibration as instructed.</li><li>Confirm the correct printer, nozzle and build plate are selected in the slicer.</li><li>Use the supplied or manufacturer-recommended beginner filament for the first test.</li></ul></article>
+<article class="card"><span class="tag">03 · FILAMENT</span><h3>Load material correctly</h3><ul><li>Identify the exact material and spool; check diameter and printer compatibility.</li><li>Keep filament dry and store it sealed with suitable desiccant.</li><li>Use the correct spool path or material system; flexible filament may need a different path.</li><li>Load and unload using the printer's supported procedure—never force a jammed strand.</li><li>Set the slicer filament profile to match the material actually loaded.</li></ul></article>
+<article class="card"><span class="tag">04 · FIRST PRINT</span><h3>Start small, watch the first layer</h3><ul><li>Choose a known, simple model that fits comfortably on the build plate.</li><li>Inspect the sliced preview for missing walls, unsupported islands and collisions.</li><li>Clean the plate using the surface maker's approved method; avoid touching the print area.</li><li>Watch the first layer: lines should adhere consistently without being scraped or rounded.</li><li>Pause or stop if the print detaches, filament tangles, or the machine behaves unexpectedly.</li></ul></article>
+</div>
+<div class="note"><strong>Beginner rule:</strong> do not start by changing ten settings. Use the correct printer, plate and filament profiles first. Change one variable at a time and record the result.</div>
+</section>
+
+<section id="slicer"><div class="kicker">SLICER SCHOOL · TURN A MODEL INTO TOOLPATHS</div><h2>Understand the settings that <em>actually matter.</em></h2>
+<p>A slicer converts a 3D model into instructions the printer can follow. These are useful starting concepts, not universal numeric profiles: printer, nozzle, material, model geometry and manufacturer presets all matter.</p>
+<div class="grid three">
+<article class="card"><h3>Layer height</h3><p>Smaller layers usually improve visible detail but increase print time. Larger layers can speed up sturdy, less detailed parts, within nozzle and machine limits.</p></article>
+<article class="card"><h3>Wall loops / perimeters</h3><p>Walls often contribute more useful strength than simply raising infill. Add walls where the part needs screw retention, stiffness or impact resistance.</p></article>
+<article class="card"><h3>Infill</h3><p>Infill supports top surfaces and adds internal structure. Pattern and density affect strength, weight and time; more infill is not automatically stronger in every direction.</p></article>
+<article class="card"><h3>Supports</h3><p>Supports hold up overhangs. Choose build-plate-only or other support strategies where suitable, then consider support interface and removal access.</p></article>
+<article class="card"><h3>Orientation</h3><p>Part orientation changes surface finish, support needs and layer-line strength. Think about the direction of the real-world load before slicing.</p></article>
+<article class="card"><h3>Brims & adhesion</h3><p>A brim can help a small footprint stay attached. It cannot fix a dirty plate, incorrect first-layer setup or incompatible material profile.</p></article>
+<article class="card"><h3>Nozzle size</h3><p>A larger nozzle can lay down wider lines and reduce time on suitable parts; fine details may need a smaller nozzle and compatible settings.</p></article>
+<article class="card"><h3>Temperature & cooling</h3><p>Use the filament maker's and printer maker's profile as a starting point. Too hot, too cool or too much fan can each create defects.</p></article>
+<article class="card"><h3>Preview before print</h3><p>Inspect layer view, travel moves, supports, filament changes and estimated material. A good preview catches many avoidable failures.</p></article>
+</div>
+<div class="actions"><a class="button alt" href="https://www.bambulab.com/en/download/studio">Bambu Studio download</a><a class="button alt" href="https://wiki.bambulab.com/">Bambu Lab Wiki & manuals</a><a class="button alt" href="https://www.prusa3d.com/page/prusaslicer_424/">PrusaSlicer information</a></div>
+</section>
+
+<section id="troubleshoot"><div class="kicker">FIELD DIAGNOSTICS · SYMPTOM TO CHECK</div><h2>Fix common print problems <em>methodically.</em></h2>
+<p>Use this as a diagnostic starting point, not a guarantee. Stop the machine and consult its manual if there is smoke, burning odor, electrical damage, abnormal grinding, uncontrolled motion or a suspected hotend failure.</p>
+<div class="scroll"><table><thead><tr><th>What you see</th><th>First things to inspect</th><th>Good next step</th></tr></thead><tbody>
+<tr><td>First layer will not stick</td><td>Plate cleanliness, correct plate selection, material profile, first-layer setup and room drafts.</td><td>Clean using the plate maker's instructions; verify the selected plate and rerun supported calibration. Do not compensate blindly with extreme temperatures.</td></tr>
+<tr><td>Stringing / fine hairs</td><td>Filament moisture, material profile, nozzle condition and travel/retraction settings.</td><td>Check spool storage and drying guidance; use the correct material profile before tuning retraction.</td></tr>
+<tr><td>Blobs or rough surfaces</td><td>Moisture, temperature, flow calibration, nozzle contamination and loose machine components.</td><td>Inspect the nozzle and filament; change one slicer variable at a time and compare a repeatable test.</td></tr>
+<tr><td>Warped corners / lifted edges</td><td>Plate adhesion, drafts, material shrinkage, part footprint and chamber requirements.</td><td>Confirm material suitability and plate prep; consider brim and orientation where appropriate.</td></tr>
+<tr><td>Layer shifts</td><td>Part collision, loose belts or pulleys, obstruction, excessive acceleration or machine movement.</td><td>Stop and inspect for obstruction or loose components; follow the model-specific maintenance instructions.</td></tr>
+<tr><td>Under-extrusion / gaps</td><td>Filament path, spool snag, nozzle clog, material moisture and extruder condition.</td><td>Check for a snag and follow the official unload/clean procedure. Never push tools into a hotend unless the manual directs it.</td></tr>
+<tr><td>Supports fuse to the model</td><td>Support interface, contact distance, material pairing, cooling and model orientation.</td><td>Review support settings and try a small test section before committing to a long print.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="maintenance"><div class="kicker">KEEP THE MACHINE HEALTHY</div><h2>A simple maintenance <em>rhythm.</em></h2>
+<div class="grid three">
+<article class="card"><span class="tag">BEFORE PRINTS</span><h3>Quick inspection</h3><p>Check the build surface, filament path, spool movement, visible debris and the printer's displayed maintenance alerts. Remove purge waste safely.</p></article>
+<article class="card"><span class="tag">REGULARLY</span><h3>Clean & inspect</h3><p>Clean the plate as directed, inspect belts and motion components, clear debris from accessible areas and check fans and air paths.</p></article>
+<article class="card"><span class="tag">AS SPECIFIED</span><h3>Service by the manual</h3><p>Lubrication, belt tension, nozzle replacement, filter changes and hotend work vary by model. Use the exact manufacturer's interval and procedure.</p></article>
+</div>
+<p class="small">Do not apply lubricant to belts, electrical contacts, build surfaces or parts the manufacturer says to keep dry. Disconnect power and allow hot components to cool before user maintenance unless the official procedure explicitly requires otherwise.</p>
+</section>
+
+<section id="project-lab"><div class="kicker">THE FLM IDEA ENGINE</div><h2>Projects that make a printer <em>useful.</em></h2>
+<div class="grid">
+<article class="card"><span class="tag">RADIO & FIELD TECH</span><h3>Build a cleaner radio station</h3><p>Plan a matching set: handheld radio cradle, microphone hanger, cable comb, battery organizer, label plate and headset hook. Measure the exact device first; model fit is not universal.</p><p><strong>Skill builder:</strong> calipers, tolerances, screw bosses and orientation.</p></article>
+<article class="card"><span class="tag">HOME</span><h3>One-drawer transformation</h3><p>Measure one messy drawer and design modular bins that tile without wasting space. Add labels and a repeatable naming system.</p><p><strong>Skill builder:</strong> dimensional sketches, parametric design and fit checks.</p></article>
+<article class="card"><span class="tag">WORKSHOP</span><h3>Make a tool shadow board</h3><p>Print non-load-bearing holders for frequently used hand tools, with labels and a layout matched to the actual tool sizes.</p><p><strong>Skill builder:</strong> measurement, clearances and modular design.</p></article>
+<article class="card"><span class="tag">GARDEN</span><h3>Seed-starting station</h3><p>Create plant markers, tray labels, watering reminders and small organizers. Select material for sun, moisture and temperature exposure.</p><p><strong>Skill builder:</strong> thin walls, text embossing and outdoor material selection.</p></article>
+<article class="card"><span class="tag">FAMILY / STEM</span><h3>Mechanical learning kit</h3><p>Make large demonstration gears, linkages, geometric solids and puzzle pieces for supervised learning. Avoid small detachable parts for young children.</p><p><strong>Skill builder:</strong> clearances, moving assemblies and safe design.</p></article>
+<article class="card"><span class="tag">REPAIR</span><h3>Measure before replacing</h3><p>For a non-critical broken knob or spacer, measure the original, model a test coupon and check fit before printing the final piece. Do not replace safety, electrical or heat-critical components with unvalidated prints.</p><p><strong>Skill builder:</strong> reverse engineering and tolerance testing.</p></article>
 </div></section>
+
+<section id="print-log"><div class="kicker">YOUR MAKER NOTEBOOK</div><h2>Record what works. <em>Repeat success.</em></h2><p>Use this mini print log to capture a repeatable recipe. It runs in this page only; it does not upload or save your entries to FLM. Copy your notes before leaving.</p>
+<div class="card">
+<label for="logModel">Model / project</label><input id="logModel" class="searchbox" placeholder="e.g. handheld radio desk stand">
+<label for="logMaterial">Material & brand</label><input id="logMaterial" class="searchbox" placeholder="e.g. PLA, manufacturer / color">
+<label for="logProfile">Printer / nozzle / profile</label><input id="logProfile" class="searchbox" placeholder="e.g. printer, 0.4 mm, profile name">
+<label for="logSettings">Key settings & result</label><textarea id="logSettings" class="searchbox" rows="4" placeholder="Layer height, walls, infill, supports, orientation, print time, fit, issues and changes..."></textarea>
+<div class="actions"><button class="button" type="button" id="copyLog">Copy print log</button><span id="logStatus" class="small" role="status" aria-live="polite"></span></div>
+</div></section>
+
+<section id="faq"><div class="kicker">3D PRINTING FAQ</div><h2>Quick answers for new <em>makers.</em></h2>
+<div class="grid">
+<article class="card"><h3>What should a beginner print first?</h3><p>Start with a small, pre-sliced test model recommended for your exact printer and material. Learn plate prep and first-layer inspection before attempting a large multi-part project.</p></article>
+<article class="card"><h3>Which filament should I learn first?</h3><p>For many FDM beginners, PLA is a straightforward starting point. Follow the printer and filament manufacturer's compatibility, temperature and ventilation guidance.</p></article>
+<article class="card"><h3>Do I need a multi-color printer?</h3><p>No. Single-material printing is enough for a huge range of useful parts. Multi-material systems add workflow options but can add cost, waste, complexity and maintenance.</p></article>
+<article class="card"><h3>Can I sell things I download?</h3><p>Only when the individual model's license and any applicable rights allow commercial use. A free download is not automatically a commercial-use license.</p></article>
+<article class="card"><h3>Are 3D printed parts strong?</h3><p>Strength depends on material, geometry, orientation, layer bonding, settings, environment and testing. Never assume a printed part is load-rated or safety-critical.</p></article>
+<article class="card"><h3>How do I know a model will fit?</h3><p>Compare the model's dimensions with your printer's usable build volume and your real object's measurements. Print a small fit coupon before a large final part.</p></article>
+</div>
+</section>
+
+<section><div class="kicker">OFFICIAL LEARNING LINKS</div><h2>Go deeper with the <em>manufacturer documentation.</em></h2><div class="grid three">
+<article class="card"><h3>Bambu Lab X2D manual</h3><p>Setup, first print, materials, slicer workflow and routine maintenance for the X2D.</p><a href="https://csm.bblcdn.com/hub/7c58718aaa2e40edab56efb87419a96a.pdf">Open official X2D user manual →</a></article>
+<article class="card"><h3>Bambu Lab Wiki</h3><p>Model-specific installation, troubleshooting and maintenance articles.</p><a href="https://wiki.bambulab.com/">Open Bambu Lab Wiki →</a></article>
+<article class="card"><h3>Prusa Knowledge Base</h3><p>Practical articles covering printing, materials, calibration and common defects.</p><a href="https://help.prusa3d.com/">Open Prusa Help →</a></article>
+</div><p class="small">The X2D manual's own quick-start sequence emphasizes reading safety instructions, completing the first print, accessing model resources, adjusting slicing parameters and reviewing troubleshooting guidance. Procedures on this page are general learning guidance; use your exact printer manual for the actual steps.</p></section>
 
 <section><div class="kicker">SAFETY & RESPONSIBLE MAKING</div><h2>Useful prints should also be <em>safe prints.</em></h2><ul>
 <li>Use printers in a suitable, ventilated location and follow the manufacturer's operating and fire-safety instructions. Enclosures and filters do not make every material emission-free.</li>
@@ -145,6 +223,6 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter
   beacon.dataset.cfBeacon = JSON.stringify({ token: token });
   document.head.appendChild(beacon);
 })();
-</script>
+document.getElementById('copyLog').addEventListener('click',async()=>{const fields=['logModel','logMaterial','logProfile','logSettings'];const labels=['Model','Material','Printer / nozzle / profile','Settings & result'];const output=fields.map((id,i)=>labels[i]+': '+document.getElementById(id).value).join('\\n');const status=document.getElementById('logStatus');try{await navigator.clipboard.writeText(output);status.textContent='Print log copied. Paste it into your own notes.';}catch(e){status.textContent='Copy was blocked by this browser. Select and copy your notes manually.';}});</script>
 
 </body></html>
