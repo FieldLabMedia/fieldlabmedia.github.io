@@ -207,6 +207,7 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter
 
 
 
+
 <!-- Cloudflare Web Analytics: hostname-specific -->
 <script>
 (function () {
@@ -223,6 +224,6 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter
   beacon.dataset.cfBeacon = JSON.stringify({ token: token });
   document.head.appendChild(beacon);
 })();
-document.getElementById('copyLog').addEventListener('click',async()=>{const fields=['logModel','logMaterial','logProfile','logSettings'];const labels=['Model','Material','Printer / nozzle / profile','Settings & result'];const output=fields.map((id,i)=>labels[i]+': '+document.getElementById(id).value).join('\\n');const status=document.getElementById('logStatus');try{await navigator.clipboard.writeText(output);status.textContent='Print log copied. Paste it into your own notes.';}catch(e){status.textContent='Copy was blocked by this browser. Select and copy your notes manually.';}});</script>
+</script>
 
 </body></html>
