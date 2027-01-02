@@ -129,3 +129,47 @@ table tr{transition:background .18s ease}tbody tr:hover{background:#15334166}
  section{margin:14px 0;padding:19px 16px!important}
 }
 @media(prefers-reduced-motion:reduce){body:after,.hero:after,.page-hero:after,.tool-hero:after,.guide-hero:after{animation:none!important}}
+
+
+/* INTERIOR PAGE FINISH — stronger hierarchy, editorial rhythm and responsive content grids. */
+:root{--flm-card-edge:#356879;--flm-soft-glass:rgba(12,30,42,.82)}
+main{min-height:65vh}
+main>.hero,main>.page-hero,main>.tool-hero,main>.guide-hero{margin:clamp(14px,2vw,26px) 0 clamp(26px,4vw,48px)}
+main>.hero p,main>.page-hero p,main>.tool-hero p,main>.guide-hero p{max-width:760px}
+main>.hero .lead,main>.page-hero .lead{font-size:clamp(17px,1.7vw,21px);line-height:1.75}
+main>section:first-of-type{border-top-color:#3b7483!important}
+section[id],article[id]{scroll-margin-top:24px}
+section>h2{letter-spacing:-.025em}
+section>p{max-width:1000px}
+section .grid,section .cards,section .card-grid{align-items:stretch}
+section .grid>*,section .cards>*,section .card-grid>*{min-width:0}
+.note,.notice,.callout,.tip,.warning{border-radius:10px!important;padding:16px 19px!important}
+.note strong,.notice strong,.callout strong,.tip strong{color:#effcff}
+.tag,.pill,.badge{border-radius:999px}
+.hero .actions,.hero .button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero .actions .button,.hero .button-row .button{margin:0}
+main img{max-width:100%;height:auto}
+main figure{margin:22px 0}
+main figure figcaption{padding:10px 13px;color:#a9c0ca;font-size:12px;line-height:1.5;border-top:1px solid #285565}
+main blockquote{margin:20px 0;padding:16px 20px;border-radius:0 10px 10px 0}
+main .scroll,main .table-wrap,main .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+main table{font-size:14px}
+main th{letter-spacing:.025em}
+main td,main th{line-height:1.5}
+main ul,main ol{padding-left:1.35em}
+main li{padding-left:.12em;margin:.32em 0}
+main .panel h3,main .card h3,main article h3{color:#f0fbff}
+main .panel p:last-child,main .card p:last-child,main article p:last-child{margin-bottom:0}
+main a:not(.button):hover{color:#b9faff}
+@media(min-width:900px){
+ main>.hero,main>.page-hero,main>.tool-hero,main>.guide-hero{padding:clamp(34px,5vw,68px)!important}
+ main>section{margin-top:24px;margin-bottom:24px}
+}
+@media(max-width:700px){
+ main>.hero,main>.page-hero,main>.tool-hero,main>.guide-hero{min-height:0;padding:26px 18px!important}
+ main>.hero h1,main>.page-hero h1,main>.tool-hero h1,main>.guide-hero h1{font-size:clamp(34px,9.5vw,48px);line-height:1.05}
+ main>.hero .lead,main>.page-hero .lead{font-size:16px;line-height:1.65}
+ main .grid,main .grid.three,main .cards,main .card-grid{grid-template-columns:minmax(0,1fr)!important}
+ main section{padding:19px 16px!important}
+ main .note,main .notice,main .callout,main .tip,main .warning{padding:14px!important}
+}
