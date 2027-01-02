@@ -189,6 +189,8 @@ body.jammar86-site:before{content:"";position:fixed;inset:0;z-index:-1;pointer-e
 .room-hotspot{border-color:#6e58a1!important;background:linear-gradient(145deg,#24183cf2,#0b1021f5)!important;box-shadow:0 8px 25px #000a,0 0 16px #8c55ff18!important}
 .room-hotspot:hover{border-color:#5ce8ef!important;box-shadow:0 0 22px #48d9f044,0 12px 28px #000a!important}
 @media(max-width:760px){.studio-station-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.studio-station-nav a{flex:0 0 auto}.creator-intro,.creator-command-deck,.shorts-section,.creator-community,.faq-section{margin:14px 10px;padding:20px 16px!important;border-radius:12px!important}.creator-deck-grid{grid-template-columns:1fr!important}.shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* Keep the after-hours tagline fully visible below the studio navigation on narrow screens. */
+@media(max-width:760px){.room-page{padding-top:0}.room-page:before,.room-page:after{height:64svh;min-height:390px}.room-brand{top:82px}.room-tag{top:110px}.room-hint{top:142px;bottom:auto;left:18px;right:18px;width:auto;font-size:clamp(8px,2.5vw,10px);letter-spacing:.055em;line-height:1.5;white-space:normal;text-align:center}.room-controls{margin-top:64svh}}
 @media(prefers-reduced-motion:reduce){.studio-station-nav a,.creator-deck-card,.shorts-card,.creator-social-grid a{transition:none!important}}
 
 </style></head>
