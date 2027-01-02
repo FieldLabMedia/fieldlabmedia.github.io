@@ -204,3 +204,75 @@ body.jammar86,body.jammar86-page{background:#100b1c!important}
 .flm-screen-card-link{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 .flm-screen-card-link:hover,.flm-screen-card-link:focus-visible{transform:translateY(-3px);border-color:rgba(75,205,255,.8);box-shadow:0 0 24px rgba(40,170,255,.18);outline:none}
 .flm-screen-card-link .flm-screen-foot span:last-child{color:#76dcff;font-weight:700}
+
+
+/* 2027-01-02: FLM facility visual reset — photo-led, spacious, consistent */
+:root{--flm-cyan:#5be7f5;--flm-blue:#248fcb;--flm-violet:#8c82ff;--flm-ink:#050c14;--flm-panel:#0b1823}
+html,body{background:#050c14!important}
+body{background:radial-gradient(ellipse at 50% 0%,#153447 0,transparent 42%),linear-gradient(180deg,#050c14,#081521 48%,#050b12)!important}
+header{width:100%!important;max-width:none!important;margin:0!important;padding:14px clamp(16px,3vw,48px)!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:24px!important;background:linear-gradient(90deg,#050d17f5,#0a1b29f2,#050d17f5)!important;border-bottom:1px solid #28657a!important}
+header .brand{width:auto!important;min-width:245px!important;justify-content:flex-start!important}
+header .logo{width:50px!important;height:50px!important;box-shadow:0 0 22px #2ac6e744!important}
+header nav{width:100%!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:7px 15px!important;flex-wrap:wrap!important}
+header nav a{font-size:10px!important;letter-spacing:.08em!important;padding:5px 0!important}
+main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+footer{max-width:1500px!important}
+.flm-home-hero{min-height:min(760px,76vw)!important;min-height:clamp(560px,64vw,760px)!important;padding:clamp(32px,7vw,104px)!important;border-bottom:1px solid #2c7187!important}
+.flm-home-hero-image{background-position:center 48%!important;background-size:cover!important;filter:saturate(1.08) contrast(1.08)!important}
+.flm-home-hero:before{background:linear-gradient(90deg,#020811ee 0%,#03111bdc 33%,#06152280 62%,#06152220 100%),linear-gradient(0deg,#030912e8 0%,transparent 50%)!important}
+.flm-home-hero-copy{width:min(760px,76%)!important}
+.flm-home-eyebrow{color:#7cecff!important}
+.flm-home-hero h1{font-size:clamp(48px,7.5vw,104px)!important;letter-spacing:-.055em!important}
+.flm-home-tagline{font-size:clamp(22px,2.5vw,34px)!important}
+.flm-home-description{font-size:clamp(15px,1.35vw,19px)!important;max-width:640px!important}
+.flm-home-hero-mark{right:clamp(24px,5vw,76px)!important;bottom:clamp(24px,4vw,48px)!important}
+.flm-feature-deck{padding:28px clamp(16px,3vw,48px) 44px!important;gap:18px!important;background:linear-gradient(180deg,#050c14,#081521)!important}
+.flm-feature-card{min-height:270px!important;border-radius:14px!important;border-color:#326172!important;box-shadow:0 18px 38px #0008!important}
+.flm-feature-card:before{background:linear-gradient(90deg,#020811e8 0%,#04121dc2 48%,#06131f30 100%),linear-gradient(0deg,#020811ef 0%,transparent 75%)!important}
+.flm-feature-card:hover{transform:translateY(-5px)!important}
+.flm-live-wall{padding:52px clamp(16px,3vw,48px)!important;background:linear-gradient(180deg,#081521,#050d16)!important}
+.flm-live-wall-head,.flm-screen-grid{max-width:1600px!important}
+.flm-screen-card{min-height:230px!important;padding:18px!important;border-radius:14px!important;background:linear-gradient(145deg,#102a3a,#07121d)!important}
+.flm-spectrum,.flm-network,.flm-map-grid{height:160px!important;border-radius:9px!important}
+.flm-jammar-entry{max-width:1500px!important;margin:34px auto 50px!important}
+.flm-command-center{max-width:1500px!important;margin:34px auto 54px!important;border-radius:20px!important;background:linear-gradient(145deg,#0a1b28f5,#07111cf5)!important}
+.flm-cc-grid{gap:18px!important}
+.flm-cc-panel,.flm-cc-screen{border-radius:14px!important;box-shadow:0 16px 34px #0007,inset 0 1px #ffffff10!important}
+.flm-cc-panel{padding:18px!important}
+.flm-cc-screen{min-height:290px!important}
+.flm-cc-mission-path{margin-top:24px!important;padding:22px!important;border:1px solid #285565!important;border-radius:14px!important;background:linear-gradient(120deg,#0c2432,#08141f)!important}
+.quick-launch{max-width:1500px!important;margin:30px auto 42px!important;padding:0 clamp(16px,3vw,48px)!important}
+section:not(.flm-home-hero):not(.flm-live-wall):not(.flm-feature-deck){scroll-margin-top:24px}
+@media(max-width:900px){
+ header{grid-template-columns:1fr!important;gap:10px!important}
+ header .brand{min-width:0!important}
+ header nav{justify-content:flex-start!important;max-height:88px!important;overflow:auto!important;padding:2px 0 8px!important;flex-wrap:nowrap!important;white-space:nowrap!important}
+ header nav a{flex:0 0 auto!important}
+ .flm-home-hero{min-height:560px!important}
+ .flm-home-hero-copy{width:min(760px,92%)!important}
+ .flm-feature-deck{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .flm-cc-grid{grid-template-columns:1fr 1fr!important}
+ .flm-cc-center{grid-column:1/-1!important;grid-row:1!important}
+}
+@media(max-width:560px){
+ header{padding:12px 14px!important}
+ header .brand{justify-content:flex-start!important}
+ header .brand small{font-size:7px!important}
+ header nav{max-height:68px!important;gap:8px 13px!important}
+ header nav a{font-size:9px!important}
+ .flm-home-hero{min-height:590px!important;padding:24px 18px!important;align-items:flex-end!important}
+ .flm-home-hero:before{background:linear-gradient(90deg,#020811d9,#03111bb3 65%,#06152270),linear-gradient(0deg,#030912f5 0%,#03091288 58%,transparent 100%)!important}
+ .flm-home-hero-copy{width:100%!important}
+ .flm-home-hero h1{font-size:clamp(40px,12vw,58px)!important}
+ .flm-home-hero-mark{top:18px!important;right:18px!important;bottom:auto!important}
+ .flm-feature-deck{grid-template-columns:1fr!important;padding:14px!important}
+ .flm-feature-card{min-height:220px!important}
+ .flm-live-wall{padding:30px 14px!important}
+ .flm-screen-grid{grid-template-columns:1fr!important}
+ .flm-cc-grid{grid-template-columns:1fr!important}
+ .flm-cc-center{grid-column:auto!important}
+ .flm-command-center{margin:18px 12px 32px!important;padding:16px!important}
+ .flm-cc-screen{min-height:220px!important}
+ .flm-cc-steps{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){.flm-home-hero-image,.flm-feature-card,.flm-screen-card{transition:none!important;animation:none!important}}
