@@ -226,7 +226,45 @@ body.jammar86-site:before{content:"";position:fixed;inset:0;z-index:-1;pointer-e
  .room-tag{top:140px!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);font-size:8px!important;letter-spacing:.1em!important}
  .room-hint{top:178px!important;bottom:auto!important;left:50%!important;right:auto!important;width:max-content;max-width:calc(100% - 28px);transform:translateX(-50%)!important;padding:0!important;font-size:9px!important;letter-spacing:.08em!important;line-height:1.4!important}
 }
-</style>\n</head>
+</style>\n
+<style id="jammar86-mobile-nav-fit">
+/* Keep every primary link visible on phones; no sideways scrolling. */
+@media(max-width:760px){
+ .creator-topbar{
+  display:block!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:6px 8px 4px!important;
+ }
+ .creator-topnav{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:2px 5px!important;
+  width:100%!important;
+  min-width:0!important;
+  overflow:visible!important;
+ }
+ .creator-topnav a{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  min-height:29px!important;
+  padding:5px 1px!important;
+  font-size:8px!important;
+  line-height:1.15!important;
+  letter-spacing:.015em!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+ }
+ .creator-topnav a.is-current{border-bottom:2px solid #62e8e2!important}
+}
+</style>
+
+</head>
 <body class="jammar86-site"><a class="skip-link" href="#room-main">Skip to room controls</a><main id="room-main" class="room-page" aria-label="Interactive JAMMAR86 gaming room"><header class="creator-topbar"><a class="creator-flm-brand" href="/" aria-label="Field Lab Media home"><strong>FLM</strong><span>FIELD LAB MEDIA</span></a><nav class="creator-topnav" aria-label="Main navigation"><a href="/">HOME</a><a href="/gmrs-guide/">GMRS</a><a href="/resources/">TOOLS</a><a href="/resources/">GUIDES</a><a href="/field-explorer/">FIELD MAPS</a><a class="is-current" href="/jammar86/" aria-current="page">JAMMAR86</a><a href="/community/">COMMUNITY</a><a href="mailto:fieldlabmedia@gmail.com?subject=JAMMAR86%20Creator%20Inquiry">CONTACT</a></nav></header>
 <h1 class="room-brand">JAMMAR<span>86</span> CREATOR STUDIO</h1>
 <div class="room-ambient-displays" aria-hidden="true">
