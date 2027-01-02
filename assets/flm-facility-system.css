@@ -53,3 +53,10 @@ hr{border:0;border-top:1px solid #28505d}
  header nav{justify-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;gap:7px 11px!important;padding:3px 0 6px}
  header nav a{font-size:8px!important;line-height:1.4;white-space:nowrap}
 }
+
+
+/* Tablet navigation: wrap links so destinations are visible without horizontal scrolling. */
+@media(max-width:850px){
+  header nav{justify-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;gap:8px 13px!important;padding:4px 0 8px!important}
+  header nav a{white-space:nowrap}
+}
