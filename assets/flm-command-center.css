@@ -198,3 +198,9 @@ body.jammar86,body.jammar86-page{background:#100b1c!important}
 .flm-feature-card small{font-size:12px!important;color:#e2f0f5!important;text-shadow:0 2px 7px #000!important}
 .flm-feature-card>b{padding-top:12px!important;text-shadow:0 2px 7px #000!important}
 @media(max-width:560px){.flm-feature-card{min-height:195px!important}}
+
+
+/* Interface preview panels are real navigation links. */
+.flm-screen-card-link{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.flm-screen-card-link:hover,.flm-screen-card-link:focus-visible{transform:translateY(-3px);border-color:rgba(75,205,255,.8);box-shadow:0 0 24px rgba(40,170,255,.18);outline:none}
+.flm-screen-card-link .flm-screen-foot span:last-child{color:#76dcff;font-weight:700}
