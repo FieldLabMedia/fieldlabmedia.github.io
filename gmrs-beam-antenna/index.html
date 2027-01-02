@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GMRS Beam Antenna Guide: Yagi Basics & Aiming | FLM</title>
-<meta name="description" content="Learn when a directional GMRS beam or Yagi antenna makes sense, how aiming and polarization work, and what to check before building or installing one.">
+<title>GMRS Yagi Antenna Guide: Beam Basics, Aiming &amp; Setup | FLM</title>
+<meta name="description" content="Learn how GMRS Yagi and beam antennas work, when directional gain helps, how to aim and match polarization, and what to check before installation.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.com/gmrs-beam-antenna/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="GMRS Beam Antenna Guide: Yagi Basics & Aiming | FLM">
+<meta property="og:title" content="GMRS Yagi Antenna Guide: Beam Basics, Aiming &amp; Setup | FLM">
 <meta property="og:description" content="Understand directional GMRS antennas, Yagi elements, aiming, polarization, feed-line loss and practical installation checks.">
 <meta property="og:url" content="https://fieldlabmedia.com/gmrs-beam-antenna/">
 <meta property="og:site_name" content="Field Lab Media">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="GMRS Beam Antenna Guide: Yagi Basics & Aiming | FLM">
+<meta name="twitter:title" content="GMRS Yagi Antenna Guide: Beam Basics, Aiming &amp; Setup | FLM">
 <meta name="twitter:description" content="When a directional beam or Yagi helps, how to aim it, and what to verify before transmitting.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"GMRS Beam Antenna Guide: Yagi Basics and Aiming","description":"A practical guide to directional GMRS antennas, Yagi operation, aiming, polarization, feed-line loss and installation considerations.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.com/gmrs-beam-antenna/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"inLanguage":"en-US"}
+{"@context":"https://schema.org","@type":"Article","headline":"GMRS Yagi Antenna Guide: Beam Basics, Aiming and Setup","description":"A practical guide to directional GMRS antennas, Yagi operation, aiming, polarization, feed-line loss and installation considerations.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.com/gmrs-beam-antenna/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"inLanguage":"en-US"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fieldlabmedia.com/"},{"@type":"ListItem","position":2,"name":"Antenna Field Guide","item":"https://fieldlabmedia.com/antenna-field-guide/"},{"@type":"ListItem","position":3,"name":"GMRS Beam Antenna Guide","item":"https://fieldlabmedia.com/gmrs-beam-antenna/"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fieldlabmedia.com/"},{"@type":"ListItem","position":2,"name":"Antenna Field Guide","item":"https://fieldlabmedia.com/antenna-field-guide/"},{"@type":"ListItem","position":3,"name":"GMRS Yagi Antenna Guide","item":"https://fieldlabmedia.com/gmrs-beam-antenna/"}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -35,15 +35,6 @@
 @media(max-width:680px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}header,main,footer{padding-left:17px;padding-right:17px}}
 @media print{body{background:#fff;color:#111}header,footer,.no-print{display:none!important}main{max-width:none;padding:0}.section{padding:12px 0;border-color:#aaa}.card,.note,table{background:#fff;border:1px solid #aaa;break-inside:avoid}p,li,td{color:#222}h1,h2,h3,th{color:#111}a{color:#111}}
 </style>
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLBBT4F0T"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-KRLBBT4F0T');
-</script>
-
 <!-- Google Analytics 4: site-wide -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C1RJMVR71C"></script>
 <script>
@@ -57,7 +48,7 @@
 <body>
 <header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/communications/">Communications</a><a href="/gmrs-guide/">GMRS Guide</a><a href="/antenna-field-guide/">Antenna Types</a><a href="/gear/">Gear</a><a href="/resources/">Free Tools</a></nav></header>
 <main>
-<div class="hero"><div class="eyebrow">GMRS ANTENNAS · DIRECTIONAL SYSTEMS</div><h1>GMRS beam antennas: <em>when a Yagi makes sense</em></h1><p class="lead">A beam antenna can help when you repeatedly communicate with a station or area in a known direction. It is not automatically a better replacement for an omnidirectional antenna. The right choice depends on who you need to reach, where they are, the terrain and how much installation complexity you can support.</p><div class="jump no-print"><a href="#how">How a beam works</a><a href="#when">When to use one</a><a href="#aiming">Aiming & polarization</a><a href="#checklist">Before installation</a><a href="#rules">GMRS rules</a></div></div>
+<div class="hero"><div class="eyebrow">GMRS ANTENNAS · DIRECTIONAL SYSTEMS</div><h1>GMRS Yagi and beam antennas: <em>when directional makes sense</em></h1><p class="lead">A beam antenna can help when you repeatedly communicate with a station or area in a known direction. It is not automatically a better replacement for an omnidirectional antenna. The right choice depends on who you need to reach, where they are, the terrain and how much installation complexity you can support.</p><div class="jump no-print"><a href="#how">How a beam works</a><a href="#when">When to use one</a><a href="#aiming">Aiming & polarization</a><a href="#checklist">Before installation</a><a href="#rules">GMRS rules</a></div></div>
 <div class="note"><strong>Quick answer:</strong> Choose a vertical omnidirectional antenna when you need to communicate with stations around you. Consider a directional Yagi or beam when the important station is in a known direction and you can keep the antenna correctly aimed. Directional gain is a pattern advantage, not extra transmitter watts.</div>
 <section class="section" id="how"><h2>What makes an antenna a <em>beam?</em></h2><p>A beam is designed to favor some directions over others. A common VHF/UHF example is the Yagi-Uda antenna. It typically has a driven element connected to the feed line, a reflector behind it and one or more directors toward the forward direction. The elements work together to shape the radiation and reception pattern.</p><p>That pattern has a forward direction, side response and a rear response. The exact beamwidth, front-to-back ratio, gain and usable bandwidth depend on the particular design and its construction. Element count alone does not tell you how well an antenna performs.</p><p>ARRL's VHF/UHF overview explains the practical difference: omnidirectional antennas provide broad horizontal coverage, while directional antennas concentrate transmit and receive performance toward a preferred direction. See <a href="https://www.arrl.org/vhf-and-uhf" target="_blank" rel="noopener">ARRL: VHF and UHF antennas</a>.</p><div class="grid"><article class="card"><h3>Omnidirectional vertical</h3><p>Useful when mobiles, handhelds or repeaters may be in several directions. You do not need to rotate it to follow a station, but it also cannot favor one path over another.</p></article><article class="card"><h3>Directional Yagi / beam</h3><p>Useful for a known point-to-point path or a repeater in a known direction. It needs correct orientation and may need a rotator if the target direction changes.</p></article></div></section>
 <section class="section" id="when"><h2>When does a GMRS beam make sense?</h2><ul><li><strong>One primary repeater:</strong> Your goal is to improve a consistent path to a repeater located in a known direction, and its owner permits your use.</li><li><strong>Fixed point-to-point station:</strong> Two fixed stations can coordinate antenna direction and polarization and test the actual path.</li><li><strong>Known weak-signal direction:</strong> You want to favor a particular area or reduce reception from unwanted directions.</li><li><strong>Field experiments:</strong> You can safely compare an omni and a directional antenna while keeping radio, feed line, location and test conditions consistent.</li></ul><p>A beam is usually a poor fit for a vehicle that travels in changing directions or a home station that needs to hear family members on every side. In those cases, an omnidirectional antenna is generally simpler. A directional antenna may also create coverage gaps away from its main lobe.</p></section>
