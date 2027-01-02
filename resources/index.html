@@ -49,7 +49,11 @@ footer{border-top:1px solid var(--line);font-size:13px}.small{font-size:13px}
   gtag('js', new Date());
   gtag('config', 'G-C1RJMVR71C');
 </script>
-<link rel="stylesheet" href="/assets/flm-command-center.css"></head><body>
+<link rel="stylesheet" href="/assets/flm-command-center.css">
+<!-- FLM operations-facility visual system -->
+<link rel="stylesheet" href="/assets/flm-facility-system.css?v=20270102">
+
+</head><body>
 <header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resource Center</a><a href="/field-topics/">Field Topics</a><a href="/communications/">Communications</a><a href="/gear/">Gear</a><a href="/checklist/">Checklist</a><a href="/situational-awareness/">Situational Awareness</a><a href="/feedback/">Feedback</a></nav></header>
 <main>
 <div class="hero"><div class="eyebrow">FREE TOOLS · FIELD NOTES · PRACTICAL PLANNING</div><h1>The Field Lab <em>Resource Center.</em></h1><p class="lead">Useful planning tools for building, checking and maintaining real-world technology setups. Start with the job you need to do, record your assumptions, and verify equipment before relying on it.</p><a class="button no-print" href="#worksheets">EXPLORE FREE WORKSHEETS</a> <a class="button alt no-print" href="/field-topics/">EXPLORE FIELD TOPICS</a></div>
@@ -132,6 +136,7 @@ footer{border-top:1px solid var(--line);font-size:13px}.small{font-size:13px}
 <script>
 (()=>{const input=document.getElementById("resourceSearch");const grid=document.getElementById("resourceGrid");const count=document.getElementById("resourceCount");if(!input||!grid||!count)return;const cards=Array.from(grid.querySelectorAll(".panel"));const update=()=>{const q=input.value.trim().toLocaleLowerCase();let shown=0;for(const card of cards){const match=!q||card.textContent.toLocaleLowerCase().includes(q);card.hidden=!match;if(match)shown++;}count.textContent=q?"Showing "+shown+" of "+cards.length+" resources for “"+input.value.trim()+"”.":"Showing all "+cards.length+" tools and resources.";};input.addEventListener("input",update);})();
 </script>
+
 
 
 
