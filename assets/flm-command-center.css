@@ -276,3 +276,50 @@ section:not(.flm-home-hero):not(.flm-live-wall):not(.flm-feature-deck){scroll-ma
  .flm-cc-steps{grid-template-columns:1fr!important}
 }
 @media(prefers-reduced-motion:reduce){.flm-home-hero-image,.flm-feature-card,.flm-screen-card{transition:none!important;animation:none!important}}
+
+
+/* FLM PHOTOGRAPHIC OPERATIONS FACILITY — approved visual direction */
+.flm-home-hero{
+  min-height:clamp(540px,52vw,760px)!important;
+  padding:clamp(28px,5vw,78px)!important;
+  background:#050d18!important;
+  border-bottom:1px solid #2b8da8!important;
+}
+.flm-home-hero-image{
+  background-image:
+    url('/assets/flm-operations-center.webp'),
+    url('https://images.stockcake.com/public/8/9/d/89d04067-26b0-44dd-8668-2b9b898b23b7_large/high-tech-control-room-stockcake.jpg')!important;
+  background-size:cover,cover!important;
+  background-position:center 48%,center 47%!important;
+  transform:none!important;
+  filter:saturate(1.08) contrast(1.04)!important;
+}
+.flm-home-hero:before{
+  background:
+    linear-gradient(90deg,#020812f5 0%,#03101bdc 28%,#06131b8a 56%,#04101b20 100%),
+    linear-gradient(0deg,#030b14e8 0%,transparent 48%,#02081235 100%)!important;
+}
+.flm-home-hero-copy{width:min(720px,74%)!important}
+.flm-home-hero-mark{right:clamp(20px,4vw,64px)!important;bottom:26px!important}
+.flm-command-center{
+  background:
+    linear-gradient(180deg,#06111bdc,#06111bf0),
+    url('/assets/flm-operations-center.webp') center 48%/cover no-repeat,
+    #07131e!important;
+  border-color:#367c91!important;
+  box-shadow:0 28px 90px #000d,inset 0 0 90px #1bc4d51a!important;
+}
+.flm-command-center:before{opacity:.12!important}
+.flm-command-center:after{opacity:.12!important}
+@media(max-width:760px){
+  .flm-home-hero{min-height:590px!important;padding:32px 20px 42px!important}
+  .flm-home-hero-image{background-position:58% center,58% center!important}
+  .flm-home-hero:before{
+    background:
+      linear-gradient(180deg,#020812ad 0%,#03101bdc 35%,#04101be8 100%),
+      linear-gradient(90deg,#02081288,#02081222)!important;
+  }
+  .flm-home-hero-copy{width:100%!important;max-width:100%!important}
+  .flm-home-hero-mark{right:16px!important;bottom:14px!important;padding:8px 11px!important}
+  .flm-home-hero-mark span{font-size:20px!important}
+}
