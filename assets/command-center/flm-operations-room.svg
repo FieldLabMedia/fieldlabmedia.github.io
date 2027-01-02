@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Field Lab Media Operations Command Center</title>
+<desc id="desc">A cinematic tactical operations room with a central illuminated field map, communications consoles, signal displays and cyan status lighting.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#111c25"/><stop offset=".55" stop-color="#08131c"/><stop offset="1" stop-color="#03080d"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#153b48"/><stop offset=".5" stop-color="#0b1d29"/><stop offset="1" stop-color="#07111a"/></linearGradient>
+ <linearGradient id="cyan" x2="1"><stop stop-color="#36f0dc"/><stop offset="1" stop-color="#1685b4"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#1be5d0" stop-opacity=".28"/><stop offset="1" stop-color="#1be5d0" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#39b9c9" stroke-opacity=".12"/></pattern>
+ <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<ellipse cx="800" cy="430" rx="680" ry="380" fill="url(#glow)" filter="url(#blur)"/>
+<path d="M0 0H1600V170L1320 110H280L0 170Z" fill="#172630"/>
+<path d="M0 170L280 110H1320L1600 170V690L1300 790H300L0 690Z" fill="#0a151e" stroke="#27404b" stroke-width="5"/>
+<path d="M80 190H1520V655L1290 730H310L80 655Z" fill="url(#glass)" stroke="#276070" stroke-width="3"/>
+<path d="M80 190H1520V655L1290 730H310L80 655Z" fill="url(#grid)"/>
+<g stroke="#45e9dc" stroke-width="3" fill="none" opacity=".9">
+ <path d="M115 225H720V590H115Z"/><path d="M880 225H1485V590H880Z"/>
+ <path d="M745 225H855V590H745Z" stroke-opacity=".35"/>
+ <path d="M140 255H690M140 275H460M910 255H1460M910 275H1250" stroke-opacity=".4"/>
+</g>
+<g fill="#a5fff2" font-family="Arial,sans-serif" letter-spacing="5">
+ <text x="145" y="245" font-size="18">FIELD OPERATIONS / LIVE OVERVIEW</text>
+ <text x="910" y="245" font-size="18">SIGNAL INTELLIGENCE / NETWORK</text>
+ <text x="800" y="150" text-anchor="middle" font-size="31" font-weight="bold">FIELD LAB MEDIA</text>
+ <text x="800" y="184" text-anchor="middle" font-size="13" letter-spacing="8">CONNECTED FIELD SYSTEMS</text>
+</g>
+<g transform="translate(150 300)">
+ <path d="M0 180L90 100 160 135 240 45 315 90 390 20 520 110V275H0Z" fill="#0d2935" stroke="#2ddbcf" stroke-width="2"/>
+ <path d="M0 180L90 100 160 135 240 45 315 90 390 20 520 110" fill="none" stroke="#36f0dc" stroke-width="3"/>
+ <g fill="#36f0dc"><circle cx="90" cy="100" r="7"/><circle cx="240" cy="45" r="7"/><circle cx="390" cy="20" r="7"/><circle cx="315" cy="90" r="6"/></g>
+ <path d="M90 100L240 45L390 20L470 140L315 90L160 135Z" fill="#21c9bc" fill-opacity=".12" stroke="#21c9bc" stroke-dasharray="7 9"/>
+ <g fill="#8ffdf1" font-family="Arial" font-size="13"><text x="10" y="305">FIELD MAP / NODE COVERAGE</text><text x="12" y="330">LINKS • RELAYS • TERRAIN</text></g>
+</g>
+<g transform="translate(920 305)" fill="none" stroke="#39e7dc">
+ <path d="M0 40H500M0 90H500M0 140H500M0 190H500M0 240H500" stroke-opacity=".18"/>
+ <path d="M0 170L35 170 55 110 80 210 105 70 130 170 160 170 190 120 220 195 250 85 280 170 310 170 340 125 370 180 400 55 430 170 500 170" stroke-width="3"/>
+ <path d="M0 255H500" stroke-width="2"/>
+ <g fill="#9affef" stroke="none" font-family="Arial" font-size="14"><text x="0" y="292">VHF / UHF</text><text x="170" y="292">MESH NETWORK</text><text x="360" y="292">SYSTEM HEALTH</text></g>
+ <g stroke-width="2"><circle cx="80" cy="170" r="13"/><circle cx="250" cy="85" r="13"/><circle cx="400" cy="55" r="13"/></g>
+</g>
+<g fill="#0d202b" stroke="#2d6b78" stroke-width="3">
+ <path d="M0 680L300 620H1300L1600 680V900H0Z"/>
+ <path d="M170 690H620L580 830H120Z"/><path d="M980 690H1430L1480 830H1020Z"/>
+ <path d="M650 690H950V860H650Z"/>
+</g>
+<g fill="#1b4753" stroke="#37dfd3" stroke-width="2">
+ <path d="M190 710H570L550 790H160Z"/><path d="M1030 710H1410L1440 790H1050Z"/>
+ <path d="M675 710H925V835H675Z"/>
+</g>
+<g stroke="#48e9dc" stroke-width="2" fill="none" opacity=".8">
+ <path d="M210 735H530M230 755H490M1070 735H1370M1090 755H1340"/>
+ <path d="M700 735H900M700 755H900M700 775H900M700 795H900"/>
+</g>
+<g fill="#4ef3de"><circle cx="280" cy="735" r="5"/><circle cx="330" cy="735" r="5"/><circle cx="380" cy="735" r="5"/><circle cx="1180" cy="735" r="5"/><circle cx="1230" cy="735" r="5"/><circle cx="1280" cy="735" r="5"/></g>
+<path d="M0 870H1600" stroke="url(#cyan)" stroke-width="5"/>
+<text x="800" y="885" fill="#75dcd5" text-anchor="middle" font-family="Arial" font-size="12" letter-spacing="7">OBSERVE • PLAN • CONNECT • DEPLOY</text>
+</svg>
