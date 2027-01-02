@@ -67,6 +67,8 @@ jobs:
                   continue
               original = path.read_text(encoding="utf-8")
               updated = re.sub(r"<!-- Cloudflare Web Analytics[^>]*-->\s*", "", original, flags=re.I)
+              # Refresh the shared FLM visual stylesheet cache across every page.
+              updated = updated.replace("/assets/flm-facility-system.css?v=20270102", "/assets/flm-facility-system.css?v=20270103")
               updated = re.sub(r'<script\b(?:(?!</script>).)*(?:beacon\.min\.js|34b4a13e505849ff86c6b9a0ee962009|314594b491c340a0819749106c25d17b|bf4bfb3239164849a3680d988d9669ff)(?:(?!</script>).)*</script>\s*', "", updated, flags=re.I | re.S)
               if "offline-field-library" not in path.parts and "jammar86" not in path.parts:
                   if "/assets/flm-facility-system.css" not in updated:
