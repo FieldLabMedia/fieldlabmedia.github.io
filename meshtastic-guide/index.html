@@ -70,6 +70,22 @@ footer{border-top:1px solid var(--line);font-size:13px}
 <ul><li>Confirm the device supports the intended frequency band.</li><li>Set the correct region in the device configuration.</li><li>Use supported transmit power, bandwidth and antenna configurations.</li><li>Check current local radio regulations before operating.</li></ul>
 </section>
 
+<section><div class="eyebrow">US SETUP CHECK / PRESET & FREQUENCY SLOT</div><h2>Why two US nodes may not <em>hear each other</em></h2>
+<p>Choosing the US region is only the first step. Meshtastic nodes also need compatible modem presets and frequency slots. A node can appear correctly configured for the United States and still be on a different radio configuration from the local mesh.</p>
+<div class="panel"><strong>Important current behavior:</strong><p>Meshtastic documentation currently describes LONG_FAST as the general default preset. However, a US node whose region is first set from its own device screen starts on LONG_TURBO. LONG_TURBO and LONG_FAST nodes cannot hear each other. If you are joining a nearby mesh that uses LONG_FAST, verify the preset and deliberately select LONG_FAST. Do not assume that two new nodes will automatically choose the same preset.</p></div>
+<p><strong>Frequency slots matter too.</strong> Nodes must use the same frequency slot to hear each other. In North America, the available slots depend on the selected modem preset. When the slot is left at 0, Meshtastic derives the operating slot from the primary channel name. Renaming that channel can therefore change the slot. For a local network, use the exact preset, primary channel name and slot agreed by the group; record them before deploying nodes.</p>
+<ol>
+<li>Set the correct region for the country where the device will operate.</li>
+<li>Ask the local mesh which modem preset and primary channel it actually uses.</li>
+<li>Check the preset on every node; do not rely on the setup path or factory default.</li>
+<li>Confirm the frequency-slot setting and keep the primary channel name consistent where the default slot calculation is used.</li>
+<li>Send a two-way test message with a known nearby node before relying on the network.</li>
+</ol>
+<p><strong>U.S. compliance note:</strong> the 902–928 MHz band is not a blanket permission to use any transmitter, antenna or power level. Part 15 operation depends on the complete device authorization and applicable technical limits. Meshtastic's displayed regional power value is not a substitute for checking the FCC rule, the device's FCC authorization and antenna-gain conditions. Do not add an amplifier or change the antenna configuration unless the manufacturer and applicable authorization explicitly allow it. Amateur-radio operation is a separate regulatory case and requires an appropriately licensed control operator.</p>
+<p><strong>Cold-weather battery note:</strong> follow the exact cell and charger manufacturer's temperature limits. Many ordinary lithium-ion cells must not be charged below freezing unless the battery is specifically designed with low-temperature charging protection or heating. Do not charge damaged, swollen or wet cells; keep charging electronics dry and protected.</p>
+<p class="small">Primary references: <a href="https://meshtastic.org/docs/configuration/radio/lora/" target="_blank" rel="noopener noreferrer">Meshtastic LoRa configuration</a> · <a href="https://meshtastic.org/docs/overview/radio-settings/" target="_blank" rel="noopener noreferrer">Radio settings and frequency slots</a> · <a href="https://meshtastic.org/docs/getting-started/joining-your-local-mesh/" target="_blank" rel="noopener noreferrer">Joining your local mesh</a> · <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-C/section-15.247" target="_blank" rel="noopener noreferrer">47 CFR §15.247</a> · <a href="https://www.batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures/" target="_blank" rel="noopener noreferrer">Battery charging temperature guidance</a>. Recheck these sources before deployment because firmware and rules can change.</p>
+</section>
+
 <section><div class="eyebrow">03 / BUILDING A NODE</div><h2>What makes up a <em>mesh node?</em></h2>
 <ul><li><strong>LoRa radio:</strong> The radio module handles low-power long-range communication.</li>
 <li><strong>Controller:</strong> Runs the firmware and manages device functions.</li>
