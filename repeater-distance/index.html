@@ -22,7 +22,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this calculate radio range?","acceptedAnswer":{"@type":"Answer","text":"No. It calculates geographic distance and initial bearing between two coordinate points. Radio range depends on terrain, antenna systems, frequency, power, interference and local conditions."}},{"@type":"Question","name":"Is the initial bearing the same as a compass heading?","acceptedAnswer":{"@type":"Answer","text":"It is a true-north initial bearing. A magnetic compass can differ because of local magnetic declination. Apply the appropriate correction when using a compass in the field."}},{"@type":"Question","name":"Why can the reverse bearing differ from 180 degrees?","acceptedAnswer":{"@type":"Answer","text":"The calculator uses the initial direction at each endpoint along the great-circle route. The local direction changes along a curved path, so the two initial bearings are not necessarily exact opposites."}},{"@type":"Question","name":"Can I use this to confirm a repeater connection?","acceptedAnswer":{"@type":"Answer","text":"No. Use it as an initial planning measurement only. Confirm access and operating details with the system owner, inspect terrain and antenna conditions, and perform an authorized field test."}}]}
 </script>
-<link rel="stylesheet" href="/assets/flm-command-center.css">
+<link rel="stylesheet" href="/assets/flm-command-center.css?v=20270103">
 <!-- FLM operations-facility visual system -->
 <link rel="stylesheet" href="/assets/flm-facility-system.css?v=20270103">
 
@@ -61,6 +61,7 @@
  el("reset").addEventListener("click",()=>{["a-name","a-lat","a-lon","b-name","b-lat","b-lon"].forEach(id=>el(id).value="");el("result").style.display="none";el("terrain-link-wrap").style.display="none";el("error").textContent="";});
 })();
 </script>
+
 
 
 

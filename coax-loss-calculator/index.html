@@ -10,7 +10,7 @@
   gtag('js', new Date());
   gtag('config', 'G-C1RJMVR71C');
 </script>
-<link rel="stylesheet" href="/assets/flm-command-center.css">
+<link rel="stylesheet" href="/assets/flm-command-center.css?v=20270103">
 <!-- FLM operations-facility visual system -->
 <link rel="stylesheet" href="/assets/flm-facility-system.css?v=20270103">
 
@@ -34,6 +34,7 @@
 <script>
 (()=>{const $=id=>document.getElementById(id);function run(){const f=+$("freq").value,L=+$("length").value,unit=$("unit").value,a=+$("loss").value,n=+$("connectors").value,c=+$("connectorLoss").value,p=+$("power").value;if(![f,L,a,n,c,p].every(Number.isFinite)||f<=0||L<0||a<0||n<0||!Number.isInteger(n)||c<0||p<=0){alert("Check the inputs. Frequency and transmitter power must be positive; lengths and loss values cannot be negative.");return}const feet=unit==="m"?L*3.280839895:L,cable=a*feet/100,conn=n*c,total=cable+conn,ratio=Math.pow(10,-total/10),out=p*ratio,lost=p-out,pct=ratio*100;const vals=[["Cable attenuation",cable.toFixed(3)+" dB"],["Connector allowance",conn.toFixed(3)+" dB"],["Total modeled loss",total.toFixed(3)+" dB"],["Power at feedpoint",out.toFixed(3)+" W"],["Power dissipated",lost.toFixed(3)+" W"],["Power remaining",pct.toFixed(1)+"%"]];$("metrics").replaceChildren();vals.forEach(([k,v])=>{const d=document.createElement("div");d.className="metric";const s=document.createElement("small");s.textContent=k;const b=document.createElement("strong");b.textContent=v;d.append(s,b);$("metrics").append(d)});$("interpretation").textContent="At "+f+" MHz, the entered "+feet.toFixed(1)+" ft cable run and connector allowance model "+total.toFixed(2)+" dB of one-way loss. Approximately "+pct.toFixed(1)+"% of the transmitter's "+p+" W reaches the far end ("+out.toFixed(3)+" W), before any antenna mismatch or antenna-system losses."; $("results").classList.add("show");$("results").scrollIntoView({behavior:"smooth",block:"start"})}$("calc").addEventListener("click",run);$("print").addEventListener("click",()=>window.print());$("reset").addEventListener("click",()=>{ $("freq").value="462.5625";$("length").value="50";$("unit").value="ft";$("loss").value="3.5";$("connectors").value="2";$("connectorLoss").value=".1";$("power").value="5";$("results").classList.remove("show")});run()})();
 </script>
+
 
 
 

@@ -54,7 +54,7 @@ footer{max-width:1240px;color:#91a4bc}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C1RJMVR71C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C1RJMVR71C');</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a beginner print first?","acceptedAnswer":{"@type":"Answer","text":"Start with a small, pre-sliced test model recommended for your exact printer and material. Learn plate preparation and first-layer inspection before attempting a large project."}},{"@type":"Question","name":"Which filament should I learn first?","acceptedAnswer":{"@type":"Answer","text":"PLA is a straightforward starting point for many FDM beginners. Follow printer and filament manufacturer compatibility, temperature and ventilation guidance."}},{"@type":"Question","name":"Do I need a multi-color 3D printer?","acceptedAnswer":{"@type":"Answer","text":"No. Single-material printing is enough for many useful parts. Multi-material systems add options but may add cost, waste, complexity and maintenance."}},{"@type":"Question","name":"Can I sell downloaded 3D models?","acceptedAnswer":{"@type":"Answer","text":"Only when the individual model license and applicable rights allow commercial use. A free download is not automatically a commercial-use license."}}]}</script>\n<link rel="stylesheet" href="/assets/flm-command-center.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a beginner print first?","acceptedAnswer":{"@type":"Answer","text":"Start with a small, pre-sliced test model recommended for your exact printer and material. Learn plate preparation and first-layer inspection before attempting a large project."}},{"@type":"Question","name":"Which filament should I learn first?","acceptedAnswer":{"@type":"Answer","text":"PLA is a straightforward starting point for many FDM beginners. Follow printer and filament manufacturer compatibility, temperature and ventilation guidance."}},{"@type":"Question","name":"Do I need a multi-color 3D printer?","acceptedAnswer":{"@type":"Answer","text":"No. Single-material printing is enough for many useful parts. Multi-material systems add options but may add cost, waste, complexity and maintenance."}},{"@type":"Question","name":"Can I sell downloaded 3D models?","acceptedAnswer":{"@type":"Answer","text":"Only when the individual model license and applicable rights allow commercial use. A free download is not automatically a commercial-use license."}}]}</script>\n<link rel="stylesheet" href="/assets/flm-command-center.css?v=20270103">
 <!-- FLM operations-facility visual system -->
 <link rel="stylesheet" href="/assets/flm-facility-system.css?v=20270103">
 
@@ -258,6 +258,7 @@ function apply(){const q=search.value.trim().toLowerCase();let shown=0;cards.for
 buttons.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));apply();}));search.addEventListener('input',apply);
 })();
 </script>
+
 
 
 
