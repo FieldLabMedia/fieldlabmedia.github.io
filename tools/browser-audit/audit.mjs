@@ -145,4 +145,5 @@ const lines = [
   ...summary.issues.map(x => `- **${x.type}** (${x.device}) — ${x.url} — ${String(x.detail).replaceAll('|','\\|')}`)
 ];
 await fs.writeFile(path.join(OUT, 'report.md'), lines.join('\n'));
-for (const issue of summary.issues) console.log(`FINDING | ${issue.type} | ${issue.device} | ${issue.url} | ${String(issue.detail).replaceAll('\\n',' ')}`);\nconsole.log(`Audit complete: ${results.length} pages, ${summary.issues.length} findings.`);
+for (const issue of summary.issues) console.log(`FINDING | ${issue.type} | ${issue.device} | ${issue.url} | ${String(issue.detail).replaceAll('\\n',' ')}`);
+console.log(`Audit complete: ${results.length} pages, ${summary.issues.length} findings.`);
