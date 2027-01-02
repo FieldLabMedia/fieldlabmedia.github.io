@@ -23,7 +23,7 @@
 </script>
 
 <!-- FLM operations-facility visual system -->
-<link rel="stylesheet" href="/assets/flm-facility-system.css?v=20270102">
+<link rel="stylesheet" href="/assets/flm-facility-system.css?v=20270103">
 
 </head>
 <body>
@@ -72,6 +72,7 @@
  $("clear").addEventListener("click",()=>{$("lat").value="";$("lon").value="";$("place-label").textContent="Choose a location to load local conditions.";$("forecast").textContent="Forecast details will appear after a location is selected.";$("updated").textContent="";setMetrics([["Temperature","—"],["Feels like","—"],["Wind","—"],["Wind gusts","—"],["Wind direction","—"],["Humidity","—"],["Precipitation","—"],["Ground elevation","—"]]);if(marker){map.removeLayer(marker);marker=null;}map.setView([39.5,-98.35],4);status.textContent="Location cleared from this page. No FLM location record was created.";});
 })();
 </script>
+
 
 
 

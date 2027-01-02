@@ -36,7 +36,7 @@
 </script>
 
 <!-- FLM operations-facility visual system -->
-<link rel="stylesheet" href="/assets/flm-facility-system.css?v=20270102">
+<link rel="stylesheet" href="/assets/flm-facility-system.css?v=20270103">
 
 </head>
 <body>
@@ -254,6 +254,7 @@ $("antennaType").addEventListener("change",updateAntennaControls);updateAntennaC
 $("station").addEventListener("change",()=>{const v=$("station").value;const presets={handheld:[5,5,0,0],mobile:[20,6,3,1],base:[50,30,6,1],repeater:[50,50,6,1]};if(presets[v]){const p=presets[v];$("power").value=p[0];$("height").value=p[1];$("gain").value=p[2];$("loss").value=p[3]}});
 })();
 </script>
+
 
 
 
