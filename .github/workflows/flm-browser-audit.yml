@@ -11,6 +11,10 @@ on:
       - 'sitemap.xml'
   workflow_dispatch:
 
+concurrency:
+  group: flm-browser-audit
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
