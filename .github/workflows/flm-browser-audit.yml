@@ -38,5 +38,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: flm-full-site-browser-audit
-          path: browser-audit-output/
+          path: |\n            browser-audit-output/report.json\n            browser-audit-output/report.md
           retention-days: 14
