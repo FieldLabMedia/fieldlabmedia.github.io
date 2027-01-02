@@ -390,7 +390,7 @@ section:not(.flm-home-hero):not(.flm-live-wall):not(.flm-feature-deck){scroll-ma
 @media(max-width:650px){
   /* Show the entire command-center scene as a real image banner above the copy. */
   .flm-home-hero{min-height:0!important;height:auto!important;padding:264px 18px 28px!important;align-items:flex-end!important;background:#050d17!important}
-  .flm-home-hero-image{inset:0 0 auto!important;height:238px!important;background-position:center top!important;background-size:100% auto!important;background-repeat:no-repeat!important;transform:none!important}
+  .flm-home-command .flm-home-hero-image{inset:0 0 auto!important;height:238px!important;background-image:url('/assets/flm-home-command-center.webp')!important;background-position:center top!important;background-size:100% auto!important;background-repeat:no-repeat!important;transform:none!important}
   .flm-home-hero:before{background:linear-gradient(180deg,#02091310 0%,#02091308 72%,#050d17 100%)!important}
   .flm-home-hero-copy{width:100%!important;max-width:100%!important}
   .flm-home-hero h1{font-size:clamp(38px,11vw,52px)!important;line-height:1.02!important}
