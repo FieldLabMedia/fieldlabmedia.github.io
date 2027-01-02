@@ -3,19 +3,19 @@
 <head><script>if (window.location.hostname === "fieldlabmedia.github.io") { window.location.replace("https://fieldlabmedia.com" + window.location.pathname + window.location.search + window.location.hash); }</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MeshCore Troubleshooting: Pairing, Nodes &amp; Repeaters | FLM</title>
-<meta name="description" content="Fix MeshCore pairing, missing nodes or contacts, and repeater access with source-linked checks before resetting or reflashing.">
+<title>MeshCore Troubleshooting: Bluetooth, USB Configurator &amp; Nodes | FLM</title>
+<meta name="description" content="Troubleshoot MeshCore Bluetooth pairing, USB configurator connections, missing nodes and repeater access with source-linked checks before resetting or reflashing.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.com/meshcore-troubleshooting/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="MeshCore Troubleshooting: Pairing, Missing Nodes and Repeater Access">
-<meta property="og:description" content="Diagnose MeshCore connection, discovery, RF settings and repeater-access problems with careful, source-linked checks.">
+<meta property="og:title" content="MeshCore Troubleshooting: Bluetooth, USB Configurator and Repeater Access">
+<meta property="og:description" content="Fix MeshCore Bluetooth pairing, USB configurator connection, discovery and repeater-access problems with careful, source-linked checks.">
 <meta property="og:url" content="https://fieldlabmedia.com/meshcore-troubleshooting/">
 <meta property="og:site_name" content="Field Lab Media">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="MeshCore Troubleshooting: Pairing, Nodes & Repeaters | FLM">
-<meta name="twitter:description" content="Fix MeshCore connection, discovery and repeater problems with a source-linked checklist.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MeshCore Troubleshooting: Pairing, Missing Nodes and Repeater Access","description":"A source-linked troubleshooting checklist for MeshCore connection, discovery, RF settings and repeater administration.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.com/meshcore-troubleshooting/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"datePublished":"2026-12-27","dateModified":"2027-01-02"}</script>
+<meta name="twitter:title" content="MeshCore Troubleshooting: Bluetooth, USB Configurator & Nodes | FLM">
+<meta name="twitter:description" content="Troubleshoot MeshCore Bluetooth pairing, USB configurator and repeater problems with a source-linked checklist.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MeshCore Troubleshooting: Bluetooth, USB Configurator and Repeater Access","description":"A source-linked troubleshooting checklist for MeshCore Bluetooth pairing, USB configurator connections, discovery and repeater administration.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.com/meshcore-troubleshooting/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"datePublished":"2026-12-27","dateModified":"2027-01-02"}</script>
 <style>
 :root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b8c3ce;--accent:#48dce9;--line:#34414e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}a{color:var(--accent)}header,main,footer{max-width:980px;margin:auto;padding:22px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text);text-decoration:none}.hero{padding:46px 24px 30px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:bold}h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-1.5px;margin:12px 0}h1 em,h2 em{font-style:normal;color:var(--accent)}h2{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:8px 0 14px}h3{margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px;max-width:780px}section{padding:28px 24px;border-top:1px solid var(--line)}.panel,.note{background:var(--panel);border:1px solid var(--line);padding:18px 20px;margin:14px 0}.note{border-left:3px solid var(--accent)}.button{display:inline-block;background:var(--accent);color:#071419;padding:10px 16px;font-weight:bold;margin:8px 8px 8px 0;text-decoration:none}.small{font-size:13px}footer{border-top:1px solid var(--line);font-size:13px}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}}
@@ -36,8 +36,8 @@
 <body>
 <header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resource Center</a><a href="/field-topics/">Field Topics</a><a href="/communications/">Communications</a><a href="/gear/">Gear</a><a href="/feedback/">Feedback</a></nav></header>
 <main>
-<div class="hero"><div class="eyebrow">MESHCORE · FIELD SUPPORT · TROUBLESHOOTING</div><h1>MeshCore not connecting? <em>Fix pairing, discovery and repeater issues.</em></h1><p class="lead">A careful first-pass checklist for connection, discovery, repeater access and radio-setting problems. Start with the symptom, confirm the device role and configuration, and change one thing at a time.</p><a class="button" href="/meshcore-guide/">READ THE MESHCORE SETUP GUIDE</a> <a class="button" href="/meshcore-node-planner/">OPEN THE NODE PLANNER</a></div>
-<section><div class="note"><strong>Important:</strong> MeshCore firmware, client apps and supported hardware change over time. This guide is a diagnostic starting point, not a guarantee that a particular symptom has one cause. Check the official FAQ and release notes for your exact device and software versions before resetting or reflashing anything. Last reviewed: December 27, 2026.</div>
+<div class="hero"><div class="eyebrow">MESHCORE · FIELD SUPPORT · TROUBLESHOOTING</div><h1>MeshCore not connecting? <em>Fix Bluetooth, USB configurator and repeater issues.</em></h1><p class="lead">Work through the connection method, firmware role, browser permissions, device discovery and radio configuration in order. This guide separates Companion pairing from USB setup for repeaters and Room Servers, so you can fix the likely cause without wiping working settings.</p><a class="button" href="/meshcore-guide/">READ THE MESHCORE SETUP GUIDE</a> <a class="button" href="/meshcore-node-planner/">OPEN THE NODE PLANNER</a></div>
+<section><div class="note"><strong>Important:</strong> MeshCore firmware, client apps and supported hardware change over time. This guide is a diagnostic starting point, not a guarantee that a particular symptom has one cause. Check the official FAQ and release notes for your exact device and software versions before resetting or reflashing anything. Last reviewed: January 2, 2027.</div>
 <h2>Before changing <em>anything</em></h2>
 <ol>
 <li>Write down the exact device model, firmware role (Companion, Repeater or Room Server), firmware version, client app and app version.</li>
@@ -54,6 +54,19 @@
 <li><strong>Do not factory-reset as the first step.</strong> Export settings first and read the official reset/reflash instructions carefully.</li>
 </ul>
 <p>Official references: <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">MeshCore FAQ — troubleshooting</a> · <a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener noreferrer">MeshCore project overview and supported connection types</a>.</p>
+</section>
+<section><h2>MeshCore configurator will not connect over <em>USB</em></h2>
+<p>The MeshCore web configurator is a different connection path from the phone app. The official configuration project uses the browser's Web Serial API to configure supported Repeater, Room Server and Sensor nodes over USB. A Bluetooth Companion pairing problem is not fixed by opening the USB configurator, and a Repeater is not supposed to appear as a Bluetooth Companion.</p>
+<ol>
+<li><strong>Use a supported desktop browser.</strong> The official configurator project lists Chrome, Edge and Opera with Web Serial support. Open <a href="https://config.meshcore.io/" target="_blank" rel="noopener noreferrer">the official MeshCore Config tool</a> in a current supported browser. If there is no serial-port chooser, switch to a supported desktop browser rather than repeatedly reconnecting the board.</li>
+<li><strong>Check the secure connection.</strong> Web Serial requires a secure context. The official hosted configurator is served over HTTPS; do not use an insecure copied or unofficial mirror.</li>
+<li><strong>Confirm the firmware role.</strong> The USB configurator is intended for supported Repeater, Room Server and Sensor devices. For a Companion, use the connection method built into that firmware build: BLE, USB or Wi-Fi as applicable.</li>
+<li><strong>Check the cable and port.</strong> Use a known data-capable USB cable, connect directly to the computer where possible, power the board, and select the correct serial device in the browser's permission prompt. A charge-only cable can power the board without exposing a data connection.</li>
+<li><strong>Free the serial port.</strong> Close other serial monitors, terminal sessions, flasher tabs or configuration apps that may already be using the device. Disconnect and reconnect the board, then reload the configurator and grant the browser access to the port.</li>
+<li><strong>Back up before changing settings.</strong> If the tool connects, export the configuration where supported before editing radio, region, access or password settings. Record the existing values and change one setting at a time.</li>
+</ol>
+<div class="note"><strong>Do not reflash just because the configurator cannot see a port.</strong> First isolate browser support, secure-context requirements, USB cable, operating-system port access and whether another program has the port open. Reflashing or erasing can remove configuration and may make the problem harder to diagnose.</div>
+<p>Official references: <a href="https://github.com/meshcore-dev/config.meshcore.io/" target="_blank" rel="noopener noreferrer">MeshCore Config source and browser requirements</a> · <a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener noreferrer">MeshCore firmware roles and connection types</a> · <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">MeshCore FAQ</a>.</p>
 </section>
 <section><h2>2. A node, repeater or Room Server is <em>missing</em> from discovery</h2>
 <ul>
@@ -118,7 +131,7 @@
 <p>Related FLM pages: <a href="/meshcore-guide/">MeshCore setup guide</a> · <a href="/meshcore-node-planner/">MeshCore Node Planner</a> · <a href="/antenna-field-guide/">Antenna Field Guide</a> · <a href="/communications-help/">Communications Help Center</a>.</p>
 </section>
 </main>
-<footer><p><strong>FIELD LAB MEDIA</strong> · Practical radio and field technology education.</p><p><a href="/">Home</a> · <a href="/resources/">Free tools</a> · <a href="/review-standards/">Review standards</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p><p>© 2026 Field Lab Media.</p></footer>
+<footer><p><strong>FIELD LAB MEDIA</strong> · Practical radio and field technology education.</p><p><a href="/">Home</a> · <a href="/resources/">Free tools</a> · <a href="/review-standards/">Review standards</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p><p>© 2027 Field Lab Media.</p></footer>
 
 
 
