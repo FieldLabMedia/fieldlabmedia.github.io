@@ -282,6 +282,27 @@ body.jammar86-site:before{content:"";position:fixed;inset:0;z-index:-1;pointer-e
  .room-hint{top:calc(64svh - 6px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:calc(100% - 28px)!important}
 }
 </style>
+
+<style id="jammar86-symmetrical-mobile-borders">
+/* Give every lower content panel the same centered width and equal side borders. */
+@media(max-width:760px){
+ .creator-intro,.creator-command-deck,.shorts-section,.creator-community,.faq-section{
+  display:block;
+  box-sizing:border-box!important;
+  width:calc(100% - 24px)!important;
+  max-width:1480px!important;
+  margin:14px auto!important;
+  border-left:1px solid #554174!important;
+  border-right:1px solid #554174!important;
+  border-radius:12px!important;
+ }
+ .creator-intro,.creator-command-deck,.shorts-section,.creator-community,.faq-section,
+ .creator-intro *,.creator-command-deck *,.shorts-section *,.creator-community *,.faq-section *{
+  min-width:0;
+ }
+}
+</style>
+
 </head>
 <body class="jammar86-site"><a class="skip-link" href="#room-main">Skip to room controls</a><main id="room-main" class="room-page" aria-label="Interactive JAMMAR86 gaming room"><header class="creator-topbar"><a class="creator-flm-brand" href="/" aria-label="Field Lab Media home"><strong>FLM</strong><span>FIELD LAB MEDIA</span></a><nav class="creator-topnav" aria-label="Main navigation"><a href="/">HOME</a><a href="/gmrs-guide/">GMRS</a><a href="/resources/">TOOLS</a><a href="/resources/">GUIDES</a><a href="/field-explorer/">FIELD MAPS</a><a class="is-current" href="/jammar86/" aria-current="page">JAMMAR86</a><a href="/community/">COMMUNITY</a><a href="mailto:fieldlabmedia@gmail.com?subject=JAMMAR86%20Creator%20Inquiry">CONTACT</a></nav></header>
 <h1 class="room-brand">JAMMAR<span>86</span> CREATOR STUDIO</h1>
