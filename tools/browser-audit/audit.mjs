@@ -17,7 +17,7 @@ try {
   const sitemapResponse = await fetch(`${BASE}/sitemap.xml`);
   if (!sitemapResponse.ok) throw new Error(`sitemap HTTP ${sitemapResponse.status}`);
   const xml = await sitemapResponse.text();
-  urls = [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m => m[1].trim());
+  urls = xml.split('<loc>').slice(1).map(part => part.split('</loc>')[0].trim());
 } catch (error) {
   console.error('Could not load live sitemap:', error.message);
   process.exitCode = 1;
@@ -125,5 +125,5 @@ const lines = [
   '## Findings',
   ...summary.issues.map(x => `- **${x.type}** (${x.device}) — ${x.url} — ${String(x.detail).replaceAll('|','\\|')}`)
 ];
-await fs.writeFile(path.join(OUT, 'report.md'), lines.join('\\n'));
+await fs.writeFile(path.join(OUT, 'report.md'), lines.join('\n'));
 console.log(`Audit complete: ${results.length} pages, ${summary.issues.length} findings.`);
