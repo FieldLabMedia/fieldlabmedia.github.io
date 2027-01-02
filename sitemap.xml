@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fieldlabmedia.com/3d-printing/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://fieldlabmedia.com/3d-printing/mesh-hardware/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://fieldlabmedia.com/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://fieldlabmedia.com/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://fieldlabmedia.com/checklist/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://fieldlabmedia.com/communications-help/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://fieldlabmedia.com/communications-planner/</loc><lastmod>2026-12-20</lastmod></url>
@@ -20,8 +20,8 @@
   <url><loc>https://fieldlabmedia.com/gmrs-repeater-map/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fieldlabmedia.com/gmrs-repeater-planning/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fieldlabmedia.com/meshtastic-guide/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://fieldlabmedia.com/meshtastic-vs-meshcore/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://fieldlabmedia.com/meshcore-troubleshooting/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://fieldlabmedia.com/meshtastic-vs-meshcore/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://fieldlabmedia.com/meshcore-troubleshooting/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://fieldlabmedia.com/meshtastic-node-planner/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://fieldlabmedia.com/monitoring-security/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://fieldlabmedia.com/portable-power/</loc><lastmod>2026-12-20</lastmod></url>
@@ -70,7 +70,7 @@
   <url><loc>https://fieldlabmedia.com/video-hub/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fieldlabmedia.com/press-kit/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fieldlabmedia.com/community/</loc><lastmod>2026-12-30</lastmod></url>
-    <url><loc>https://fieldlabmedia.com/community/questions/</loc><lastmod>2027-01-01</lastmod></url>
+    <url><loc>https://fieldlabmedia.com/community/questions/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://fieldlabmedia.com/community/questions/gmrs-radio-range/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fieldlabmedia.com/community/questions/gmrs-repeaters/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fieldlabmedia.com/community/questions/ctcss-dcs-tones/</loc><lastmod>2026-12-30</lastmod></url>
