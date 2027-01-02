@@ -1,0 +1,38 @@
+name: FLM Full-Site Browser Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/flm-browser-audit.yml'
+      - 'tools/browser-audit/**'
+      - '**/*.html'
+      - 'assets/**'
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Audit every sitemap page on desktop and mobile
+        run: node tools/browser-audit/audit.mjs
+      - name: Upload screenshots and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flm-full-site-browser-audit
+          path: browser-audit-output/
+          retention-days: 14
