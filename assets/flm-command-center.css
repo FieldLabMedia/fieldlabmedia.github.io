@@ -102,3 +102,36 @@ header nav a{font-size:10px!important;white-space:nowrap!important;color:#d9eaf3
 .flm-cc-photo{display:none!important}
 @media(max-width:900px){header{align-items:flex-start!important;flex-direction:column!important;gap:10px!important}header nav{justify-content:flex-start!important;width:100%!important}.flm-feature-deck{grid-template-columns:repeat(2,minmax(0,1fr))!important}.flm-home-hero-copy{width:min(680px,88%)!important}}
 @media(max-width:560px){header .brand{min-width:0!important}header nav{gap:8px 12px!important}header nav a{font-size:9px!important}.flm-home-hero{min-height:420px!important;padding:26px 20px!important;align-items:flex-end!important}.flm-home-hero-copy{width:100%!important}.flm-home-hero:before{background:linear-gradient(90deg,#020913e8,#04101bb8 65%,#06131b88),linear-gradient(0deg,#030b14f2,transparent 70%)!important}.flm-home-hero-mark{right:14px!important;top:14px!important;bottom:auto!important;transform:scale(.8)!important;transform-origin:top right!important}.flm-home-eyebrow{font-size:9px!important;letter-spacing:.12em!important}.flm-home-hero h1{font-size:42px!important}.flm-home-description{font-size:13px!important}.flm-feature-deck{grid-template-columns:1fr!important;gap:11px!important;padding:14px!important}.flm-feature-card{min-height:165px!important;padding:17px!important}.flm-feature-symbol{font-size:30px!important}}
+
+
+/* FLM FACILITY SYSTEM — shared visual language for the full resource network */
+:root{--flm-cyan:#46d9f2;--flm-blue:#168fe0;--flm-green:#42dfae;--flm-violet:#a48bff;--flm-amber:#f4b65d}
+body{background-color:#050d16!important;background-image:radial-gradient(ellipse at 50% -12%,#103346 0,transparent 48%),linear-gradient(180deg,#07121c 0%,#050c14 100%)!important}
+header{position:relative;z-index:20;backdrop-filter:blur(16px);border-bottom:1px solid #2b6d7d!important}
+header .brand{letter-spacing:.05em}
+nav a{transition:color .18s ease,text-shadow .18s ease}
+main{position:relative}
+main>.hero,main>section.hero,.page-hero,.resource-hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #276176;border-radius:16px;background:linear-gradient(115deg,#0d2635f5,#07131ff5 70%);box-shadow:0 18px 48px #0006,inset 0 1px #ffffff0a}
+main>.hero:after,main>section.hero:after,.page-hero:after,.resource-hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 90% 12%,#13b9e51c,transparent 38%),linear-gradient(115deg,transparent 35%,#62e7f10b 50%,transparent 68%);background-size:200% 100%;animation:flm-panel-glide 18s ease-in-out infinite}
+@keyframes flm-panel-glide{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+section{scroll-margin-top:90px}
+main section:not(.flm-home-hero):not(.flm-feature-deck){border-color:#214654}
+.panel,.callout,.notice,.tip,.warning,.step,.faq-item,.tool-card,.resource-card,article{border-radius:12px!important;box-shadow:inset 0 1px #ffffff08,0 12px 28px #0003}
+.panel:hover,.tool-card:hover,.resource-card:hover,article:hover{border-color:#3dbbd2;transition:border-color .18s,box-shadow .18s}
+h1,h2,h3{letter-spacing:-.025em}
+h1{font-size:clamp(36px,5.5vw,66px)}
+h2{font-size:clamp(25px,3.4vw,39px)}
+.button,button,.button-link{transition:transform .18s,box-shadow .18s,border-color .18s}
+.button:hover,button:hover,.button-link:hover{transform:translateY(-2px);box-shadow:0 0 22px #20b9d933}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #78edff!important;outline-offset:3px}
+img{max-width:100%;height:auto}
+picture,figure{max-width:100%}
+figure img{display:block;border-radius:10px}
+.flm-screen-demo,.dashboard-screen,.telemetry-panel{position:relative;overflow:hidden;border:1px solid #28798a;border-radius:12px;background:linear-gradient(145deg,#0d2c3a,#07131e);box-shadow:inset 0 0 32px #22cbe51c,0 14px 32px #0005}
+.flm-screen-demo:after,.dashboard-screen:after,.telemetry-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#8af3ff07 6px),linear-gradient(110deg,transparent 30%,#67eaff0b 50%,transparent 70%);background-size:auto,220% 100%;animation:flm-screen-scan 12s linear infinite}
+@keyframes flm-screen-scan{to{background-position:0 0, -220% 0}}
+.status-pulse,.signal-pulse,.live-indicator{display:inline-block;width:8px;height:8px;border-radius:50%;background:#45e2ad;box-shadow:0 0 0 0 #45e2ad66;animation:flm-status-pulse 2.4s ease-out infinite}
+@keyframes flm-status-pulse{0%{box-shadow:0 0 0 0 #45e2ad66}70%{box-shadow:0 0 0 9px #45e2ad00}100%{box-shadow:0 0 0 0 #45e2ad00}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* Keep JAMMAR86's creator studio separate from FLM's facility styling. */
+body.jammar86,body.jammar86-page{background:#100b1c!important}
