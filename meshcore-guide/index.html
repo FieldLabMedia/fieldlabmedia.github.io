@@ -95,6 +95,20 @@
 <p>Amateur-radio operation is a separate regulatory case. It requires an appropriately licensed control operator and compliance with the amateur service rules, including applicable identification, frequency, emission and station requirements. Do not assume that flashing MeshCore onto a radio automatically makes an amateur-band configuration lawful, or that an amateur license authorizes operation on unlicensed-device settings outside the amateur rules.</p>
 <p class="note"><strong>Important:</strong> This guide is educational, not a legal determination for a particular radio. Verify the exact device, firmware, antenna, power, frequency, operating service and location before transmitting. See FLM's <a href="/review-standards/">editorial and review standards</a> for how we qualify technical and regulatory claims.</p>
 </section>
+<section><h2>U.S. MeshCore setup: use the <em>MeshCore preset</em></h2>
+<p>Do not copy Meshtastic radio settings into MeshCore. The projects have separate configuration systems and their presets are not interchangeable. MeshCore's app presets are maintained remotely and can change without a firmware or app release, so treat any frequency printed in an old guide or video as a dated example—not a permanent U.S. channel assignment.</p>
+<div class="note"><strong>Current documentation example:</strong> MeshCore's official FAQ lists a USA/Canada recommended narrow preset example of 910.525 MHz, SF7, BW62.5 kHz, CR5. The official radio-preset page explains that app presets are suggestions and can be updated independently. Check the live app preset list and local community agreement immediately before configuring nodes; do not hard-code this example into a deployment plan.</div>
+<p>For a first setup:</p>
+<ol>
+<li>Open the official MeshCore client or configuration tool and select the preset intended for the United States/Canada.</li>
+<li>Confirm the exact frequency, bandwidth, spreading factor, coding rate and transmit-power settings on the device.</li>
+<li>For a Repeater or Room Server, connect through the official USB configuration workflow and verify the frequency is set for the country before enabling the node.</li>
+<li>Check whether the board has an external power amplifier. The LoRa chip's displayed transmit-power value may not equal the complete device's RF output.</li>
+<li>After applying settings, reboot if the current firmware requires it, then test with a known-compatible node using the same agreed configuration.</li>
+</ol>
+<p><strong>Security before deployment:</strong> MeshCore's current FAQ documents default administration and guest credentials for some server configurations. Change any default administrator password immediately, use a unique strong credential, and decide whether guest access should be enabled at all. Never publish server credentials or private keys.</p>
+<p class="small">Primary references: <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">MeshCore official FAQ and regional setup</a> · <a href="https://docs.meshcore.io/radio_presets/" target="_blank" rel="noopener noreferrer">MeshCore radio presets</a> · <a href="https://config.meshcore.io/" target="_blank" rel="noopener noreferrer">official configuration interface</a> · <a href="https://docs.meshcore.io/cli_commands/" target="_blank" rel="noopener noreferrer">official CLI reference</a>.</p>
+</section>
 <section><h2>Privacy and security basics</h2>
 <ul>
 <li>Understand the current project's encryption and key-management model before using a channel for anything private.</li>
