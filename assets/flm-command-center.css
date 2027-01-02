@@ -36,3 +36,26 @@ small,.muted,.eyebrow,.section-kicker,.kicker{color:#75dce6}hr{border:0;border-t
 .flm-cc-readouts span{font-size:10px!important}
 .flm-cc-operator,.flm-cc-person,.flm-cc-arm,.flm-cc-head,.flm-cc-body,.flm-cc-keyboard{display:none!important}
 @media(max-width:650px){.flm-cc-photo{aspect-ratio:4/3;max-height:330px;margin:16px 0 20px}.flm-cc-photo img{object-position:center}}
+
+/* Correct hero image sizing: compact, responsive, and never stretched. */
+.flm-cc-photo{
+  width:min(100%,1080px)!important;
+  max-width:1080px!important;
+  height:clamp(180px,24vw,280px)!important;
+  max-height:280px!important;
+  aspect-ratio:auto!important;
+  margin:18px auto 22px!important;
+  overflow:hidden!important;
+}
+.flm-cc-photo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:cover!important;
+  object-position:center 50%!important;
+}
+@media(max-width:650px){
+  .flm-cc-photo{height:190px!important;max-height:190px!important;margin:14px auto 18px!important}
+}
