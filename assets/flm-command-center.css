@@ -333,7 +333,7 @@ section:not(.flm-home-hero):not(.flm-live-wall):not(.flm-feature-deck){scroll-ma
 }
 .flm-home-command .flm-home-hero-image{
   position:absolute!important;inset:0!important;z-index:0!important;
-  background-image:url('/assets/flm-home-command-center.webp')!important;
+  background-image:url('/assets/flm-home-command-center.webp'),url('https://images.stockcake.com/public/8/9/d/89d04067-26b0-44dd-8668-2b9b898b23b7_large/high-tech-control-room-stockcake.jpg')!important;
   background-size:cover!important;background-position:center 48%!important;
   transform:none!important;filter:saturate(1.04) contrast(1.04)!important;
 }
