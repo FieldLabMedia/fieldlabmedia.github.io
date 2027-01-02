@@ -52,7 +52,9 @@ for (let i = 0; i < urls.length; i++) {
     const consoleErrors = [];
     const pageErrors = [];
     const failedRequests = [];
+    const httpErrors = [];
     page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
+    page.on('response', response => { if (response.status() >= 400) httpErrors.push({ url: response.url(), status: response.status() }); });
     page.on('pageerror', err => pageErrors.push(err.message));
     page.on('requestfailed', req => failedRequests.push({ url: req.url(), error: req.failure()?.errorText || 'failed' }));
     let responseStatus = null;
@@ -97,7 +99,7 @@ for (let i = 0; i < urls.length; i++) {
     const screenshot = path.join(OUT, `${String(i + 1).padStart(3,'0')}-${slug}-${device.name}.png`);
     try { await page.screenshot({ path: screenshot, fullPage: true, animations: 'disabled', timeout: 15000 }); }
     catch (error) { metrics.screenshotError = error.message; }
-    entry[device.name] = { status: responseStatus, navigationError, ...metrics, consoleErrors, pageErrors, failedRequests, screenshot };
+    entry[device.name] = { status: responseStatus, navigationError, ...metrics, consoleErrors, pageErrors, failedRequests, httpErrors, screenshot };
     await page.close();
   }
   results.push(entry);
@@ -123,6 +125,8 @@ const summary = {
       if (img.alt === null || img.alt.trim() === '') issues.push({ url:r.url, device, type:'missing-image-alt', detail:img.src });
     }
     for (const e of (x.pageErrors || [])) issues.push({ url:r.url, device, type:'page-error', detail:e });
+    for (const e of (x.httpErrors || [])) issues.push({ url:r.url, device, type:'http-response', detail:`HTTP ${e.status} ${e.url}` });
+    for (const e of (x.failedRequests || [])) issues.push({ url:r.url, device, type:'request-failed', detail:`${e.url} — ${e.error}` });
     for (const e of (x.consoleErrors || [])) issues.push({ url:r.url, device, type:'console-error', detail:e });
     return issues;
   })),

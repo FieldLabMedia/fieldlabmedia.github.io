@@ -6,6 +6,7 @@
  --facility-violet:#7c78e8;--facility-text:#edf8fc;--facility-muted:#a9c0ca;
  color-scheme:dark
 }
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--facility-bg)}
 body{background:radial-gradient(ellipse at 50% -12%,#173b4c 0,transparent 43%),linear-gradient(180deg,#050c14,#081722 52%,#050b12)!important;color:var(--facility-text)!important}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(#59e7f20a 1px,transparent 1px),linear-gradient(90deg,#59e7f20a 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(#000,transparent 82%)}
