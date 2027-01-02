@@ -30,7 +30,9 @@ try {
     return found;
   }
   const repoPages = (await walk()).map(file => {
-    const route = file.replace(/\\/g, '/').replace(/(^|\\/)index\\.html$/i, '$1');
+    let route = file.split(String.fromCharCode(92)).join('/');
+    if (route.toLowerCase() === 'index.html') route = '';
+    else if (route.toLowerCase().endsWith('/index.html')) route = route.slice(0, -10);
     return new URL(route, BASE + '/').toString();
   });
   urls = [...new Set([...sitemapUrls, ...repoPages])];
