@@ -68,3 +68,28 @@ header .brand .logo{display:inline-flex!important;align-items:center!important;j
 header .brand>span:last-child{display:block!important;min-width:0!important}
 header .brand strong,header .brand small{white-space:normal!important}
 @media(max-width:560px){header .brand{gap:12px!important}header .brand .logo{width:76px!important;min-width:76px!important;max-width:76px!important;flex-basis:76px!important}}
+
+/* Mobile homepage composition: show the complete facility image first, then the headline. */
+@media(max-width:650px){
+  html body main .flm-home-command.flm-home-hero{
+    display:flex!important;position:relative!important;isolation:isolate!important;
+    height:auto!important;min-height:0!important;
+    padding:252px 18px 28px!important;align-items:flex-end!important;
+    background:#050d17!important;overflow:hidden!important;
+  }
+  html body main .flm-home-command.flm-home-hero>.flm-home-hero-image{
+    position:absolute!important;inset:0 0 auto!important;z-index:0!important;
+    width:100%!important;height:226px!important;
+    background-image:url('/assets/flm-home-command-center.webp')!important;
+    background-size:100% auto!important;background-position:center top!important;
+    background-repeat:no-repeat!important;transform:none!important;
+  }
+  html body main .flm-home-command.flm-home-hero:before{
+    z-index:1!important;background:linear-gradient(180deg,#050d1700 0%,#050d1710 72%,#050d17 100%)!important;
+  }
+  html body main .flm-home-command .flm-home-hero-copy{position:relative!important;z-index:2!important;width:100%!important;max-width:100%!important}
+  html body main .flm-home-command .flm-home-hero h1{font-size:clamp(38px,11vw,52px)!important;line-height:1.02!important}
+  html body main .flm-home-command .flm-home-tagline{font-size:clamp(19px,5.5vw,24px)!important}
+  html body main .flm-home-command .flm-home-description{font-size:14px!important;line-height:1.55!important}
+  html body main .flm-home-command .flm-home-hero-mark{top:12px!important;right:8px!important;bottom:auto!important;transform:scale(.62)!important;transform-origin:top right!important}
+}
