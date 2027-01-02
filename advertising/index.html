@@ -12,6 +12,16 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 Arial,sans-serif}a{color:var(--accent);text-underline-offset:3px}header,main,footer{max-width:920px;margin:auto;padding:22px 24px}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted)}.brand{font-weight:bold;letter-spacing:1.5px;color:var(--text);text-decoration:none}.hero{padding:44px 0 26px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:bold}h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:12px 0}h2{font-size:23px;margin-top:32px;color:var(--accent)}p,li{color:var(--muted)}.notice{padding:17px 19px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);border-radius:7px}.small{font-size:13px}@media(max-width:600px){header,main,footer{padding-left:17px;padding-right:17px}}
 </style>
 <link rel="stylesheet" href="/assets/flm-facility-system.css?v=20270103">
+
+<!-- Google Analytics 4: site-wide -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C1RJMVR71C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C1RJMVR71C');
+</script>
+
 </head>
 <body>
 <header><a class="brand" href="/">FIELD LAB MEDIA</a></header>
@@ -34,4 +44,23 @@
 <p class="small">Last updated: January 2, 2027.</p>
 </main>
 <footer><a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/review-standards/">Review Standards</a></footer>
+
+<!-- Cloudflare Web Analytics: hostname-specific -->
+<script>
+(function () {
+  var host = window.location.hostname.toLowerCase();
+  var tokens = {
+    "fieldlabmedia.com": "34b4a13e505849ff86c6b9a0ee962009",
+    "fieldlabmedia.github.io": "314594b491c340a0819749106c25d17b"
+  };
+  var token = tokens[host];
+  if (!token) return;
+  var beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: token });
+  document.head.appendChild(beacon);
+})();
+</script>
+
 </body></html>
