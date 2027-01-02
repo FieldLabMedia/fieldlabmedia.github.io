@@ -40,7 +40,8 @@ for (let i = 0; i < urls.length; i++) {
     let responseStatus = null;
     let navigationError = null;
     try {
-      const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+      const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 });
+      try { await page.waitForLoadState('networkidle', { timeout: 7000 }); } catch {}
       responseStatus = response?.status() ?? null;
     } catch (error) {
       navigationError = error.message;
@@ -76,7 +77,7 @@ for (let i = 0; i < urls.length; i++) {
     }).catch(error => ({ evaluationError: error.message }));
     const slug = new URL(url).pathname.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'home';
     const screenshot = path.join(OUT, `${String(i + 1).padStart(3,'0')}-${slug}-${device.name}.png`);
-    try { await page.screenshot({ path: screenshot, fullPage: true, animations: 'disabled', timeout: 30000 }); }
+    try { await page.screenshot({ path: screenshot, fullPage: true, animations: 'disabled', timeout: 15000 }); }
     catch (error) { metrics.screenshotError = error.message; }
     entry[device.name] = { status: responseStatus, navigationError, ...metrics, consoleErrors, pageErrors, failedRequests, screenshot };
     await page.close();
