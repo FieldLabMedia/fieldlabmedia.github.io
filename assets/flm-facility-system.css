@@ -60,3 +60,11 @@ hr{border:0;border-top:1px solid #28505d}
   header nav{justify-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;gap:8px 13px!important;padding:4px 0 8px!important}
   header nav a{white-space:nowrap}
 }
+
+
+/* Brand lockup: reserve real width for the FLM wordmark so it never collides with the title/tagline. */
+header .brand{display:flex!important;align-items:center!important;gap:15px!important;min-width:0!important;flex:0 0 auto!important}
+header .brand .logo{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:82px!important;min-width:82px!important;max-width:82px!important;height:50px!important;flex:0 0 82px!important;white-space:nowrap!important;line-height:1!important;overflow:visible!important;letter-spacing:-.08em!important}
+header .brand>span:last-child{display:block!important;min-width:0!important}
+header .brand strong,header .brand small{white-space:normal!important}
+@media(max-width:560px){header .brand{gap:12px!important}header .brand .logo{width:76px!important;min-width:76px!important;max-width:76px!important;flex-basis:76px!important}}
