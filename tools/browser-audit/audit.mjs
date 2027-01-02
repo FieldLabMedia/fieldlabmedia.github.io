@@ -60,12 +60,12 @@ for (let i = 0; i < urls.length; i++) {
     let responseStatus = null;
     let navigationError = null;
     try {
-      const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 });
-      try { await page.waitForLoadState('networkidle', { timeout: 7000 }); } catch {}
+      const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 });
+      try { await page.waitForLoadState('networkidle', { timeout: 2500 }); } catch {}
       responseStatus = response?.status() ?? null;
     } catch (error) {
       navigationError = error.message;
-      try { await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 }); } catch {}
+      try { await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 }); } catch {}
     }
     const metrics = await page.evaluate(() => {
       const doc = document.documentElement;
@@ -73,7 +73,8 @@ for (let i = 0; i < urls.length; i++) {
       const images = [...document.images].map(img => ({
         src: img.currentSrc || img.src,
         alt: img.getAttribute('alt'),
-        loaded: img.complete && img.naturalWidth > 0
+        loaded: img.complete && img.naturalWidth > 0,
+        failed: img.complete && img.naturalWidth === 0
       }));
       const forms = [...document.forms].map(form => ({
         action: form.getAttribute('action') || '',
@@ -95,10 +96,17 @@ for (let i = 0; i < urls.length; i++) {
         bodyTextLength: (body?.innerText || '').trim().length
       };
     }).catch(error => ({ evaluationError: error.message }));
-    const slug = new URL(url).pathname.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'home';
-    const screenshot = path.join(OUT, `${String(i + 1).padStart(3,'0')}-${slug}-${device.name}.png`);
-    try { await page.screenshot({ path: screenshot, fullPage: true, animations: 'disabled', timeout: 15000 }); }
-    catch (error) { metrics.screenshotError = error.message; }
+    const pathname = new URL(url).pathname;
+    const priorityScreenshotPaths = new Set(['/', '/gear/', '/gmrs-antenna-buying-guide/', '/3d-printing/', '/3d-printing/mesh-hardware/', '/premium-guides/']);
+    const firstPartyHttpError = httpErrors.some(e => e.url.startsWith(BASE));
+    const shouldCapture = priorityScreenshotPaths.has(pathname) || !!navigationError || !!metrics.horizontalOverflow || pageErrors.length > 0 || (metrics.images || []).some(img => img.failed) || firstPartyHttpError;
+    let screenshot = null;
+    if (shouldCapture) {
+      const slug = pathname.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'home';
+      screenshot = path.join(OUT, `${String(i + 1).padStart(3,'0')}-${slug}-${device.name}.png`);
+      try { await page.screenshot({ path: screenshot, fullPage: true, animations: 'disabled', timeout: 15000 }); }
+      catch (error) { metrics.screenshotError = error.message; }
+    }
     entry[device.name] = { status: responseStatus, navigationError, ...metrics, consoleErrors, pageErrors, failedRequests, httpErrors, screenshot };
     await page.close();
   }
@@ -121,7 +129,7 @@ const summary = {
     if (x.horizontalOverflow) issues.push({ url:r.url, device, type:'horizontal-overflow', detail:`${x.documentWidth}px document vs ${x.viewportWidth}px viewport` });
     if (x.h1Count !== undefined && x.h1Count !== 1) issues.push({ url:r.url, device, type:'h1-count', detail:x.h1Count });
     for (const img of (x.images || [])) {
-      if (!img.loaded) issues.push({ url:r.url, device, type:'broken-image', detail:img.src });
+      if (img.failed) issues.push({ url:r.url, device, type:'broken-image', detail:img.src });
       if (img.alt === null || img.alt.trim() === '') issues.push({ url:r.url, device, type:'missing-image-alt', detail:img.src });
     }
     for (const e of (x.pageErrors || [])) issues.push({ url:r.url, device, type:'page-error', detail:e });
