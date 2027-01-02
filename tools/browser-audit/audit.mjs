@@ -17,7 +17,23 @@ try {
   const sitemapResponse = await fetch(`${BASE}/sitemap.xml`);
   if (!sitemapResponse.ok) throw new Error(`sitemap HTTP ${sitemapResponse.status}`);
   const xml = await sitemapResponse.text();
-  urls = xml.split('<loc>').slice(1).map(part => part.split('</loc>')[0].trim());
+  const sitemapUrls = xml.split('<loc>').slice(1).map(part => part.split('</loc>')[0].trim());
+  async function walk(dir = '.') {
+    const entries = await fs.readdir(dir, { withFileTypes: true });
+    const found = [];
+    for (const entry of entries) {
+      if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) found.push(...await walk(full));
+      else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) found.push(full.replace(/^\.\//, ''));
+    }
+    return found;
+  }
+  const repoPages = (await walk()).map(file => {
+    const route = file.replace(/\\/g, '/').replace(/(^|\\/)index\\.html$/i, '$1');
+    return new URL(route, BASE + '/').toString();
+  });
+  urls = [...new Set([...sitemapUrls, ...repoPages])];
 } catch (error) {
   console.error('Could not load live sitemap:', error.message);
   process.exitCode = 1;
