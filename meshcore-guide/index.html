@@ -3,20 +3,20 @@
 <head><script>if (window.location.hostname === "fieldlabmedia.github.io") { window.location.replace("https://fieldlabmedia.com" + window.location.pathname + window.location.search + window.location.hash); }</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MeshCore Guide: Setup, Roles &amp; Repeaters | FLM</title>
-<meta name="description" content="Learn MeshCore roles, Companion devices, repeaters, Room Servers, routing, regional settings, privacy and practical deployment checks.">
+<title>MeshCore App Setup &amp; Guide: Companion, Repeaters | FLM</title>
+<meta name="description" content="Learn how to open the MeshCore app, connect a Companion over Bluetooth or web, choose the right firmware role, and plan repeaters responsibly.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.com/meshcore-guide/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="MeshCore Guide: How to Start, Plan and Deploy a LoRa Mesh">
-<meta property="og:description" content="Understand MeshCore roles, routing, repeaters, Room Servers, regional settings and responsible deployment.">
+<meta property="og:title" content="MeshCore App Setup &amp; Guide: Companion, Repeaters | Field Lab Media">
+<meta property="og:description" content="Open the MeshCore app, connect a Companion, understand firmware roles and plan a local LoRa mesh.">
 <meta property="og:url" content="https://fieldlabmedia.com/meshcore-guide/">
 <meta property="og:site_name" content="Field Lab Media">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="MeshCore Guide | Field Lab Media">
-<meta name="twitter:description" content="A practical guide to MeshCore devices, roles, network planning and field deployment.">
+<meta name="twitter:title" content="MeshCore App Setup &amp; Guide | FLM">
+<meta name="twitter:description" content="Connect a MeshCore Companion, understand roles and plan repeaters responsibly.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"MeshCore Guide: Companion, Repeaters, Room Servers and Setup","description":"A practical, source-linked introduction to MeshCore roles, routing, regional settings, privacy and field deployment.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.com/meshcore-guide/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US"}
+{"@context":"https://schema.org","@type":"Article","headline":"MeshCore App Setup and Guide: Companion, Repeaters and Roles","description":"A practical guide to opening the MeshCore app, connecting a Companion, understanding firmware roles and planning a local LoRa mesh.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.com/meshcore-guide/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"datePublished":"2026-12-27","dateModified":"2027-01-01","inLanguage":"en-US"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fieldlabmedia.com/"},{"@type":"ListItem","position":2,"name":"Communications","item":"https://fieldlabmedia.com/communications/"},{"@type":"ListItem","position":3,"name":"MeshCore Guide","item":"https://fieldlabmedia.com/meshcore-guide/"}]}
@@ -39,10 +39,22 @@
 <main><aside class="flm-mesh-workshop" style="margin:22px 0;padding:16px 18px;border:1px solid #35e7f5;border-radius:12px;background:linear-gradient(120deg,#102b3a,#171b32)"><strong style="color:#35e7f5">Build your own hardware</strong><p>Explore original FLM enclosure projects, board-specific parts lists and printable design research in the <a href="/3d-printing/mesh-hardware/">FLM Mesh Hardware Workshop</a>. Fit and weather claims are labeled honestly; prototypes are not presented as physically tested.</p></aside>
 <div class="hero">
 <div class="eyebrow">FIELD TECHNOLOGY GUIDE · LORA MESH NETWORKS</div>
-<h1>MeshCore: <em>from first companion to a planned local mesh</em></h1>
+<h1>MeshCore app setup: <em>connect a Companion and plan your network</em></h1>
 <p class="lead">MeshCore is an open-source LoRa mesh messaging project built around user-facing Companion devices and dedicated infrastructure options. This guide explains the roles, how to get started, what to check before flashing hardware, and how to plan a reliable and responsible deployment.</p>
-<p><small>Last reviewed: December 27, 2026. This is a documentation-based guide, not a claim of controlled field testing. MeshCore features, supported hardware and recommended presets can change; always check the current official documentation before configuring a device.</small></p>
+<p><small>Last reviewed: January 1, 2027. This is a documentation-based guide, not a claim of controlled field testing. MeshCore features, supported hardware and recommended presets can change; always check the current official documentation before configuring a device.</small></p>
 </div>
+<section id="meshcore-app-setup">
+<h2>Open the MeshCore app and connect a <em>Companion</em></h2>
+<p>For a first setup, use a supported Companion radio and the official MeshCore client. The project also provides a browser-based Companion Web App at <a href="https://app.meshcore.nz/" target="_blank" rel="noopener noreferrer">app.meshcore.nz</a>. Check the current <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener noreferrer">MeshCore Flasher device list</a> before choosing firmware; board support and firmware variants are model-specific.</p>
+<ol>
+<li><strong>Confirm the exact board and region.</strong> Select the firmware build for the exact device and intended regional frequency. Do not choose a firmware image just because the board looks similar.</li>
+<li><strong>Choose the right Companion connection.</strong> For Bluetooth pairing, the device must run <em>Companion Bluetooth</em> firmware. The official FAQ warns that USB-only Companion firmware will not appear as a Bluetooth Companion.</li>
+<li><strong>Open the client and connect.</strong> Open the MeshCore mobile app or Companion Web App and select the device using a connection method supported by that firmware and browser/device combination.</li>
+<li><strong>Do not try to pair a Repeater as a phone Companion.</strong> Repeater firmware is not a Bluetooth Companion target. Repeater and Room Server setup uses the supported configuration or administration workflow for that device.</li>
+</ol>
+<div class="note"><strong>Bluetooth pairing note:</strong> The current MeshCore FAQ lists <code>123456</code> as the default Bluetooth pairing code. A device owner or prior configuration may have changed it. If pairing fails, verify the firmware variant and current official instructions before resetting or reflashing.</div>
+<p>Official reference: <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">MeshCore FAQ: Companion Bluetooth and connection troubleshooting</a>. If a device connects but does not appear in discovery, work through the <a href="/meshcore-troubleshooting/">FLM MeshCore troubleshooting checklist</a>, including its device-clock and role checks.</p>
+</section>
 <section><h2>What is MeshCore?</h2>
 <p>MeshCore is firmware and supporting software for exchanging messages over compatible LoRa radios. A local radio mesh can operate without cellular service or an internet connection. Messages can move through reachable nodes, but coverage is not automatic: devices must use compatible radio settings and have a viable radio path through the local network.</p>
 <p>MeshCore is a separate project and protocol from <a href="/meshtastic-guide/">Meshtastic</a>. Running the same frequency band or using similar LoRa hardware does not make the two networks interoperable. A Meshtastic node does not directly exchange mesh messages with a MeshCore node.</p>
