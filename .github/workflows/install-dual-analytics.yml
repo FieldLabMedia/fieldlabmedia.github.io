@@ -72,7 +72,7 @@ jobs:
                   if "/assets/flm-facility-system.css" not in updated:
                       head_idx = updated.lower().rfind("</head>")
                       if head_idx >= 0:
-                          updated = updated[:head_idx] + facility_css_snippet + "\\n" + updated[head_idx:]
+                          updated = updated[:head_idx] + facility_css_snippet + "\n" + updated[head_idx:]
               if "offline-field-library" not in path.parts:
                   if "G-C1RJMVR71C" not in updated:
                       head_idx = updated.lower().rfind("</head>")
