@@ -3,19 +3,19 @@
 <head><script>if (window.location.hostname === "fieldlabmedia.github.io") { window.location.replace("https://fieldlabmedia.com" + window.location.pathname + window.location.search + window.location.hash); }</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MeshCore Troubleshooting: Pairing &amp; Repeater Help | FLM</title>
-<meta name="description" content="Fix MeshCore Bluetooth pairing, missing contacts, repeater access, regional settings and firmware issues with this source-linked checklist.">
+<title>MeshCore Troubleshooting: Pairing, Nodes &amp; Repeaters | FLM</title>
+<meta name="description" content="Troubleshoot MeshCore when the app will not connect, nodes or contacts are missing, or repeater access fails. Follow source-linked checks before resetting or reflashing.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fieldlabmedia.com/meshcore-troubleshooting/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="MeshCore Troubleshooting: Pairing, Discovery and Repeater Checks">
-<meta property="og:description" content="Work through careful, source-linked checks for MeshCore connection, discovery, RF settings and repeater administration problems.">
+<meta property="og:title" content="MeshCore Troubleshooting: Pairing, Missing Nodes and Repeater Access">
+<meta property="og:description" content="Diagnose MeshCore connection, discovery, RF settings and repeater-access problems with careful, source-linked checks.">
 <meta property="og:url" content="https://fieldlabmedia.com/meshcore-troubleshooting/">
 <meta property="og:site_name" content="Field Lab Media">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="MeshCore Troubleshooting | Field Lab Media">
-<meta name="twitter:description" content="Practical checks for MeshCore pairing, discovery, repeaters and firmware recovery.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MeshCore Troubleshooting: Pairing, Discovery and Repeater Checks","description":"A source-linked troubleshooting checklist for MeshCore connection, discovery, RF settings and repeater administration.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.com/meshcore-troubleshooting/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"datePublished":"2026-12-27","dateModified":"2026-12-27"}</script>
+<meta name="twitter:title" content="MeshCore Troubleshooting: Pairing, Nodes & Repeaters | FLM">
+<meta name="twitter:description" content="Fix MeshCore connection, discovery and repeater problems with a source-linked checklist.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MeshCore Troubleshooting: Pairing, Missing Nodes and Repeater Access","description":"A source-linked troubleshooting checklist for MeshCore connection, discovery, RF settings and repeater administration.","mainEntityOfPage":{"@type":"WebPage","@id":"https://fieldlabmedia.com/meshcore-troubleshooting/"},"author":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"publisher":{"@type":"Organization","name":"Field Lab Media","url":"https://fieldlabmedia.com/"},"datePublished":"2026-12-27","dateModified":"2027-01-02"}</script>
 <style>
 :root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--text:#edf2f7;--muted:#b8c3ce;--accent:#48dce9;--line:#34414e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}a{color:var(--accent)}header,main,footer{max-width:980px;margin:auto;padding:22px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{color:var(--text);font-weight:bold;letter-spacing:2px;text-decoration:none}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{font-size:13px;color:var(--text);text-decoration:none}.hero{padding:46px 24px 30px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:bold}h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-1.5px;margin:12px 0}h1 em,h2 em{font-style:normal;color:var(--accent)}h2{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:8px 0 14px}h3{margin:0 0 8px}p,li{color:var(--muted)}.lead{font-size:19px;max-width:780px}section{padding:28px 24px;border-top:1px solid var(--line)}.panel,.note{background:var(--panel);border:1px solid var(--line);padding:18px 20px;margin:14px 0}.note{border-left:3px solid var(--accent)}.button{display:inline-block;background:var(--accent);color:#071419;padding:10px 16px;font-weight:bold;margin:8px 8px 8px 0;text-decoration:none}.small{font-size:13px}footer{border-top:1px solid var(--line);font-size:13px}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}}
@@ -32,7 +32,7 @@
 <body>
 <header><a class="brand" href="/">FIELD LAB MEDIA</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/resources/">Resource Center</a><a href="/field-topics/">Field Topics</a><a href="/communications/">Communications</a><a href="/gear/">Gear</a><a href="/feedback/">Feedback</a></nav></header>
 <main>
-<div class="hero"><div class="eyebrow">MESHCORE · FIELD SUPPORT · TROUBLESHOOTING</div><h1>MeshCore <em>Troubleshooting.</em></h1><p class="lead">A careful first-pass checklist for connection, discovery, repeater access and radio-setting problems. Start with the symptom, confirm the device role and configuration, and change one thing at a time.</p><a class="button" href="/meshcore-guide/">READ THE MESHCORE SETUP GUIDE</a> <a class="button" href="/meshcore-node-planner/">OPEN THE NODE PLANNER</a></div>
+<div class="hero"><div class="eyebrow">MESHCORE · FIELD SUPPORT · TROUBLESHOOTING</div><h1>MeshCore not connecting? <em>Fix pairing, discovery and repeater issues.</em></h1><p class="lead">A careful first-pass checklist for connection, discovery, repeater access and radio-setting problems. Start with the symptom, confirm the device role and configuration, and change one thing at a time.</p><a class="button" href="/meshcore-guide/">READ THE MESHCORE SETUP GUIDE</a> <a class="button" href="/meshcore-node-planner/">OPEN THE NODE PLANNER</a></div>
 <section><div class="note"><strong>Important:</strong> MeshCore firmware, client apps and supported hardware change over time. This guide is a diagnostic starting point, not a guarantee that a particular symptom has one cause. Check the official FAQ and release notes for your exact device and software versions before resetting or reflashing anything. Last reviewed: December 27, 2026.</div>
 <h2>Before changing <em>anything</em></h2>
 <ol>
