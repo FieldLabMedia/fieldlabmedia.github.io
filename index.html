@@ -886,3 +886,33 @@ if ("serviceWorker" in navigator) {
 </body></html>
 
 
+
+
+/* MOBILE HEADER / HERO SEPARATION — keep every nav destination above the facility image. */
+@media(max-width:650px){
+  html body>header{
+    position:relative!important;z-index:100!important;isolation:isolate!important;
+    background:#050d17!important;
+    padding-bottom:16px!important;
+    border-bottom:1px solid #398da2!important;
+    box-shadow:0 10px 22px #000b!important;
+  }
+  html body>header nav{
+    position:relative!important;z-index:101!important;
+    width:100%!important;max-width:100%!important;
+    background:#050d17!important;
+    padding:5px 0 10px!important;
+    row-gap:10px!important;
+  }
+  html body>main{
+    position:relative!important;z-index:1!important;
+    clear:both!important;
+  }
+  html body>main>.flm-home-command.flm-home-hero{
+    margin-top:12px!important;
+    padding-top:276px!important;
+  }
+  html body>main>.flm-home-command.flm-home-hero>.flm-home-hero-image{
+    top:0!important;height:238px!important;
+  }
+}
