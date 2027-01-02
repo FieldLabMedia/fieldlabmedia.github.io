@@ -170,3 +170,30 @@ body.jammar86,body.jammar86-page{background:#100b1c!important}
 @keyframes flm-route-glow{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
 @media(max-width:800px){.flm-screen-grid{grid-template-columns:1fr 1fr}.flm-live-wall-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:540px){.flm-screen-grid{grid-template-columns:1fr}.flm-screen-card{padding:13px}.flm-live-wall{padding:25px 14px!important}.flm-screen-foot{font-size:9px}}
+
+
+/* PHOTO-FIRST resource stations: the image is the card, typography is the overlay. */
+.flm-feature-card{
+ background-color:#07131f!important;
+ background-size:cover!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+ min-height:238px!important;
+ padding:18px!important;
+}
+.flm-feature-radio{background-image:url("https://assets.northerntool.com/cdn-cgi/image/fit%3Dscale-down%2Cwidth%3D2000/products/200/images/200824_1.jpg")!important;background-position:center 42%!important}
+.flm-feature-mesh{background-image:url("https://mikrobot.pl/userdata/public/gfx/5117/Modul-Heltec-V4-WiFi-ESP32-S3-OLED-LoRa-868MHz-28d-1.jpg")!important;background-position:center 45%!important}
+.flm-feature-print{background-image:url("https://cdn.prod.website-files.com/620126acdd13716fb8a8b3e3/668e63daa5a9b2e4238440ca_Ultimaker%20Cura_print-min.jpg")!important;background-position:center 48%!important}
+.flm-feature-guides{background-image:url("https://cdn.prod.website-files.com/5d93b4a090b8f7a4df00a8a1/6a0db95645a16d8bdf72a499_central-monitoramento-rede-telecomunicacoes-painel-global.webp")!important;background-position:center 50%!important}
+.flm-feature-card:before{
+ opacity:1!important;
+ background:linear-gradient(90deg,#030a12ed 0%,#06121cbd 43%,#07131f35 100%),linear-gradient(0deg,#020912ed 0%,transparent 66%)!important;
+ transition:opacity .25s ease!important;
+}
+.flm-feature-card:hover:before{opacity:.82!important}
+.flm-feature-symbol{align-self:flex-end!important;margin:8px 0 auto!important;padding:5px 9px!important;border:1px solid #b9f5ff66!important;border-radius:6px!important;background:#06131b9c!important;font-size:23px!important;backdrop-filter:blur(6px)}
+.flm-feature-code{padding:5px 8px!important;border:1px solid #5fdcf477!important;border-radius:4px!important;background:#04101bbd!important;text-shadow:0 1px 4px #000}
+.flm-feature-card strong{font-size:clamp(18px,1.55vw,23px)!important;text-shadow:0 2px 8px #000!important}
+.flm-feature-card small{font-size:12px!important;color:#e2f0f5!important;text-shadow:0 2px 7px #000!important}
+.flm-feature-card>b{padding-top:12px!important;text-shadow:0 2px 7px #000!important}
+@media(max-width:560px){.flm-feature-card{min-height:195px!important}}
