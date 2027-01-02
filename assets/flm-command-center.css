@@ -376,3 +376,24 @@ section:not(.flm-home-hero):not(.flm-live-wall):not(.flm-feature-deck){scroll-ma
  .flm-department-deck{grid-template-columns:1fr!important;padding:14px!important}
  .flm-department-deck .flm-feature-card{min-height:185px!important}
 }
+
+/* FLM visual correction: use the approved custom operations-center image, not the temporary stock photo. */
+.flm-home-hero-image{
+  background-image:url('/assets/flm-home-command-center.webp')!important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+  filter:saturate(1.12) contrast(1.06)!important;
+}
+.flm-home-hero:before{
+  background:linear-gradient(90deg,#020913e8 0%,#04101bbd 34%,#06131b48 68%,#04101b20 100%),linear-gradient(0deg,#030b14c9,transparent 46%)!important;
+}
+@media(max-width:650px){
+  .flm-home-hero{min-height:620px!important;min-height:clamp(570px,155vw,690px)!important;padding:26px 18px!important;align-items:flex-end!important}
+  .flm-home-hero-image{background-position:58% center!important;background-size:cover!important}
+  .flm-home-hero:before{background:linear-gradient(90deg,#020913d9 0%,#04101b9c 58%,#06131b35 100%),linear-gradient(0deg,#030b14f5 0%,#030b14b8 48%,#030b1422 100%)!important}
+  .flm-home-hero-copy{width:100%!important;max-width:100%!important}
+  .flm-home-hero h1{font-size:clamp(38px,11vw,52px)!important;line-height:1.02!important}
+  .flm-home-tagline{font-size:clamp(19px,5.5vw,24px)!important}
+  .flm-home-description{font-size:14px!important;line-height:1.55!important}
+  .flm-home-hero-mark{top:16px!important;right:12px!important;bottom:auto!important;transform:scale(.72)!important;transform-origin:top right!important}
+}
